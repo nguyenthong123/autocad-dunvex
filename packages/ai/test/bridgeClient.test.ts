@@ -87,6 +87,7 @@ describe("bridge client", () => {
 
     afterEach(() => {
         PubSub.default.remove("bridgeStatusChanged", recordStatus);
+        localStorage.removeItem("dunvex_auth_token");
         rs.unstubAllGlobals();
     });
 
@@ -104,6 +105,42 @@ describe("bridge client", () => {
             expect(hello.type).toBe("hello");
             expect(hello.protocol).toBe(1);
             expect(hello.tools.some((tool: { name: string }) => tool.name === "run_program")).toBe(true);
+        } finally {
+            stop();
+        }
+    });
+
+    test("remote bridge sends the current login token only in its authenticated hello", () => {
+        localStorage.setItem("dunvex_auth_token", "signed-in-browser-token");
+        const stop = connectBridge("remote");
+        try {
+            const socket = FakeSocket.instances[0];
+            expect(socket.url).toMatch(/^wss?:\/\/.+\/mcp\/ws$/);
+            socket.open();
+            const hello = JSON.parse(socket.sent[0]);
+            expect(hello.authToken).toBe("signed-in-browser-token");
+            expect(hello.tools.some((tool: { name: string }) => tool.name === "run_program")).toBe(true);
+        } finally {
+            stop();
+        }
+    });
+
+    test("remote bridge disconnects on logout and reconnects after login", () => {
+        localStorage.setItem("dunvex_auth_token", "signed-in-browser-token");
+        const stop = connectBridge("remote");
+        try {
+            const oldSocket = FakeSocket.instances[0];
+            oldSocket.open();
+            localStorage.removeItem("dunvex_auth_token");
+            PubSub.default.pub("authChanged", null);
+            expect(lastStatus()).toBe("closed");
+            expect(oldSocket.readyState).toBe(3);
+
+            localStorage.setItem("dunvex_auth_token", "new-signed-in-token");
+            PubSub.default.pub("authChanged", { id: "user-1" });
+            expect(FakeSocket.instances).toHaveLength(2);
+            FakeSocket.instances[1].open();
+            expect(JSON.parse(FakeSocket.instances[1].sent[0]).authToken).toBe("new-signed-in-token");
         } finally {
             stop();
         }

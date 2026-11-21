@@ -97,4 +97,60 @@ describe("fileTools", () => {
             rs.unstubAllGlobals();
         }
     });
+
+    test("export_nodes can return small files as base64 for the remote MCP relay", async () => {
+        const node = visualNode("n1", "part");
+        const doc = createMockDocument();
+        (doc.modelManager as any).findNodes = rs.fn(() => [node]);
+        const app = createMockApplication();
+        (app as any).activeView = { document: doc };
+        (app as any).dataExchange = {
+            exportFormats: () => [".dxf"],
+            export: rs.fn(async () => [new Uint8Array([0x44, 0x58, 0x46])]),
+        };
+        rs.stubGlobal("app", app);
+
+        try {
+            const tool = buildFileTools().find((t) => t.name === "export_nodes")!;
+            const result = JSON.parse(
+                (await tool.handler({ format: ".dxf", ids: ["n1"], returnBase64: true })) as string,
+            );
+
+            expect(result).toMatchObject({
+                ok: true,
+                filename: "part.dxf",
+                mimeType: "application/octet-stream",
+                bytes: 3,
+                base64: "RFhG",
+            });
+        } finally {
+            rs.unstubAllGlobals();
+        }
+    });
+
+    test("export_nodes reports an explicit error when the base64 response would exceed its limit", async () => {
+        const node = visualNode("n1", "part");
+        const doc = createMockDocument();
+        (doc.modelManager as any).findNodes = rs.fn(() => [node]);
+        const app = createMockApplication();
+        (app as any).activeView = { document: doc };
+        (app as any).dataExchange = {
+            exportFormats: () => [".dxf"],
+            export: rs.fn(async () => [new Uint8Array(700 * 1024 + 1)]),
+        };
+        rs.stubGlobal("app", app);
+
+        try {
+            const tool = buildFileTools().find((t) => t.name === "export_nodes")!;
+            const result = JSON.parse(
+                (await tool.handler({ format: ".dxf", ids: ["n1"], returnBase64: true })) as string,
+            );
+
+            expect(result.code).toBe("OUTPUT_TOO_LARGE");
+            expect(result.details.limitBytes).toBe(700 * 1024);
+            expect(result.details.bytes).toBeGreaterThan(result.details.limitBytes);
+        } finally {
+            rs.unstubAllGlobals();
+        }
+    });
 });

@@ -16,6 +16,7 @@ import { type BridgeStatus, PubSub } from "@chili3d/core";
 import { createToolHost } from "../tools/host";
 
 export const DEFAULT_BRIDGE_PORT = 17373;
+export type BridgeTarget = number | "remote";
 const PROTOCOL = 1;
 const RETRY_DELAYS = [500, 1000, 2000, 4000, 8000];
 /**
@@ -34,12 +35,17 @@ function isSecurityError(error: unknown): boolean {
     );
 }
 
-function titleOf(status: BridgeStatus, port: number, detail?: string): string {
+function titleOf(status: BridgeStatus, target: BridgeTarget, detail?: string): string {
+    const destination = target === "remote" ? "the authenticated remote MCP relay" : `127.0.0.1:${target}`;
     switch (status) {
         case "connected":
-            return `Connected to the local bridge on 127.0.0.1:${port}`;
+            return target === "remote"
+                ? `Connected to ${destination}`
+                : `Connected to the local bridge on ${destination}`;
         case "retrying":
-            return "Reconnecting to the local bridge";
+            return target === "remote"
+                ? `Reconnecting to ${destination}`
+                : "Reconnecting to the local bridge";
         case "blocked":
             return "The browser blocked the local WebSocket (mixed content or a security policy).";
         case "replaced":
@@ -51,9 +57,10 @@ function titleOf(status: BridgeStatus, port: number, detail?: string): string {
 }
 
 /** The port `?bridge` names, or undefined when the page was not asked to connect at all. */
-export function bridgePortFromUrl(search: string): number | undefined {
+export function bridgePortFromUrl(search: string): BridgeTarget | undefined {
     const raw = new URLSearchParams(search).get("bridge");
     if (raw === null) return undefined;
+    if (raw === "remote") return "remote";
     if (raw === "") return DEFAULT_BRIDGE_PORT;
     // Digits only, untrimmed: `Number` alone would take `0x10` and `1e3`, and `+17373` arrives
     // as " 17373" because a `+` in a query decodes to a space — all of them typos, not a port.
@@ -63,8 +70,8 @@ export function bridgePortFromUrl(search: string): number | undefined {
 }
 
 /** Start the client; the returned function stops it. */
-export function connectBridge(port: number): () => void {
-    const client = new BridgeClient(port);
+export function connectBridge(target: BridgeTarget): () => void {
+    const client = new BridgeClient(target);
     client.start();
     return () => client.stop();
 }
@@ -81,9 +88,31 @@ class BridgeClient {
      */
     private queue: Promise<void> = Promise.resolve();
 
-    constructor(private readonly port: number) {}
+    constructor(private readonly target: BridgeTarget) {}
+
+    private readonly authChanged = (user: unknown): void => {
+        if (this.target !== "remote" || this.stopped) return;
+        clearTimeout(this.retry);
+        const oldSocket = this.socket;
+        this.socket = undefined;
+        oldSocket?.close();
+        if (user && this.readAuthToken()) {
+            this.attempts = 0;
+            this.setStatus("retrying");
+            this.connect();
+        } else {
+            this.setStatus("closed", "Sign in to connect the remote MCP bridge.");
+        }
+    };
 
     start(): void {
+        if (this.target === "remote") {
+            PubSub.default.sub("authChanged", this.authChanged);
+            if (!this.readAuthToken()) {
+                this.setStatus("closed", "Sign in to connect the remote MCP bridge.");
+                return;
+            }
+        }
         this.setStatus("retrying");
         this.connect();
     }
@@ -91,7 +120,10 @@ class BridgeClient {
     stop(): void {
         this.stopped = true;
         clearTimeout(this.retry);
-        this.socket?.close();
+        PubSub.default.remove("authChanged", this.authChanged);
+        const socket = this.socket;
+        this.socket = undefined;
+        socket?.close();
         PubSub.default.pub("bridgeStatusChanged", undefined);
     }
 
@@ -99,7 +131,7 @@ class BridgeClient {
         if (this.stopped) return;
         let socket: WebSocket;
         try {
-            socket = new WebSocket(`ws://127.0.0.1:${this.port}/ws`);
+            socket = new WebSocket(this.connectionUrl());
         } catch (error) {
             // A page served over HTTPS gets a synchronous SecurityError when the browser refuses
             // an insecure WebSocket. Left uncaught, it would escape `AppBuilder.build()` and the
@@ -111,14 +143,19 @@ class BridgeClient {
         this.socket = socket;
         socket.addEventListener("open", () => {
             this.attempts = 0;
-            this.send({ type: "hello", protocol: PROTOCOL, tools: this.host.list() });
+            this.send({
+                type: "hello",
+                protocol: PROTOCOL,
+                tools: this.host.list(),
+                ...(this.target === "remote" ? { authToken: this.readAuthToken() } : {}),
+            });
             this.setStatus("connected");
         });
         socket.addEventListener("message", (event) => {
             this.queue = this.queue.then(() => this.receive(String(event.data))).catch(() => undefined);
         });
         socket.addEventListener("close", (event) => {
-            if (this.stopped) return;
+            if (this.stopped || this.socket !== socket) return;
             if (TERMINAL_CODES.has(event.code)) {
                 this.setStatus(event.code === 4002 ? "replaced" : "closed", event.reason);
                 return;
@@ -160,8 +197,22 @@ class BridgeClient {
         if (this.socket?.readyState === WebSocket.OPEN) this.socket.send(JSON.stringify(message));
     }
 
+    private connectionUrl(): string {
+        if (this.target !== "remote") return `ws://127.0.0.1:${this.target}/ws`;
+        const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+        return `${protocol}//${window.location.host}/mcp/ws`;
+    }
+
+    private readAuthToken(): string | undefined {
+        try {
+            return window.localStorage.getItem("dunvex_auth_token") || undefined;
+        } catch {
+            return undefined;
+        }
+    }
+
     private setStatus(status: BridgeStatus, detail?: string): void {
         if (this.stopped) return;
-        PubSub.default.pub("bridgeStatusChanged", status, titleOf(status, this.port, detail));
+        PubSub.default.pub("bridgeStatusChanged", status, titleOf(status, this.target, detail));
     }
 }

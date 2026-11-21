@@ -5,6 +5,8 @@ import { download, I18n, type IApplication, type IDocument, type INode, VisualNo
 import type { Tool } from "../llm/types";
 import { findNode, getDocument } from "./documentContext";
 
+const MCP_FILE_SIZE_LIMIT = 700 * 1024;
+
 function resolveNodes(doc: IDocument, ids: unknown): INode[] | string {
     if (ids === undefined) {
         return doc.modelManager.findNodes((n) => n.parent === doc.modelManager.rootNode);
@@ -49,13 +51,40 @@ async function handleExportNodes(args: Record<string, unknown>): Promise<string>
     }
 
     const filename = resolveFilename(visuals, format, args["filename"]);
+    const blob = new Blob(data);
+    if (args["returnBase64"] === true) {
+        if (blob.size > MCP_FILE_SIZE_LIMIT) {
+            return JSON.stringify({
+                error: `file exceeds the ${MCP_FILE_SIZE_LIMIT}-byte base64 response limit`,
+                code: "OUTPUT_TOO_LARGE",
+                details: { bytes: blob.size, limitBytes: MCP_FILE_SIZE_LIMIT },
+            });
+        }
+        return JSON.stringify({
+            ok: true,
+            filename,
+            mimeType: format === ".pdf" ? "application/pdf" : "application/octet-stream",
+            bytes: blob.size,
+            base64: encodeBase64(new Uint8Array(await blob.arrayBuffer())),
+            nodes: visuals.map((n) => n.id),
+        });
+    }
+
     download(data, filename);
     return JSON.stringify({
         ok: true,
         filename,
-        bytes: new Blob(data).size,
+        bytes: blob.size,
         nodes: visuals.map((n) => n.id),
     });
+}
+
+function encodeBase64(bytes: Uint8Array): string {
+    let binary = "";
+    for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+        binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
+    }
+    return btoa(binary);
 }
 
 export function buildFileTools(): Tool[] {
@@ -63,7 +92,7 @@ export function buildFileTools(): Tool[] {
         {
             name: "export_nodes",
             description:
-                "Export nodes to a CAD file and download it in the browser. format is one of the app's export formats ('.step', '.iges', '.brep' for B-rep geometry; '.stl', '.stl binary', '.ply', '.ply binary', '.obj' for meshes). Nodes merge into a single file. Omit ids to export all top-level nodes.",
+                "Export nodes to a CAD file. format is one of the app's export formats (including .dxf and .pdf; .step, .iges, .brep for B-rep geometry; .stl, .stl binary, .ply, .ply binary, .obj for meshes). Nodes merge into a single file. Omit ids to export all top-level nodes. By default the browser downloads the file; set returnBase64:true to return filename, MIME type and base64 data instead (limited to 700 KiB raw file size for relay safety). SVG is not supported by the current exporter.",
             parameters: {
                 type: "object",
                 properties: {
@@ -76,6 +105,10 @@ export function buildFileTools(): Tool[] {
                     filename: {
                         type: "string",
                         description: "Optional file name; the format extension is appended when missing",
+                    },
+                    returnBase64: {
+                        type: "boolean",
+                        description: "Return file bytes as base64 instead of triggering a browser download.",
                     },
                 },
                 required: ["format"],

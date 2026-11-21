@@ -158,9 +158,9 @@ export class AppBuilder {
     }
 
     /**
-     * `?bridge=<port>` asks this page to connect back to a local bridge process, which an external
-     * agent drives the document through (see the `@chili3d/mcp` package). The parameter is
-     * checked before the import, so a page that did not ask for it never loads the client.
+     * `?bridge=<port>` connects to a local bridge; `?bridge=remote` connects to the authenticated
+     * MCP relay served from this app's origin. The parameter is checked before import so an
+     * ordinary page does not load the bridge client.
      */
     protected async connectBridge(): Promise<void> {
         if (!new URLSearchParams(window.location.search).has("bridge")) return;
@@ -168,7 +168,7 @@ export class AppBuilder {
         const port = bridgePortFromUrl(window.location.search);
         if (port === undefined) {
             // A typo in the parameter would otherwise look like "the bridge is not running".
-            Logger.warn("ignoring an invalid ?bridge value; it must be a port number");
+            Logger.warn("ignoring an invalid ?bridge value; use a port number or 'remote'");
             return;
         }
         connectBridge(port);

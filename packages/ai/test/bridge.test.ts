@@ -19,6 +19,10 @@ describe("bridgePortFromUrl", () => {
         expect(bridgePortFromUrl("?model=x&bridge=18000")).toBe(18000);
     });
 
+    test("selects the authenticated remote relay", () => {
+        expect(bridgePortFromUrl("?bridge=remote")).toBe("remote");
+    });
+
     test.each([
         "?bridge=0",
         "?bridge=65536",

@@ -11,6 +11,7 @@ import { buildCapabilityTools } from "./capabilityEngine";
 import { buildCommandTools } from "./commandTools";
 import { buildDiagnosticTools } from "./diagnosticTools";
 import { buildDocumentTools } from "./documentTools";
+import { buildEntityTools } from "./entityTools";
 import { buildFileTools } from "./fileTools";
 import { buildMaterialTools } from "./materialTools";
 import { buildNodeTools } from "./nodeTools";
@@ -60,5 +61,7 @@ export function buildUngovernedTools(): Tool[] {
         ...buildCommandTools(),
         // Appended: trusted plan-approval request (UI grants rights; model cannot self-approve).
         buildProposeTaskPlanTool(),
+        // Appended to preserve the tool-list prefix cached by existing conversations.
+        ...buildEntityTools(),
     ];
 }

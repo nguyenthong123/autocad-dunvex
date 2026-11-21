@@ -144,6 +144,9 @@ export function analyzeToolImpact(
     if (toolName === "new_document") {
         return { toolName, impacts: [], kind: "create", creates: true };
     }
+    if (toolName === "add_entity" || toolName === "batch_add_entities") {
+        return { toolName, impacts: [], kind: "create", creates: true };
+    }
     if (
         READ_TOOLS.has(toolName) ||
         toolName.startsWith("get_") ||

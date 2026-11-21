@@ -2,6 +2,7 @@ node_modules
 build
 dist
 coverage
+mcp-server/mcp-test-output/
 .VSCodeCounter
 .DS_Store
 .clang-format
@@ -17,6 +18,8 @@ types
 .env
 .env.*
 !.env.example
+!.env.deploy.example
+.env.deploy
 /data/
 
 # Real user drawing dumps — never commit (keep outside repo / agent store)

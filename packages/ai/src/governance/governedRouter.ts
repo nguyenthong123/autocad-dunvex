@@ -26,6 +26,8 @@ const WRITE_TOOLS = new Set([
     "run_command",
     "undo",
     "new_document",
+    "add_entity",
+    "batch_add_entities",
 ]);
 
 /**
