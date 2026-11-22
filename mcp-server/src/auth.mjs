@@ -3,7 +3,6 @@ import { createHash, timingSafeEqual } from "node:crypto";
 export function loadConfig(env = process.env) {
     const readKey = env.MCP_API_KEY_READ;
     const writeKey = env.MCP_API_KEY_WRITE;
-    const userId = env.MCP_USER_ID?.trim();
     const allowedOrigins = (env.MCP_ALLOWED_ORIGINS ?? "")
         .split(",")
         .map((origin) => origin.trim())
@@ -24,7 +23,6 @@ export function loadConfig(env = process.env) {
     if (secureEqual(readKey, writeKey)) {
         throw new Error("MCP_API_KEY_READ and MCP_API_KEY_WRITE must be different");
     }
-    if (!userId) throw new Error("MCP_USER_ID is required");
     if (allowedOrigins.length === 0) throw new Error("MCP_ALLOWED_ORIGINS is required");
 
     const sessionTimeoutMs = Number(env.MCP_SESSION_TIMEOUT_MS ?? 30000);
@@ -50,7 +48,6 @@ export function loadConfig(env = process.env) {
     return {
         host: env.MCP_HOST ?? "127.0.0.1",
         port,
-        userId,
         readKey,
         writeKey,
         allowedOrigins: new Set(allowedOrigins),

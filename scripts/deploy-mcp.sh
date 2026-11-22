@@ -18,16 +18,14 @@ source mcp-server/.env
 
 if [[ -z "$DEPLOY_SSH_HOST" || -z "$DEPLOY_SSH_PORT" || -z "$DEPLOY_SSH_USER" ||
     -z "$DEPLOY_SSH_KEY_PATH" || -z "$DEPLOY_APP_DIR" || -z "$DEPLOY_COMPOSE_PROJECT" ||
-    -z "$APP_DOMAIN" || -z "$MCP_USER_ID" || -z "$MCP_API_KEY_READ" || -z "$MCP_API_KEY_WRITE" ]]; then
+    -z "$APP_DOMAIN" || -z "$MCP_API_KEY_READ" || -z "$MCP_API_KEY_WRITE" ]]; then
     echo "A required deployment or MCP runtime variable is empty." >&2
     exit 1
 fi
 
 if [[ "$APP_DOMAIN" != "136.66.95.155.sslip.io" ||
-    "$MCP_USER_ID" != "f475072d00964fa53d5b4deaecb30225" ||
-    "$APP_DOMAIN" != "$(awk -F= '$1 == "APP_DOMAIN" { print $2 }' .env.deploy)" ||
-    "$MCP_USER_ID" != "$(awk -F= '$1 == "MCP_USER_ID" { print $2 }' .env.deploy)" ]]; then
-    echo "Runtime MCP identity/domain does not match .env.deploy." >&2
+    "$APP_DOMAIN" != "$(awk -F= '$1 == "APP_DOMAIN" { print $2 }' .env.deploy)" ]]; then
+    echo "Runtime MCP domain does not match .env.deploy." >&2
     exit 1
 fi
 

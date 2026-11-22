@@ -8,9 +8,10 @@ shape provider run.
 ## Current boundary
 
 The document runtime is in the browser. The browser must be open to the app with
-`?bridge=remote`, signed in as the account configured by `MCP_USER_ID`, and connected to the
-document to edit. The bridge exposes the app's active document, not a server-side drawing
-catalog; IDs returned by these tools are document/node IDs from the current model.
+`?bridge=remote`, signed in to any Dunvex account, and connected to the document to edit. The
+bridge exposes that tab's active document, not a server-side drawing catalog; IDs returned by
+these tools are document/node IDs from the current model. If multiple tabs are connected, MCP
+calls are routed to the most recently connected tab.
 
 The current document model has no general CAD layer collection or single polyline entity.
 Consequently, this relay does **not** claim to provide the original 17-tool CAD API:
@@ -39,9 +40,12 @@ browser download. Deleting a node through `delete_node` requires `confirm:true`.
 constant-length timing-safe digest comparison and are not logged.
 
 The browser bridge sends the app's current session token over its TLS-protected WebSocket
-handshake. The relay verifies it against `/api/auth/me` and checks its user ID against
-`MCP_USER_ID` both when connecting and before each tool call. Only one browser session is active
-per relay; a newer authenticated browser replaces the previous one.
+handshake. The relay verifies the token against `/api/auth/me` both when connecting and before
+each tool call, but does not bind the browser to a particular user ID. Any valid signed-in
+account may connect. Multiple tabs can stay connected; the latest connection receives MCP calls,
+and if it disconnects, routing falls back to the most recently connected tab still online.
+Protect the MCP API keys: a client with a write key can operate on the active document of the
+currently selected browser tab.
 
 ## Available tools
 
@@ -115,7 +119,7 @@ npx rstest packages/ai/test/entityTools.test.ts packages/ai/test/fileTools.test.
 ```
 
 The live workflow test requires a running server and an authenticated browser with
-`?bridge=remote` connected to the configured account:
+`?bridge=remote` connected to any signed-in Dunvex account:
 
 ```sh
 MCP_URL=https://<APP_DOMAIN>/mcp \
@@ -131,7 +135,7 @@ that `validate_drawing` is unavailable in this app build. Output files are writt
 
 ## MCP Inspector
 
-Start the app in a browser with `?bridge=remote`, sign in as the configured user, then run:
+Start the app in a browser with `?bridge=remote`, sign in to any Dunvex account, then run:
 
 ```sh
 npx @modelcontextprotocol/inspector
@@ -164,8 +168,8 @@ release lacks the remote browser bridge; it does not pretend that the frontend w
 silently replace the current app deployment. A separate approved frontend release path is needed
 before a new bridge build can be activated under the no-restart constraint.
 
-After deployment, visit `https://<APP_DOMAIN>/?bridge=remote`, sign in as `MCP_USER_ID`, and check
-`https://<APP_DOMAIN>/health`. View relay logs with
+After deployment, visit `https://<APP_DOMAIN>/?bridge=remote`, sign in to any Dunvex account,
+and check `https://<APP_DOMAIN>/health`. View relay logs with
 `sudo docker compose --project-name autocad-dunvex --env-file mcp-server/.env
 -f mcp-server/compose.yml logs -f mcp-server caddy`; restart only MCP with the same options and
 `restart mcp-server`.
@@ -174,8 +178,10 @@ After deployment, visit `https://<APP_DOMAIN>/?bridge=remote`, sign in as `MCP_U
 
 - The MCP relay depends on a live, signed-in browser and its active document. If it disconnects,
   tool calls fail with a structured error; geometry execution is not moved to the VPS.
-- One user is bound to this deployment by `MCP_USER_ID`; use a separate deployment and keys for
-  another account.
+- Any authenticated Dunvex account can connect a browser tab. With multiple connected tabs, the
+  most recently connected tab receives tool calls; a disconnected active tab falls back to the
+  newest remaining connection. MCP keys therefore authorize control of whichever account's tab is
+  currently active, so do not share the write key.
 - Drawings and entities are not exposed as a server-side list of stable CAD entities. The
   persistent project/document format and current browser model remain unchanged.
 - Generic layers, open polylines, update/transform/delete entity façades, entity validation,

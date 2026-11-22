@@ -9,24 +9,31 @@ import { createMcpService } from "../src/server.mjs";
 
 const READ_KEY = "r".repeat(48);
 const WRITE_KEY = "w".repeat(48);
-const OWNER_ID = "owner-42";
+const OTHER_USER_ID = "another-user-17";
 
 describe("MCP server", () => {
     let authServer;
     let service;
     let mcpUrl;
-    let browserSocket;
     let authUrl;
+    const browserSockets = [];
     const mcpClients = [];
+    const bridgeLogs = [];
 
     before(async () => {
         authServer = createServer((req, res) => {
-            if (req.headers.authorization !== "Bearer valid-browser-session-jwt") {
+            const usersByToken = new Map([
+                ["valid-browser-session-jwt", "owner-42"],
+                ["other-user-session-jwt", OTHER_USER_ID],
+            ]);
+            const token = req.headers.authorization?.replace(/^Bearer /, "");
+            const userId = usersByToken.get(token);
+            if (!userId) {
                 res.writeHead(401).end(JSON.stringify({ code: "UNAUTHORIZED" }));
                 return;
             }
             res.writeHead(200, { "Content-Type": "application/json" });
-            res.end(JSON.stringify({ user: { id: OWNER_ID } }));
+            res.end(JSON.stringify({ user: { id: userId } }));
         });
         await listen(authServer, 0);
         authUrl = `http://127.0.0.1:${authServer.address().port}/api/auth/me`;
@@ -34,21 +41,22 @@ describe("MCP server", () => {
         const config = loadConfig({
             MCP_API_KEY_READ: READ_KEY,
             MCP_API_KEY_WRITE: WRITE_KEY,
-            MCP_USER_ID: OWNER_ID,
             MCP_ALLOWED_ORIGINS: "http://localhost:3000",
             MCP_AUTH_URL: authUrl,
             MCP_PORT: "0",
             MCP_HOST: "127.0.0.1",
             MCP_SESSION_TIMEOUT_MS: "1000",
         });
-        service = createMcpService(config);
+        service = createMcpService(config, {
+            log: (event, details) => bridgeLogs.push({ event, details }),
+        });
         await service.listen();
         mcpUrl = `http://127.0.0.1:${service.address().port}/mcp`;
     });
 
     after(async () => {
         for (const client of mcpClients) await client.close().catch(() => {});
-        browserSocket?.close();
+        await closeBrowserSockets();
         if (service) await service.close();
         if (authServer) await closeServer(authServer);
     });
@@ -70,12 +78,21 @@ describe("MCP server", () => {
                 loadConfig({
                     MCP_API_KEY_READ: READ_KEY,
                     MCP_API_KEY_WRITE: WRITE_KEY,
-                    MCP_USER_ID: OWNER_ID,
                     MCP_ALLOWED_ORIGINS: "https://cad.example",
                     MCP_PORT: "65536",
                 }),
             /MCP_PORT/,
         );
+    });
+
+    it("ignores a stale MCP_USER_ID value", () => {
+        const config = loadConfig({
+            MCP_API_KEY_READ: READ_KEY,
+            MCP_API_KEY_WRITE: WRITE_KEY,
+            MCP_USER_ID: "stale-user-id",
+            MCP_ALLOWED_ORIGINS: "https://cad.example",
+        });
+        assert.equal(Object.hasOwn(config, "userId"), false);
     });
 
     it("returns unauthenticated health and rejects an invalid MCP key with 401", async () => {
@@ -100,7 +117,7 @@ describe("MCP server", () => {
         });
     });
 
-    it("rejects a browser bridge token not owned by the configured user", async () => {
+    it("rejects an invalid browser session token", async () => {
         const socket = await openBrowserSocket();
         const closed = once(socket, "close");
         socket.send(
@@ -113,6 +130,45 @@ describe("MCP server", () => {
         );
         const [code] = await closed;
         assert.equal(code, 4003);
+    });
+
+    it("accepts a valid browser session from any account", async () => {
+        await connectBrowser("other-user-session-jwt");
+        const client = await connectMcp(WRITE_KEY);
+        const { tools } = await client.listTools();
+        assert.ok(tools.some((tool) => tool.name === "get_active_tab"));
+    });
+
+    it("routes calls to the newest connected tab and falls back to the newest remaining tab", async () => {
+        await closeBrowserSockets();
+        const logStart = bridgeLogs.length;
+        const first = await connectBrowser("valid-browser-session-jwt", "first", true);
+        const second = await connectBrowser("other-user-session-jwt", "second", true);
+        const client = await connectMcp(WRITE_KEY);
+
+        assert.deepEqual(
+            bridgeLogs
+                .slice(logStart)
+                .filter((entry) => entry.event === "browser_connected")
+                .map((entry) => entry.details.connectedTabs),
+            [1, 2],
+        );
+        assert.ok((await client.listTools()).tools.some((tool) => tool.name === "get_active_tab"));
+
+        const newestResult = await client.callTool({ name: "get_active_tab", arguments: {} });
+        assert.deepEqual(JSON.parse(newestResult.content[0].text).result, { tab: "second" });
+
+        const secondClosed = once(second, "close");
+        second.close();
+        await secondClosed;
+        const fallbackResult = await client.callTool({ name: "get_active_tab", arguments: {} });
+        assert.deepEqual(JSON.parse(fallbackResult.content[0].text).result, { tab: "first" });
+        assert.ok(
+            bridgeLogs
+                .slice(logStart)
+                .some((entry) => entry.event === "browser_disconnected" && entry.details.connectedTabs === 1),
+        );
+        first.close();
     });
 
     it("only exposes read tools to a read key and requires confirmation for delete", async () => {
@@ -201,15 +257,25 @@ describe("MCP server", () => {
         return client;
     }
 
-    async function connectBrowser() {
-        browserSocket?.close();
-        browserSocket = await openBrowserSocket();
-        browserSocket.send(
+    async function connectBrowser(
+        token = "valid-browser-session-jwt",
+        tab = "default",
+        keepExisting = false,
+    ) {
+        if (!keepExisting) await closeBrowserSockets();
+        const socket = await openBrowserSocket();
+        browserSockets.push(socket);
+        socket.send(
             JSON.stringify({
                 type: "hello",
                 protocol: 1,
-                authToken: "valid-browser-session-jwt",
+                authToken: token,
                 tools: [
+                    {
+                        name: "get_active_tab",
+                        description: "Return the identifier for the selected test tab.",
+                        parameters: { type: "object", properties: {} },
+                    },
                     {
                         name: "get_document_state",
                         description: "Read the active drawing state.",
@@ -250,13 +316,24 @@ describe("MCP server", () => {
                 ],
             }),
         );
-        const [raw] = await once(browserSocket, "message");
+        const [raw] = await once(socket, "message");
         assert.deepEqual(JSON.parse(raw.toString()), { type: "ready", protocol: 1 });
-        browserSocket.on("message", (rawMessage) => {
+        socket.on("message", (rawMessage) => {
             const message = JSON.parse(rawMessage.toString());
             if (message.type !== "call") return;
+            if (message.name === "get_active_tab") {
+                socket.send(
+                    JSON.stringify({
+                        type: "result",
+                        id: message.id,
+                        ok: true,
+                        content: JSON.stringify({ tab }),
+                    }),
+                );
+                return;
+            }
             if (message.name === "get_large_output") {
-                browserSocket.send(
+                socket.send(
                     JSON.stringify({
                         type: "result",
                         id: message.id,
@@ -268,7 +345,7 @@ describe("MCP server", () => {
             }
             if (message.name === "export_nodes") {
                 assert.deepEqual(message.args, { format: ".dxf", returnBase64: true });
-                browserSocket.send(
+                socket.send(
                     JSON.stringify({
                         type: "result",
                         id: message.id,
@@ -279,7 +356,7 @@ describe("MCP server", () => {
                 return;
             }
             if (message.name === "batch_add_entities") {
-                browserSocket.send(
+                socket.send(
                     JSON.stringify({
                         type: "result",
                         id: message.id,
@@ -290,7 +367,7 @@ describe("MCP server", () => {
                 return;
             }
             assert.deepEqual(message.args, { id: "n1" });
-            browserSocket.send(
+            socket.send(
                 JSON.stringify({
                     type: "result",
                     id: message.id,
@@ -299,6 +376,7 @@ describe("MCP server", () => {
                 }),
             );
         });
+        return socket;
     }
 
     async function openBrowserSocket() {
@@ -307,6 +385,20 @@ describe("MCP server", () => {
         });
         await once(socket, "open");
         return socket;
+    }
+
+    async function closeBrowserSockets() {
+        const sockets = browserSockets.splice(0);
+        await Promise.all(
+            sockets.map(
+                (socket) =>
+                    new Promise((resolve) => {
+                        if (socket.readyState === WebSocket.CLOSED) return resolve();
+                        socket.once("close", resolve);
+                        socket.close();
+                    }),
+            ),
+        );
     }
 });
 

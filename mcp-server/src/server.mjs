@@ -15,8 +15,8 @@ const IMAGE_CONTENT_LIMIT = 1536 * 1024;
 
 export function createMcpService(config, options = {}) {
     const fetchImpl = options.fetchImpl ?? fetch;
-    const log = options.log ?? (() => {});
-    const bridge = createBrowserBridge(config, fetchImpl);
+    const log = options.log ?? ((event, details = {}) => console.info(JSON.stringify({ event, ...details })));
+    const bridge = createBrowserBridge(config, fetchImpl, log);
     const websocketServer = new WebSocketServer({
         noServer: true,
         maxPayload: MAX_BROWSER_MESSAGE_BYTES,
@@ -166,9 +166,9 @@ function createProtocolServer(scope, bridge, config) {
     return server;
 }
 
-function createBrowserBridge(config, fetchImpl) {
+function createBrowserBridge(config, fetchImpl, log) {
     let active;
-    const toolsByName = new Map();
+    const sessions = new Set();
     const pending = new Map();
 
     function settlePending(session, id, result) {
@@ -194,13 +194,53 @@ function createBrowserBridge(config, fetchImpl) {
             return false;
         }
         const data = await response.json().catch(() => undefined);
-        return data?.user?.id === config.userId;
+        return Boolean(data?.user?.id);
+    }
+
+    function latestOpenSession() {
+        return [...sessions].reverse().find((session) => session.socket.readyState === WebSocket.OPEN);
+    }
+
+    function currentSession() {
+        if (!active || active.socket.readyState !== WebSocket.OPEN || !sessions.has(active)) {
+            active = latestOpenSession();
+        }
+        return active;
+    }
+
+    async function authenticatedCurrentSession() {
+        for (let attempt = 0; attempt < 3; attempt++) {
+            const session = currentSession();
+            if (!session) {
+                throw Object.assign(new Error("Open the app with ?bridge=remote and sign in first."), {
+                    code: "BROWSER_NOT_CONNECTED",
+                });
+            }
+
+            const authenticated = await authenticate(session.token);
+            if (currentSession() !== session) continue;
+            if (!authenticated) {
+                closeSession(session, 4003, "Browser authentication expired");
+                continue;
+            }
+            return session;
+        }
+
+        throw Object.assign(new Error("The active browser tab changed while authorizing the call."), {
+            code: "BROWSER_SESSION_CHANGING",
+        });
     }
 
     function closeSession(session, code, reason) {
+        const wasConnected = sessions.delete(session);
         if (active === session) {
-            active = undefined;
-            toolsByName.clear();
+            active = latestOpenSession();
+        }
+        if (wasConnected) {
+            log("browser_disconnected", {
+                connectedTabs: sessions.size,
+                activeTabAvailable: Boolean(active),
+            });
         }
         for (const [id, item] of pending) {
             if (item.session !== session) continue;
@@ -234,9 +274,9 @@ function createBrowserBridge(config, fetchImpl) {
                 if (message?.type !== "hello" || message.protocol !== 1) {
                     return closeSession(session, 4003, "Unsupported bridge protocol");
                 }
-                const userMatches = await authenticate(message.authToken);
-                if (!userMatches || socket.readyState !== WebSocket.OPEN) {
-                    return closeSession(session, 4003, "Browser authentication failed");
+                const isAuthenticated = await authenticate(message.authToken);
+                if (!isAuthenticated || socket.readyState !== WebSocket.OPEN) {
+                    return closeSession(session, 4003, "A valid signed-in browser session is required");
                 }
                 if (!Array.isArray(message.tools) || message.tools.length > MAX_BROWSER_TOOLS) {
                     return closeSession(session, 4003, "Invalid tool catalog");
@@ -245,9 +285,9 @@ function createBrowserBridge(config, fetchImpl) {
                 session.token = message.authToken;
                 session.tools = new Map(tools.map((tool) => [tool.name, tool]));
                 session.authenticated = true;
-                if (active) closeSession(active, 4002, "A newer browser took over the bridge");
+                sessions.add(session);
                 active = session;
-                for (const [name, tool] of session.tools) toolsByName.set(name, tool);
+                log("browser_connected", { connectedTabs: sessions.size });
                 socket.send(JSON.stringify({ type: "ready", protocol: 1 }));
                 return;
             }
@@ -269,24 +309,15 @@ function createBrowserBridge(config, fetchImpl) {
     return {
         accept,
         listTools() {
-            return active?.authenticated ? [...active.tools.values()] : [];
+            const session = currentSession();
+            return session?.authenticated ? [...session.tools.values()] : [];
         },
         getTool(name) {
-            return active?.authenticated ? active.tools.get(name) : undefined;
+            const session = currentSession();
+            return session?.authenticated ? session.tools.get(name) : undefined;
         },
         async call(name, args) {
-            const session = active;
-            if (!session?.authenticated || session.socket.readyState !== WebSocket.OPEN) {
-                throw Object.assign(new Error("Open the app with ?bridge=remote and sign in first."), {
-                    code: "BROWSER_NOT_CONNECTED",
-                });
-            }
-            if (!(await authenticate(session.token))) {
-                closeSession(session, 4003, "Browser authentication expired");
-                throw Object.assign(new Error("The linked browser session is no longer authorized."), {
-                    code: "BROWSER_UNAUTHORIZED",
-                });
-            }
+            const session = await authenticatedCurrentSession();
 
             const id = randomUUID();
             return new Promise((resolve, reject) => {
@@ -313,7 +344,7 @@ function createBrowserBridge(config, fetchImpl) {
             });
         },
         close() {
-            if (active) closeSession(active, 1001, "Server shutting down");
+            for (const session of sessions) closeSession(session, 1001, "Server shutting down");
         },
     };
 }

@@ -2,10 +2,10 @@
 // See LICENSE file in the project root for full license information.
 
 /**
- * The page half of the local bridge (see the `@chili3d/mcp` package): `?bridge=<port>` asks
- * this page to connect back to a local process, which forwards the calls an external agent makes
- * to the assistant's tool registry. The host is built here rather than looked up on a global —
- * this module ships with the tools it serves, so there is nothing to miss at runtime.
+ * The page half of the bridge: `?bridge=<port>` connects to a local process, while
+ * `?bridge=remote` connects to the authenticated MCP relay. The host is built here rather than
+ * looked up on a global — this module ships with the tools it serves, so there is nothing to miss
+ * at runtime.
  *
  * Nothing is opened and nothing is loaded without the parameter: an ordinary visit never pays
  * for an agent feature. The connection is outbound because a tab cannot listen; the local process
@@ -20,9 +20,9 @@ export type BridgeTarget = number | "remote";
 const PROTOCOL = 1;
 const RETRY_DELAYS = [500, 1000, 2000, 4000, 8000];
 /**
- * Close codes the daemon sends for a session it will answer the same way again: 4002 when a newer
- * page took the bridge, 4003 for a protocol mismatch or a missing hello. Retrying those turns two
- * open tabs into a replacement loop, so the client stops instead.
+ * Close codes the bridge answers the same way again: 4002 when a local bridge replaces this page,
+ * 4003 for a protocol mismatch or a missing hello. Retrying those turns two local tabs into a
+ * replacement loop, so the client stops instead.
  */
 const TERMINAL_CODES = new Set([4002, 4003]);
 
@@ -36,11 +36,11 @@ function isSecurityError(error: unknown): boolean {
 }
 
 function titleOf(status: BridgeStatus, target: BridgeTarget, detail?: string): string {
-    const destination = target === "remote" ? "the authenticated remote MCP relay" : `127.0.0.1:${target}`;
+    const destination = target === "remote" ? "the remote MCP relay" : `127.0.0.1:${target}`;
     switch (status) {
         case "connected":
             return target === "remote"
-                ? `Connected to ${destination}`
+                ? `Connected to ${destination}; calls use the latest connected tab`
                 : `Connected to the local bridge on ${destination}`;
         case "retrying":
             return target === "remote"
@@ -49,7 +49,9 @@ function titleOf(status: BridgeStatus, target: BridgeTarget, detail?: string): s
         case "blocked":
             return "The browser blocked the local WebSocket (mixed content or a security policy).";
         case "replaced":
-            return "Another tab took over the bridge. Reload this page to take it back.";
+            return target === "remote"
+                ? "Another tab connected; MCP calls use the latest connected tab."
+                : "Another tab took over the bridge. Reload this page to take it back.";
         case "closed":
             // 4003 is also a version mismatch, which a reload does not fix.
             return `The bridge closed this session${detail ? `: ${detail}` : ""}. If it is a version mismatch, update the page or chili3d-mcp.`;

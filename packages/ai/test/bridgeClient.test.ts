@@ -125,7 +125,7 @@ describe("bridge client", () => {
         }
     });
 
-    test("remote bridge disconnects on logout and reconnects after login", () => {
+    test("remote bridge reconnects after login to any account", () => {
         localStorage.setItem("dunvex_auth_token", "signed-in-browser-token");
         const stop = connectBridge("remote");
         try {
@@ -137,10 +137,11 @@ describe("bridge client", () => {
             expect(oldSocket.readyState).toBe(3);
 
             localStorage.setItem("dunvex_auth_token", "new-signed-in-token");
-            PubSub.default.pub("authChanged", { id: "user-1" });
+            PubSub.default.pub("authChanged", { id: "different-account-987" });
             expect(FakeSocket.instances).toHaveLength(2);
             FakeSocket.instances[1].open();
             expect(JSON.parse(FakeSocket.instances[1].sent[0]).authToken).toBe("new-signed-in-token");
+            expect(statusEvents.at(-1)?.[1]).toContain("latest connected tab");
         } finally {
             stop();
         }
