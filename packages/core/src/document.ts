@@ -27,5 +27,7 @@ export interface IDocument extends IPropertyChanged, IDisposable {
     userData?: Record<string, unknown>;
     save(): Promise<void>;
     close(): Promise<void>;
+    /** Discard only a verified, never-saved pristine new document, without prompting. */
+    discardIfPristine?(): boolean;
     serialize(): Serialized;
 }

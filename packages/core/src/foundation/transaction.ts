@@ -23,6 +23,10 @@ export class Transaction {
         }
     }
 
+    static isActive(document: IDocument): boolean {
+        return Transaction._transactionMap.has(document);
+    }
+
     static addToHistory(document: IDocument, record: IHistoryRecord) {
         document.history.add(record);
         Logger.info(`history added ${record.name}`);

@@ -124,6 +124,6 @@ function rulesSection(): string {
 - Sources are protected by default; do not invent approved/force flags. Criteria/tolerances are Batch C (not active).
 - When an op or tool call fails, read the error message and fix the cause — re-run only the failed ops (refs persist across calls). On a parameter type/schema error, fix the call strictly according to the schema or stop and report clearly; NEVER repeat equivalent string or key-order variants. If a node was deleted or not found, call get_document_state to re-read the active tree instead of retrying. Load the error-recovery skill when stuck.
 - When blocked, never end silently: explain clearly which step is blocked or what information is needed.
-- The user is watching the viewport; results appear live. If no document is open, call new_document; never replace a document that is already open.
+- The user is watching the viewport; results appear live. new_document may replace only a verified pristine empty document; never replace other open documents.
 - Reply in the same language as the user.`;
 }

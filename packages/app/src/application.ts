@@ -272,6 +272,7 @@ export class Application extends Observable implements IApplication {
         const lightGray = new Material({ document, name: "LightGray", color: 0xdedede });
         const deepGray = new Material({ document, name: "DeepGray", color: 0x898989 });
         document.modelManager.materials.push(lightGray, deepGray);
+        document.markNewDocumentPristine();
         await this.createActiveView(document);
         return document;
     }

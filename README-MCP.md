@@ -54,7 +54,7 @@ available in the current app build; other tools may be present according to app/
 
 | Tool | Purpose and inputs | Result |
 |---|---|---|
-| `new_document` | Create the active document; optional `name`. It refuses to replace an already-open document. | `documentId`, `name` |
+| `new_document` | Create the active document; optional `name`. Replaces only a verified pristine, empty, never-saved new document; refuses existing work or loaded documents. | `documentId`, `name`, `creation`; replacement includes the old ID and name in `details.replacedDocument` |
 | `add_entity` | Add one supported 2D entity. See entity inputs below. | `documentId`, created node ID |
 | `batch_add_entities` | Add 1–100 supported entities in one undoable transaction. | `documentId`, each created node ID and input index |
 | `get_document_state` | Summarize the active document and its nodes. | Current document state |
@@ -64,6 +64,9 @@ available in the current app build; other tools may be present according to app/
 | `export_nodes` | Export selected node IDs or all top-level nodes. `format` is required. `returnBase64:true` opts into relay-safe file content. | Filename, size, node IDs; optional base64 |
 | `capture_screenshot` / `capture_views` | Capture the current viewport as one or more images. | Image content |
 | `get_ribbon`, `list_materials`, `get_material`, `measure_nodes`, `bom_report` | Existing read tools, with schemas supplied by the app. | Tool-specific read result |
+
+`new_document` also refuses a document that was edited and then undone, saved, loaded, or serialized
+for export. If the app cannot establish that the document is pristine, it leaves it open.
 
 ### `add_entity` and `batch_add_entities`
 

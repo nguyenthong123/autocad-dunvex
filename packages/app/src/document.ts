@@ -25,6 +25,7 @@ import {
     PubSub,
     type Serialized,
     Serializer,
+    Transaction,
     VariableTable,
 } from "@chili3d/core";
 import { Picker } from "./picker";
@@ -62,6 +63,7 @@ export class Document extends Observable implements IDocument {
     }
     set name(name: string) {
         if (this.name === name) return;
+        this._pristineRevision = undefined;
         this.setProperty("name", name);
         if (this.modelManager.rootNode) this.modelManager.rootNode.name = name;
     }
@@ -72,6 +74,7 @@ export class Document extends Observable implements IDocument {
     private _lastSavedUndoCount = 0;
     private _isSaving = false;
     private _isClosingInProgress = false;
+    private _pristineRevision?: number;
     private readonly _queuedWaiters: Array<{
         resolve: () => void;
         reject: (err: unknown) => void;
@@ -92,6 +95,34 @@ export class Document extends Observable implements IDocument {
         return false;
     }
 
+    markNewDocumentPristine(): void {
+        this._pristineRevision = this.history.revision;
+        this._lastSavedUndoTop = this.history.undoTop();
+        this._lastSavedEvictedCount = this.history.evictedCount;
+    }
+
+    discardIfPristine(): boolean {
+        if (
+            this._pristineRevision === undefined ||
+            this.history.revision !== this._pristineRevision ||
+            this.history.disabled ||
+            Transaction.isActive(this) ||
+            this._isSaving ||
+            this._isClosingInProgress ||
+            this.isDisposed ||
+            this.modelManager.findNodes(() => true).length > 0 ||
+            this.modelManager.components.length > 0 ||
+            this.variables.items.length > 0 ||
+            this.acts.length > 0 ||
+            Object.keys(this.userData).length > 0
+        ) {
+            return false;
+        }
+        this._isClosingInProgress = true;
+        this.finishClose();
+        return true;
+    }
+
     constructor(
         readonly application: IApplication,
         name: string,
@@ -106,6 +137,9 @@ export class Document extends Observable implements IDocument {
         this.picker = new Picker(this);
         this.visual = application.visualFactory.create(this);
 
+        this.acts.onCollectionChanged(() => {
+            this._pristineRevision = undefined;
+        });
         application.documents.add(this);
 
         if (typeof setInterval !== "undefined") {
@@ -123,6 +157,7 @@ export class Document extends Observable implements IDocument {
     }
 
     serialize(): Serialized {
+        this._pristineRevision = undefined;
         const view = this.application?.views.find((v) => v.document === this) ?? this.application?.activeView;
         if (view) {
             const cam = view.cameraController as any;
@@ -180,6 +215,7 @@ export class Document extends Observable implements IDocument {
 
     async save(isClosing = false): Promise<void> {
         if (this.isDisposed) return;
+        this._pristineRevision = undefined;
 
         return new Promise<void>((resolve, reject) => {
             this._queuedWaiters.push({ resolve, reject, isClosing });
@@ -316,6 +352,10 @@ export class Document extends Observable implements IDocument {
             }
         }
 
+        this.finishClose();
+    }
+
+    private finishClose(): void {
         const views = this.application.views.filter((x) => x.document === this);
         this.application.views.remove(...views);
         this.application.activeView = this.application.views.at(0);

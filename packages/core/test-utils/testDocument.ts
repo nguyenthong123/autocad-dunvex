@@ -62,6 +62,10 @@ export class TestDocument implements IDocument {
         return Promise.resolve();
     }
 
+    discardIfPristine(): boolean {
+        return false;
+    }
+
     serialize(): Serialized {
         return {
             [InternalClassName]: "TestDocument",

@@ -2,9 +2,10 @@
 // See LICENSE file in the project root for full license information.
 
 import type { ICommand, IDocument, IView, IVisualFactory, Serialized } from "@chili3d/core";
-import { Logger, ObservableCollection, PubSub } from "@chili3d/core";
+import { FolderNode, Logger, ObservableCollection, PubSub } from "@chili3d/core";
 import { createMockView, createMockVisualWithDocument } from "@chili3d/core/test-utils";
 import { afterEach, beforeEach, describe, expect, rs, test } from "@rstest/core";
+import { buildDocumentTools } from "../../ai/src/tools/documentTools";
 import { Application } from "../src/application";
 import { Document } from "../src/document";
 
@@ -265,6 +266,48 @@ describe("Application", () => {
             const doc = await sharedApp.newDocument("TestDoc4");
             expect(sharedApp.activeView).not.toBeNull();
             expect(sharedApp.activeView?.document).toBe(doc);
+        });
+
+        test("a default new document is clean and can be discarded without a save", async () => {
+            const doc = await sharedApp.newDocument("Dự án 1");
+            const save = rs.spyOn(doc, "save");
+
+            expect(doc).toBeInstanceOf(Document);
+            expect((doc as Document).isDirty()).toBe(false);
+            await sharedApp.saveAllDirtyDocuments();
+            expect(save).not.toHaveBeenCalled();
+            expect(doc.discardIfPristine?.()).toBe(true);
+            expect(sharedApp.documents.has(doc)).toBe(false);
+            expect(save).not.toHaveBeenCalled();
+        });
+
+        test("new_document replaces the pristine startup document but preserves subsequent content", async () => {
+            const original = await sharedApp.newDocument("Dự án 1");
+            const tool = buildDocumentTools().find((item) => item.name === "new_document");
+            if (!tool) throw new Error("new_document is not registered");
+
+            const result = JSON.parse((await tool.handler({ name: "MCP drawing" })) as string);
+            expect(result).toEqual({
+                documentId: sharedApp.activeView?.document.id,
+                name: "MCP drawing",
+                creation: "replaced_pristine",
+                details: { replacedDocument: { documentId: original.id, name: "Dự án 1" } },
+            });
+            expect(original.isDisposed).toBe(true);
+            expect(sharedApp.documents.has(original)).toBe(false);
+
+            const current = sharedApp.activeView?.document;
+            if (!current) throw new Error("New document is not active");
+            try {
+                current.modelManager.addNode(new FolderNode({ document: current, name: "content" }));
+                const refused = JSON.parse((await tool.handler({ name: "Other drawing" })) as string);
+                expect(refused.error).toContain("already open");
+                expect(refused.documentId).toBe(current.id);
+                expect(sharedApp.activeView?.document).toBe(current);
+                expect(current.isDisposed).toBe(false);
+            } finally {
+                current.dispose();
+            }
         });
     });
 

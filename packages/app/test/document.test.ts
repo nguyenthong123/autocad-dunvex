@@ -3,11 +3,13 @@
 
 import {
     Constants,
+    FolderNode,
     History,
     type IApplication,
     InternalClassName,
     ModelManager,
     ObservableCollection,
+    Transaction,
 } from "@chili3d/core";
 import { createMockApplication } from "@chili3d/core/test-utils";
 import { afterEach, beforeEach, describe, expect, rs, test } from "@rstest/core";
@@ -165,6 +167,77 @@ describe("Document", () => {
             const openedDoc = await Document.open(mockApp, "non-existent");
 
             expect(openedDoc).toBeUndefined();
+        });
+    });
+
+    describe("discardIfPristine", () => {
+        test("discards a verified empty new document without saving or prompting", () => {
+            const view = { document } as NonNullable<IApplication["activeView"]>;
+            mockApp.views.push(view);
+            mockApp.activeView = view;
+            const save = rs.spyOn(document, "save");
+            document.markNewDocumentPristine();
+
+            expect(document.discardIfPristine()).toBe(true);
+            expect(document.isDisposed).toBe(true);
+            expect(mockApp.documents.has(document)).toBe(false);
+            expect(mockApp.views.find((item) => item === view)).toBeUndefined();
+            expect(mockApp.activeView).toBeUndefined();
+            expect(save).not.toHaveBeenCalled();
+        });
+
+        test("does not discard a document with content, even during an open transaction", () => {
+            document.markNewDocumentPristine();
+            const transaction = new Transaction(document, "create node");
+            transaction.start();
+            document.modelManager.addNode(new FolderNode({ document, name: "content" }));
+
+            expect(document.discardIfPristine()).toBe(false);
+            expect(mockApp.documents.has(document)).toBe(true);
+            transaction.commit();
+            expect(document.discardIfPristine()).toBe(false);
+        });
+
+        test("does not discard a document edited and then undone", () => {
+            document.markNewDocumentPristine();
+            document.modelManager.addNode(new FolderNode({ document, name: "content" }));
+            document.history.undo();
+
+            expect(document.modelManager.findNodes(() => true)).toHaveLength(0);
+            expect(document.discardIfPristine()).toBe(false);
+            expect(mockApp.documents.has(document)).toBe(true);
+        });
+
+        test("does not discard a renamed document even if the name is restored", () => {
+            document.markNewDocumentPristine();
+            document.name = "changed";
+            document.name = "test-document";
+            expect(document.discardIfPristine()).toBe(false);
+        });
+
+        test("does not discard an empty document once saving has started", async () => {
+            document.markNewDocumentPristine();
+            const saving = document.save();
+            expect(document.discardIfPristine()).toBe(false);
+            await saving;
+            expect(document.discardIfPristine()).toBe(false);
+        });
+
+        test("does not discard a document serialized for file export", () => {
+            document.markNewDocumentPristine();
+            document.serialize();
+            expect(document.discardIfPristine()).toBe(false);
+        });
+
+        test("does not discard an empty document loaded from storage", async () => {
+            const loaded = await Document.load(mockApp, document.serialize());
+            try {
+                if (!loaded) throw new Error("Document did not load");
+                expect(loaded.discardIfPristine?.()).toBe(false);
+                expect(mockApp.documents.has(loaded)).toBe(true);
+            } finally {
+                loaded?.dispose();
+            }
         });
     });
 
