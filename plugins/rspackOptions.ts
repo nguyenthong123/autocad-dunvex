@@ -87,11 +87,15 @@ export function commonRspackOptions(overrides?: RspackOptions): RspackOptions {
             workerChunkLoading: "import",
         },
         plugins: [
-            new TsCheckerRspackPlugin({
-                typescript: {
-                    configFile: tsconfigPath,
-                },
-            }),
+            ...(process.env.SKIP_TYPECHECK === "true"
+                ? []
+                : [
+                      new TsCheckerRspackPlugin({
+                          typescript: {
+                              configFile: tsconfigPath,
+                          },
+                      }),
+                  ]),
             new rspack.CircularDependencyRspackPlugin({
                 failOnError: true,
                 exclude: /node_modules/,

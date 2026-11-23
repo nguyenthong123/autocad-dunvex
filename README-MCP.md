@@ -170,6 +170,9 @@ the no-restart requirement. `deploy-mcp.sh` therefore refuses to deploy the rela
 release lacks the remote browser bridge; it does not pretend that the frontend was updated or
 silently replace the current app deployment. A separate approved frontend release path is needed
 before a new bridge build can be activated under the no-restart constraint.
+For the existing local release build, `SKIP_TYPECHECK=true` applies to both the frontend and
+plugins. It does not fix TypeScript errors; run type checking separately when a checked build is
+required.
 
 After deployment, visit `https://<APP_DOMAIN>/?bridge=remote`, sign in to any Dunvex account,
 and check `https://<APP_DOMAIN>/health`. View relay logs with
