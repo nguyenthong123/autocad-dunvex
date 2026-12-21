@@ -48,9 +48,9 @@ Protect the MCP API keys: a client with a write key can operate on the active do
 currently selected browser tab.
 
 Tool-call errors are structured `{code,message,details}`: `BROWSER_NOT_CONNECTED` when no
-signed-in `?bridge=remote` tab is connected (added in TASK-42; the live relay deployed
-2026-11-23 still returns `UNKNOWN_TOOL`/`SCOPE_FORBIDDEN` in that case until the fix is
-deployed), `UNKNOWN_TOOL` for a name the connected tab does not advertise,
+signed-in `?bridge=remote` tab is connected (added in TASK-42, deployed to the live relay
+in TASK-43 on 2026-12-21 and verified live with both keys while no tab was connected),
+`UNKNOWN_TOOL` for a name the connected tab does not advertise,
 `SCOPE_FORBIDDEN` when a read key calls a write tool, `CONFIRMATION_REQUIRED` for
 `delete_node` without `confirm:true`, and `OUTPUT_TOO_LARGE` for oversized text/image/base64
 output. Browser-supplied error text is relayed without stack-trace lines and with an
@@ -58,17 +58,21 @@ allowlisted `details` shape (`index`, `bytes`, `limitBytes`, `parameter`, `denie
 
 ## Reconciliation status (TASK-42, 2026-12-21)
 
-Local `dev` is 4 commits ahead of `origin/dev` (`e063a30b`, `6e91c635`, `4554c9a2`,
-`6f22630e`, 22–23/11/2026) and that exact HEAD is what live served on 2026-12-21:
-`/health` ok, `/version.json` + `/deploy-version.json` at `6f22630e`, `GET /mcp` 405,
-`POST /mcp` without/with a wrong key 401 with a structured body and no stack trace.
-End-to-end live verification with separate read/write test keys and a test account/drawing
-(read-key write block, pristine `new_document`, rectangle+dimension, screenshot, DXF/PDF
-export, confirmed delete, newest-tab routing/fallback) was **not** re-run in TASK-42
-because no test keys/login were available to that ticket without reading secret files;
-those paths are covered locally by `mcp-server` tests (fake browser) and the
+In TASK-43 (2026-12-21) the TASK-42 relay fix was committed as `db6b9382`, pushed to
+`origin/dev`, and deployed with `scripts/deploy-mcp.sh` (only `mcp-server` + `caddy`;
+the frontend release and `/version.json` remain at `6f22630e`, 2026-11-23). Live checks
+after deploy: `/health` ok, `GET /mcp` 405, `POST /mcp` without/with a wrong key 401 with
+a structured body and no stack trace, and both real keys returned
+`BROWSER_NOT_CONNECTED` with zero advertised tools while no browser tab was connected.
+End-to-end live drawing verification with a test account/drawing (read-key write block,
+pristine `new_document`, rectangle+dimension, screenshot, DXF/PDF export, confirmed
+delete, newest-tab routing/fallback) is still **not** done: no test account was signed
+in on the Mac and creating one would require setting a new production password through a
+secure channel, so TASK-43 stopped that part instead of using a real drawing. Those
+paths are covered locally by `mcp-server` tests (fake browser) and the
 `packages/ai` bridge/entity/file/document tests. See
-`docs/tasks/TASK-42-mcp-live-reconciliation.md` for the full table and what of TASK-20
+`docs/tasks/TASK-42-mcp-live-reconciliation.md` and
+`docs/tasks/TASK-43-mcp-deploy-live-acceptance.md` for the full table and what of TASK-20
 remains unimplemented (per-project session gateway, selection events, audit log,
 rate limiting, in-browser write confirmation).
 

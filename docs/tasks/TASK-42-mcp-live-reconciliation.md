@@ -1,6 +1,6 @@
 # TASK-42 — Đối chiếu MCP/live và nghiệm thu đầu-cuối an toàn
 
-> Trạng thái: `[?] WAITING_REVIEW` — AI Quản lý giao 2026-12-21, thợ bàn giao 2026-12-21 (xem BÀN GIAO cuối phiếu). Dừng CHỜ REVIEW. Không tự commit/push/deploy, không restart dịch vụ, không sửa dữ liệu thật. **CHƯA KIỂM đầu-cuối live bằng khóa read/write + tài khoản/bản vẽ TEST riêng (blocker ở BÀN GIAO §4) nên không DONE.**
+> Trạng thái: `[?] WAITING_REVIEW` — AI Quản lý giao 2026-12-21, thợ bàn giao 2026-12-21 (xem BÀN GIAO cuối phiếu). Dừng CHỜ REVIEW. **Cập nhật TASK-43 (2026-12-21): sửa `BROWSER_NOT_CONNECTED` + lọc stack đã commit `db6b9382`, push `origin/dev` và deploy riêng MCP relay; kiểm live cả 2 khóa khi chưa có tab đều trả `BROWSER_NOT_CONNECTED`. Vẫn CHƯA KIỂM đầu-cuối vẽ live bằng tài khoản/bản vẽ TEST riêng (blocker tài khoản test ở TASK-43 BÀN GIAO DEPLOY §4) nên không DONE.**
 
 ## Bối cảnh đã kiểm độc lập bởi AI Quản lý (2026-12-21 ~07:41 ICT)
 
