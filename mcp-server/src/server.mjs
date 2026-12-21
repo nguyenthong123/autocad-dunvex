@@ -101,13 +101,14 @@ function createProtocolServer(scope, bridge, config) {
 
     server.setRequestHandler(CallToolRequestSchema, async (request) => {
         const { name, arguments: args = {} } = request.params;
+        if (!bridge.hasConnectedBrowser()) {
+            return toolError("BROWSER_NOT_CONNECTED", "Open the app with ?bridge=remote and sign in first.", {
+                tool: name,
+            });
+        }
         const tool = bridge.getTool(name);
-        if (!tool || !toolsForScope([tool], scope).length) {
-            return toolError(
-                scope === "read" ? "SCOPE_FORBIDDEN" : "UNKNOWN_TOOL",
-                scope === "read" ? "This read-only API key cannot call this tool." : "Tool is not available.",
-                { tool: name },
-            );
+        if (!tool) {
+            return toolError("UNKNOWN_TOOL", "Tool is not available.", { tool: name });
         }
 
         const policyError = validateToolCall(tool, scope, args);
@@ -308,6 +309,10 @@ function createBrowserBridge(config, fetchImpl, log) {
 
     return {
         accept,
+        hasConnectedBrowser() {
+            const session = currentSession();
+            return Boolean(session?.authenticated);
+        },
         listTools() {
             const session = currentSession();
             return session?.authenticated ? [...session.tools.values()] : [];
@@ -385,19 +390,51 @@ function parseToolError(result) {
     if (!result?.ok) {
         return {
             code: "BROWSER_TOOL_ERROR",
-            message: result?.content || "The browser tool returned an error.",
+            message: safeErrorMessage(result?.content) || "The browser tool returned an error.",
             details: {},
         };
     }
     const parsed = parseJson(result.content);
     if (parsed && typeof parsed === "object" && typeof parsed.error === "string") {
         return {
-            code: parsed.code ?? "CAD_TOOL_ERROR",
-            message: parsed.error,
-            details: parsed.details ?? (parsed.index === undefined ? {} : { index: parsed.index }),
+            code:
+                typeof parsed.code === "string" && /^[A-Z][A-Z0-9_]{0,63}$/.test(parsed.code)
+                    ? parsed.code
+                    : "CAD_TOOL_ERROR",
+            message: safeErrorMessage(parsed.error) || "The browser tool returned an error.",
+            details: safeErrorDetails(parsed),
         };
     }
     return undefined;
+}
+
+/** Browser-supplied error text must never relay a stack trace or unbounded payload. */
+function safeErrorMessage(value) {
+    if (typeof value !== "string") return "";
+    const lines = value
+        .split(/\r?\n/)
+        .filter((line) => !/^\s*at\s+.*\(.*:\d+:\d+\)\s*$/.test(line))
+        .join("\n")
+        .trim();
+    return lines.slice(0, 1000);
+}
+
+function safeErrorDetails(parsed) {
+    const source =
+        parsed.details && typeof parsed.details === "object" && !Array.isArray(parsed.details)
+            ? parsed.details
+            : {};
+    const details = {};
+    for (const key of ["index", "bytes", "limitBytes"]) {
+        const value = source[key] ?? parsed[key];
+        if (typeof value === "number" && Number.isFinite(value)) details[key] = value;
+    }
+    if (typeof source.parameter === "string") details.parameter = source.parameter.slice(0, 64);
+    const denied = source.deniedNodeIds ?? parsed.deniedNodeIds;
+    if (Array.isArray(denied)) {
+        details.deniedNodeIds = denied.filter((id) => typeof id === "string").slice(0, 50);
+    }
+    return details;
 }
 
 function toolError(code, message, details = {}) {

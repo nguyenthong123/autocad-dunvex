@@ -1,6 +1,7 @@
 # TASK-20: Cổng Agent bên ngoài (Agent Gateway) — Nghiên cứu & Thiết kế
 
 > **Trạng thái:** `[ ] TODO` (chỉ nghiên cứu và thiết kế. Chưa triển khai. Cần người dùng phê duyệt phương án trước khi làm).
+> **Cập nhật đối chiếu TASK-42 (21/12/2026):** một phần cổng đã được triển khai/deploy ngoài phiếu này qua MCP relay (`mcp-server/` + `?bridge=remote`, khóa read/write riêng, tab mới nhất nhận lệnh + fallback, `new_document`/`add_entity`/`batch_add_entities`/`export_nodes` DXF/PDF/`capture_screenshot`, `bom_report`/`run_command` đã có trong registry) — xem `README-MCP.md` và `docs/tasks/TASK-42-mcp-live-reconciliation.md`. Phạm vi gốc TASK-20 **chưa đạt hết**: chưa cổng phiên gắn một dự án/một người dùng (bất kỳ tài khoản đăng nhập nào cũng nối được bridge, khóa write điều khiển tab mới nhất), chưa sự kiện chọn `subscribe_selection`, chưa nhật ký kiểm toán/rate-limit ở relay, chưa xác nhận ghi trong trình duyệt, chưa daemon cục bộ `chili3d-mcp` giai đoạn 1, chưa xử lý bucket `guest`. Vì vậy TASK-20 vẫn `[ ] TODO`, không đóng, các checkbox nghiệm thu dưới đây giữ nguyên chưa tick.
 > **Mức độ ưu tiên:** P1 (tính năng lớn, ảnh hưởng bảo mật)
 > **Phụ thuộc:** `TASK-06` (lưu trữ đám mây), `TASK-12` (xác thực), `TASK-17` (BOM), `TASK-19` (đang WAITING_REVIEW)
 > **Hướng dẫn chi tiết cho người thực hiện:** [docs/AGENT-GATEWAY-GUIDE.md](../AGENT-GATEWAY-GUIDE.md)

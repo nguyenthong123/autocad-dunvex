@@ -132,6 +132,23 @@ describe("MCP server", () => {
         assert.equal(code, 4003);
     });
 
+    it("reports BROWSER_NOT_CONNECTED instead of UNKNOWN_TOOL when no tab is connected", async () => {
+        await closeBrowserSockets();
+        for (const key of [WRITE_KEY, READ_KEY]) {
+            const client = await connectMcp(key);
+            const result = await client.callTool({
+                name: "get_document_state",
+                arguments: {},
+            });
+            assert.equal(result.isError, true);
+            assert.deepEqual(JSON.parse(result.content[0].text), {
+                code: "BROWSER_NOT_CONNECTED",
+                message: "Open the app with ?bridge=remote and sign in first.",
+                details: { tool: "get_document_state" },
+            });
+        }
+    });
+
     it("accepts a valid browser session from any account", async () => {
         await connectBrowser("other-user-session-jwt");
         const client = await connectMcp(WRITE_KEY);
@@ -190,7 +207,18 @@ describe("MCP server", () => {
             base64: "RFhG",
         });
 
+        const forbidden = await readClient.callTool({
+            name: "delete_node",
+            arguments: { id: "n1", confirm: true },
+        });
+        assert.equal(forbidden.isError, true);
+        assert.equal(JSON.parse(forbidden.content[0].text).code, "SCOPE_FORBIDDEN");
+
         const writeClient = await connectMcp(WRITE_KEY);
+        const unknown = await writeClient.callTool({ name: "nope_tool", arguments: {} });
+        assert.equal(unknown.isError, true);
+        assert.equal(JSON.parse(unknown.content[0].text).code, "UNKNOWN_TOOL");
+
         const writeTools = await writeClient.listTools();
         const deleteTool = writeTools.tools.find((tool) => tool.name === "delete_node");
         assert.ok(deleteTool);
@@ -245,6 +273,17 @@ describe("MCP server", () => {
             message: "invalid shape at input 2",
             details: { index: 2 },
         });
+    });
+
+    it("does not relay stack-trace lines from a browser tool error", async () => {
+        await connectBrowser();
+        const client = await connectMcp(WRITE_KEY);
+        const result = await client.callTool({ name: "get_stack_error", arguments: {} });
+        assert.equal(result.isError, true);
+        const payload = JSON.parse(result.content[0].text);
+        assert.equal(payload.code, "BROWSER_TOOL_ERROR");
+        assert.equal(payload.message, "boom");
+        assert.ok(!result.content[0].text.includes("server.mjs"));
     });
 
     async function connectMcp(key) {
@@ -313,6 +352,11 @@ describe("MCP server", () => {
                         description: "Test response size handling.",
                         parameters: { type: "object", properties: {} },
                     },
+                    {
+                        name: "get_stack_error",
+                        description: "Test stack-trace filtering.",
+                        parameters: { type: "object", properties: {} },
+                    },
                 ],
             }),
         );
@@ -339,6 +383,17 @@ describe("MCP server", () => {
                         id: message.id,
                         ok: true,
                         content: JSON.stringify("x".repeat(1_048_600)),
+                    }),
+                );
+                return;
+            }
+            if (message.name === "get_stack_error") {
+                socket.send(
+                    JSON.stringify({
+                        type: "result",
+                        id: message.id,
+                        ok: false,
+                        content: "boom\n    at handler (server.mjs:1:2)",
                     }),
                 );
                 return;
