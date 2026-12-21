@@ -65,14 +65,17 @@ after deploy: `/health` ok, `GET /mcp` 405, `POST /mcp` without/with a wrong key
 a structured body and no stack trace, and both real keys returned
 `BROWSER_NOT_CONNECTED` with zero advertised tools while no browser tab was connected.
 End-to-end live drawing verification with a test account/drawing (read-key write block,
-pristine `new_document`, rectangle+dimension, screenshot, DXF/PDF export, confirmed
-delete, newest-tab routing/fallback) is still **not** done: no test account was signed
-in on the Mac and creating one would require setting a new production password through a
-secure channel, so TASK-43 stopped that part instead of using a real drawing. Those
-paths are covered locally by `mcp-server` tests (fake browser) and the
+pristine `new_document` and its non-pristine guard, rectangle+dimension with measured
+bounds, screenshot, DXF/PDF export, confirmed delete, newest-tab routing/fallback) was
+completed in TASK-44 on 2026-12-21 on an empty test drawing, ending with the test
+document cleaned to zero nodes. One caveat: the first PDF export timed out
+(`TOOL_TIMEOUT`, cold exporter exceeding the relay timeout); immediate retries of
+rectangle-only and rectangle+dimension PDF exports succeeded in under 2 seconds. Those
+paths are also covered locally by `mcp-server` tests (fake browser) and the
 `packages/ai` bridge/entity/file/document tests. See
-`docs/tasks/TASK-42-mcp-live-reconciliation.md` and
-`docs/tasks/TASK-43-mcp-deploy-live-acceptance.md` for the full table and what of TASK-20
+`docs/tasks/TASK-42-mcp-live-reconciliation.md`,
+`docs/tasks/TASK-43-mcp-deploy-live-acceptance.md`, and
+`docs/tasks/TASK-44-mcp-live-e2e-test-drawing.md` for the full table and what of TASK-20
 remains unimplemented (per-project session gateway, selection events, audit log,
 rate limiting, in-browser write confirmation).
 

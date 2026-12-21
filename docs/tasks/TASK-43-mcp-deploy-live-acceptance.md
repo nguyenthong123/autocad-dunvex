@@ -1,6 +1,6 @@
 # TASK-43 — Commit/push, deploy sửa MCP và nghiệm thu live bằng bản vẽ test
 
-> Trạng thái: `[?] WAITING_REVIEW` — anh duyệt 2026-12-21 ~07:54 ICT; thợ đã commit/push + deploy MCP relay + kiểm live không khóa/khóa thật khi chưa có tab (xem `BÀN GIAO DEPLOY` cuối phiếu). **CHƯA KIỂM e2e vẽ trên bản vẽ TEST** (blocker tài khoản test ở BÀN GIAO DEPLOY §4) nên không DONE. Dừng CHỜ REVIEW.
+> Trạng thái: `[?] WAITING_REVIEW` — anh duyệt 2026-12-21 ~07:54 ICT; thợ đã commit/push + deploy MCP relay + kiểm live không khóa/khóa thật khi chưa có tab (xem `BÀN GIAO DEPLOY` cuối phiếu). Phần e2e vẽ trên bản vẽ TEST còn thiếu lúc bàn giao đã được nghiệm thu đạt ở TASK-44 cùng ngày 2026-12-21 (xem ghi chú cuối §4 và `TASK-44-mcp-live-e2e-test-drawing.md`); vẫn chờ Quản lý review nên chưa DONE.
 
 ## Căn cứ
 
@@ -79,9 +79,11 @@ Checklist e2e từng mục:
 
 Muốn đóng e2e cần anh/Quản lý cấp tài khoản TEST đăng nhập sẵn trên tab `?bridge=remote` với bản vẽ test trống (hoặc duyệt tạo tài khoản test qua kênh bí mật), rồi chạy lại checklist trên; khóa read/write hiện có đã dùng được qua file cấu hình trên Mac như phiếu cho phép.
 
+**Cập nhật TASK-44 (2026-12-21):** tài khoản test đã được tạo qua kênh bí mật và checklist e2e trên đã chạy live đạt trên bản vẽ test trống — khóa read chặn ghi `SCOPE_FORBIDDEN`, `new_document` pristine + guard, rectangle 120×60 + dimension 120, measure bounds khớp, screenshot, export DXF/PDF, xóa node confirm, tab mới nhất/fallback, cuối bản vẽ test sạch. Lưu ý export PDF lần đầu cold-start `TOOL_TIMEOUT`, retry đạt. Chi tiết evidence ở `TASK-44-mcp-live-e2e-test-drawing.md` §BÀN GIAO; phần e2e của TASK-43 coi như đã đóng, chờ review.
+
 ### 5. Trạng thái tài liệu / rủi ro còn lại
 
-- TASK-42/TASK-43/ROADMAP/README-MCP đã cập nhật: sửa relay đã deploy + kiểm live phần không tab; e2e vẽ vẫn CHƯA KIỂM. Không đóng TASK-20, không tuyên bố gia cố bảo mật xong.
+- TASK-42/TASK-43/ROADMAP/README-MCP đã cập nhật: sửa relay đã deploy + kiểm live phần không tab; e2e vẽ lúc bàn giao TASK-43 vẫn CHƯA KIỂM, sau đó đã nghiệm thu đạt ở TASK-44 (2026-12-21). Không đóng TASK-20, không tuyên bố gia cố bảo mật xong.
 - Rủi ro giữ nguyên như TASK-42 §6: bất kỳ tài khoản đăng nhập nào cũng nối được bridge và tab mới nhất nhận lệnh ghi của khóa write; chưa audit log từng tool call, chưa rate-limit/giới hạn phiên, chưa xác nhận ghi trong trình duyệt. Ngoài phạm vi phiếu này.
 - Không xoay khóa, không sửa frontend/schema/documentVersion, không đụng bản vẽ thật, không restart `chili3d`/`storage-api`.
 
