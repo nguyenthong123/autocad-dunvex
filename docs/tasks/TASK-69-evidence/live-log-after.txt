@@ -1,0 +1,54 @@
+TASK-69 live log after - 25/12/2026 ICT, 2 ban TEST rieng payload lon mo cung 1 tab/profile, burst prime+final ca hai trong throttle 1s, dong tab <300ms sau sua cuoi, mo lai cung profile. Chrome headless CDP profile rieng, MCP link test rieng thu hoi sau. Khong ghi token/mat khau.
+GET /health 200 {"status":"ok","version":"1.0.0"}
+GET /version.json 200 { "tipSha": "f3fa0c58303f518ca1b84d4e1949b89b3cc0d9d8", "tipShort": "f3fa0c58303f", "codeSha": "f3fa0c58303f518ca1b84d4e1949b89b3cc0d9d8", "codeShort": "f3fa0c58", "branch": "dev", "batch": "release", "builtAt": "2026-12-24T22:43:03.518Z", "deployedAt": "2026-12-24T22:43:03Z", "doc
+DOCS TASK69-A-multidirty-test bqjKNItUYkuE_tXKXG_xw | TASK69-B-multidirty-test F5kyjvVB6Aj_e01NUV2J9 TAG after SEED_TARGET 0 CYCLES 3,4
+DIALOG beforeunload
+CARD after-initial-open-a {"x":480.5234375,"y":365.875,"count":1}
+CLICK card-after-initial-open-a 481 366
+CLICK after-initial-home-icon 240 22
+CARD after-initial-open-b {"x":765.78125,"y":365.875,"count":1}
+CLICK card-after-initial-open-b 766 366
+LAYOUT after-initial-both-open {"inner":"1280x813","bg":"rgb(238, 238, 238)","overflowX":false,"scrollW":1280,"clientW":1280,"tabs":["TASK69-A-multidirty-test","TASK69-B-multidirty-test"],"treeBtn":{"x":0,"y":0,"w":0,"h":0,"left":0,"top":0,"right":0,"bottom":0,"display":"none","visibility":"visible","text":"Cây","ariaExpanded":"false"},"gizmo":{"x":0,"y":0,"w":0,"h":0,"left":0,"top":0,"right":0,"bottom":0,"display":"block","visibility":"visible"},"badge":{"x":12,"y":744,"w":184,"h":33,"left":12,"top":744,"right":196,"bottom":777,"display":"block","visibility":"visible","text":"Đồng bộ agent: đã cập nhật"},"command":{"x":8,"y":795,"w":68,"h":13,"left":8,"top":795,"right":76,"bottom":808,"display":"block","visibility":"visible"},"overlapBtnGizmo":null,"overlapBtnBadge":null,"overlapBtnCommand":null,"overlapBadgeCommand":false,"visibleTaskLabelCount":167,"visibleTaskLabelsHead":["TASK69-A-multidirty-test","TASK69-B-multidirty-test","TASK69-B-multidirty-test","TASK69-B-RenameProbe"],"visibleTaskLabelsTail":["TASK69-B-Hop-Seed-160","TASK69-B-Cycle1-Prime","TASK69-B-Cycle2-Prime","TASK69-B-Cycle2-Final"]}
+BOTH_OPEN after-initial tabs ["TASK69-A-multidirty-test","TASK69-B-multidirty-test"] overflowX false
+CREATE_LINK 201 scope write hasToken true
+TAB_SWITCH seed-A A ms 607
+CALL seed-initial-A get_document_state isError false ms 666 docName TASK69-A-multidirty-test nodeCount 165 {"ok":true,"result":{"hasActiveDocument":true,"name":"TASK69-A-multidirty-test","nodeCount":165,"nodes":[{"id":"4Yd0C89dkioxbekbdwhhY","type":"FolderNode","name":"Tạo Lớp / Thư mục1","parentId":"SXrXJGKmbJvtDeY8C7snx"},{
+STATE seed-initial-A A nodeCount 165 seed 160 cycle ["TASK69-A-Cycle2-Prime","TASK69-A-Cycle2-Final"]
+SEED_START A 160 / 0
+TAB_SWITCH seed-B B ms 605
+CALL seed-initial-B get_document_state isError false ms 735 docName TASK69-B-multidirty-test nodeCount 164 {"ok":true,"result":{"hasActiveDocument":true,"name":"TASK69-B-multidirty-test","nodeCount":164,"nodes":[{"id":"01WVJPCY_lZnMl5F4ezE_","type":"FolderNode","name":"TASK69-B-RenameProbe","parentId":"gfL7DVW_Din6WYZA2Bsho"}
+STATE seed-initial-B B nodeCount 164 seed 160 cycle ["TASK69-B-Cycle1-Prime","TASK69-B-Cycle2-Prime","TASK69-B-Cycle2-Final"]
+SEED_START B 160 / 0
+SERVER A seed-poll 200 serverVersion 21 jsonBytes 821100 gzipBytes 68628 seed 160 cycle ["TASK69-A-Cycle2-Prime","TASK69-A-Cycle2-Final"]
+SERVER B seed-poll 200 serverVersion 18 jsonBytes 819950 gzipBytes 68856 seed 160 cycle ["TASK69-B-Cycle1-Prime","TASK69-B-Cycle2-Prime","TASK69-B-Cycle2-Final"]
+LOCAL seed-poll {"docCount":14,"openMs":9,"docsMs":12,"mine":{"A":{"id":"bqjKNItUYkuE_tXKXG_xw","bytes":821022,"stringifyMs":3,"seed":160,"cycle":["TASK69-A-Cycle2-Prime","TASK69-A-Cycle2-Final"]},"B":{"id":"F5kyjvVB6Aj_e01NUV2J9","bytes":819886,"stringifyMs":3,"seed":160,"cycle":["TASK69-B-Cycle1-Prime","TASK69-B-Cycle2-Prime","TASK69-B-Cycle2-Final"]}},"outboxCount":0,"outbox":[]}
+FLUSH_OK seed ms 1355 serverVersionA 21 serverVersionB 18
+SEED_FINAL A seed 160 jsonBytes 821100 gzipBytes 68628 serverVersion 21 keepaliveExpected false
+SEED_FINAL B seed 160 jsonBytes 819950 gzipBytes 68856 serverVersion 18 keepaliveExpected false
+TAB_SWITCH baseline-state-A A ms 605
+CALL baseline-A get_document_state isError false ms 660 docName TASK69-A-multidirty-test nodeCount 165 {"ok":true,"result":{"hasActiveDocument":true,"name":"TASK69-A-multidirty-test","nodeCount":165,"nodes":[{"id":"4Yd0C89dkioxbekbdwhhY","type":"FolderNode","name":"Tạo Lớp / Thư mục1","parentId":"SXrXJGKmbJvtDeY8C7snx"},{
+STATE baseline-A A nodeCount 165 seed 160 cycle ["TASK69-A-Cycle2-Prime","TASK69-A-Cycle2-Final"]
+TAB_SWITCH baseline-state-B B ms 607
+CALL baseline-B get_document_state isError false ms 633 docName TASK69-B-multidirty-test nodeCount 164 {"ok":true,"result":{"hasActiveDocument":true,"name":"TASK69-B-multidirty-test","nodeCount":164,"nodes":[{"id":"01WVJPCY_lZnMl5F4ezE_","type":"FolderNode","name":"TASK69-B-RenameProbe","parentId":"gfL7DVW_Din6WYZA2Bsho"}
+STATE baseline-B B nodeCount 164 seed 160 cycle ["TASK69-B-Cycle1-Prime","TASK69-B-Cycle2-Prime","TASK69-B-Cycle2-Final"]
+LOCAL baseline {"docCount":14,"openMs":0,"docsMs":7,"mine":{"A":{"id":"bqjKNItUYkuE_tXKXG_xw","bytes":821022,"stringifyMs":3,"seed":160,"cycle":["TASK69-A-Cycle2-Prime","TASK69-A-Cycle2-Final"]},"B":{"id":"F5kyjvVB6Aj_e01NUV2J9","bytes":819886,"stringifyMs":2,"seed":160,"cycle":["TASK69-B-Cycle1-Prime","TASK69-B-Cycle2-Prime","TASK69-B-Cycle2-Final"]}},"outboxCount":0,"outbox":[]}
+PUTS baseline count 0 lastA null lastB null
+SERVER A cycle3-before 200 serverVersion 21 jsonBytes 821100 gzipBytes 68628 seed 160 cycle ["TASK69-A-Cycle2-Prime","TASK69-A-Cycle2-Final"]
+SERVER B cycle3-before 200 serverVersion 18 jsonBytes 819950 gzipBytes 68856 seed 160 cycle ["TASK69-B-Cycle1-Prime","TASK69-B-Cycle2-Prime","TASK69-B-Cycle2-Final"]
+LOCAL cycle3-before {"docCount":14,"openMs":0,"docsMs":4,"mine":{"A":{"id":"bqjKNItUYkuE_tXKXG_xw","bytes":821022,"stringifyMs":2,"seed":160,"cycle":["TASK69-A-Cycle2-Prime","TASK69-A-Cycle2-Final"]},"B":{"id":"F5kyjvVB6Aj_e01NUV2J9","bytes":819886,"stringifyMs":1,"seed":160,"cycle":["TASK69-B-Cycle1-Prime","TASK69-B-Cycle2-Prime","TASK69-B-Cycle2-Final"]}},"outboxCount":0,"outbox":[]}
+BURST cycle3 {"log":["Aprime-tab 2","Aprime-folder 115","Aprime-renamed 449","Bprime-tab 451","Bprime-folder 562","Bprime-renamed 638","Afinal-tab 640","Afinal-folder 752","Afinal-renamed 826","Bfinal-tab 828","Bfinal-folder 939","Bfinal-renamed 1013"],"totalMs":1013} markers {"APrime":"TASK69-A-Cycle3-Prime","BPrime":"TASK69-B-Cycle3-Prime","AFinal":"TASK69-A-Cycle3-Final","BFinal":"TASK69-B-Cycle3-Final"}
+CLOSE_TAB_NOW cycle3 elapsedMsSinceBurstReturn 0
+CLOSE_TAB_DISPATCHED cycle3 msSinceCloseStart 3
+DIALOG beforeunload
+NEW_TAB cycle3 200
+CARD cycle3-reopen-open-a {"x":480.5234375,"y":365.875,"count":1}
+CLICK card-cycle3-reopen-open-a 481 366
+CLICK cycle3-reopen-home-icon 240 22
+CARD cycle3-reopen-open-b {"x":765.78125,"y":365.875,"count":1}
+CLICK card-cycle3-reopen-open-b 766 366
+LAYOUT cycle3-reopen-both-open {"inner":"1280x813","bg":"rgb(238, 238, 238)","overflowX":false,"scrollW":1280,"clientW":1280,"tabs":[],"treeBtn":{"x":0,"y":0,"w":0,"h":0,"left":0,"top":0,"right":0,"bottom":0,"display":"none","visibility":"visible","text":"Cây","ariaExpanded":"false"},"gizmo":null,"badge":{"x":1213,"y":793,"w":59,"h":14,"left":1213,"top":793,"right":1272,"bottom":807,"display":"block","visibility":"visible","text":"● AI bridge"},"command":{"x":8,"y":795,"w":68,"h":13,"left":8,"top":795,"right":76,"bottom":808,"display":"block","visibility":"visible"},"overlapBtnGizmo":null,"overlapBtnBadge":null,"overlapBtnCommand":null,"overlapBadgeCommand":false,"visibleTaskLabelCount":2,"visibleTaskLabelsHead":["TASK69-A-multidirty-test","TASK69-B-multidirty-test"],"visibleTaskLabelsTail":["TASK69-A-multidirty-test","TASK69-B-multidirty-test"]}
+BOTH_OPEN cycle3-reopen tabs [] overflowX false
+LOCAL cycle3-after-reopen-immediate {"docCount":14,"openMs":12,"docsMs":12,"mine":{"A":{"id":"bqjKNItUYkuE_tXKXG_xw","bytes":821385,"stringifyMs":3,"seed":160,"cycle":["TASK69-A-Cycle2-Prime","TASK69-A-Cycle2-Final","TASK69-A-Cycle3-Prime","TASK69-A-Cycle3-Final"]},"B":{"id":"F5kyjvVB6Aj_e01NUV2J9","bytes":820249,"stringifyMs":2,"seed":160,"cycle":["TASK69-B-Cycle1-Prime","TASK69-B-Cycle2-Prime","TASK69-B-Cycle2-Final","TASK69-B-Cycle3-Prime","TASK69-B-Cycle3-Final"]}},"outboxCount":1,"outbox":[{"table":"documents","recordId":"bqjKNItUYkuE_tXKXG_xw","attempts":1,"conflict":true,"lastError":"VERSION_CONFLICT","valueBytes":821385,"cycle":["TASK69-A-Cycle2-Prime","TASK69-A-Cycle2-Final","TASK69-A-Cycle3-Prime","TASK69-A-Cycle3-Final"]}]}
+UNCAUGHT Error: tab not found TASK69-A-multidirty-test
+    at switchTab (file:///private/tmp/task69-live.mjs:122:17)
+    at async file:///private/tmp/task69-live.mjs:326:27

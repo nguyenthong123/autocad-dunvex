@@ -235,6 +235,48 @@ describe("ApiCloudStorage", () => {
             expect(await storage.isDirty(DB, TABLE, ID)).toBe(false);
         });
 
+        test("TASK-69: stale baseVersion snapshot enqueued after own upload lands does not self-conflict", async () => {
+            // Fake server: current version 7; a PUT whose baseVersion is
+            // not 7 gets a real 409, exactly like production.
+            const payloads: Array<{ name: string; baseVersion?: number }> = [];
+            const fetchSpy = rs.fn(async (_input: string | URL | Request, init?: RequestInit) => {
+                const payload = JSON.parse(init?.body as string);
+                payloads.push({ name: payload.name, baseVersion: payload.baseVersion });
+                if (payloads.length === 1) {
+                    return new Response(JSON.stringify({ ok: true, version: 7 }), { status: 200 });
+                }
+                if (payload.baseVersion !== 7) {
+                    return new Response(JSON.stringify({ error: "VERSION_CONFLICT", currentVersion: 7 }), {
+                        status: 409,
+                    });
+                }
+                return new Response(JSON.stringify({ ok: true, version: 8 }), { status: 200 });
+            });
+            rs.stubGlobal("fetch", fetchSpy);
+
+            const storage = new ApiCloudStorage({ baseUrl: "/api/storage" });
+            await storage.createDBIfNeeded(DB, [TABLE]);
+
+            await storage.put(DB, TABLE, ID, { id: ID, name: "Prime", baseVersion: 6 });
+            await storage.flushOutbox();
+            expect(storage.getPendingSyncCount()).toBe(0);
+
+            // Burst final save snapshotted baseVersion 6 before the prime
+            // upload landed, but its enqueue only happens now, after the
+            // prime row already dequeued (parallel multi-document
+            // pagehide save, TASK-69 live cycle 3). It must upload with
+            // the self-earned version 7 instead of parking as conflict.
+            await storage.put(DB, TABLE, ID, { id: ID, name: "Final", baseVersion: 6 });
+            await storage.flushOutbox();
+
+            expect(payloads).toEqual([
+                { name: "Prime", baseVersion: 6 },
+                { name: "Final", baseVersion: 7 },
+            ]);
+            expect(storage.getPendingSyncCount()).toBe(0);
+            expect(await storage.isDirty(DB, TABLE, ID)).toBe(false);
+        });
+
         test("should return true when API fails but fallback succeeds", async () => {
             const docData = { id: ID, name: "Offline Plan" };
             const fetchSpy = rs.fn(async (_input: string | URL | Request, _init?: RequestInit) => {

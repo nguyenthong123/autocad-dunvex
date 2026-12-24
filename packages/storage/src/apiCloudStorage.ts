@@ -18,6 +18,14 @@ export class ApiCloudStorage implements IStorage {
     private readonly _fallback?: IndexedDBStorage;
     private readonly _outbox: OutboxManager;
     private readonly _versionCache = new Map<string, number>();
+    // TASK-69: versions this session earned from its own successful
+    // uploads. A burst save can snapshot baseVersion before the previous
+    // upload of the same document lands, then enqueue after that upload
+    // already dequeued; sending the stale base 409s against itself and
+    // parks the newest snapshot as a conflict. Only self-earned versions
+    // are used to lift a stale base at send time, so a genuine conflict
+    // from another device/tab still surfaces as 409.
+    private readonly _selfEarnedVersions = new Map<string, number>();
 
     constructor(options: CloudStorageOptions = {}) {
         this._baseUrl = (options.baseUrl ?? "/api/storage").replace(/\/+$/, "");
@@ -234,6 +242,11 @@ export class ApiCloudStorage implements IStorage {
             return { ok: false, status: 401, error: "UNAUTHORIZED" };
         }
 
+        const selfEarned = this._selfEarnedVersions.get(item.scopedId);
+        if (selfEarned !== undefined && (item.baseVersion === undefined || item.baseVersion < selfEarned)) {
+            item.baseVersion = selfEarned;
+        }
+
         const url = `${this._baseUrl}/${encodeURIComponent(item.database)}/${encodeURIComponent(item.table)}/${encodeURIComponent(item.recordId)}`;
         try {
             const payload = {
@@ -269,6 +282,7 @@ export class ApiCloudStorage implements IStorage {
                 const resData = await response.json().catch(() => ({}));
                 // Upload used the frozen token; only refresh the live session's version map if unchanged.
                 if (this.sessionStillCurrent(sent) && typeof resData?.version === "number") {
+                    this._selfEarnedVersions.set(item.scopedId, resData.version);
                     await this.setVersion(item.database, item.scopedId, resData.version);
                 }
                 return { ok: true, status: response.status, version: resData?.version };
