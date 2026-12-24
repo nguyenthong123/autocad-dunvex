@@ -66,6 +66,7 @@ describe("OutboxManager", () => {
         };
 
         await outbox.enqueue(item);
+        await outbox.processQueue();
 
         expect(sendCount).toBe(1);
         expect(outbox.getPendingCount()).toBe(0);
@@ -103,6 +104,7 @@ describe("OutboxManager", () => {
         };
 
         await outbox.enqueue(item);
+        await outbox.processQueue();
 
         expect(sendCount).toBe(1);
         expect(outbox.getPendingCount()).toBe(1);
@@ -140,6 +142,7 @@ describe("OutboxManager", () => {
             attempts: 0,
         };
         await session1Outbox.enqueue(item);
+        await session1Outbox.processQueue();
         session1Outbox.dispose();
 
         // 2. Session 2: app re-starts after power restored
@@ -196,11 +199,120 @@ describe("OutboxManager", () => {
             updatedAt: Date.now(),
             attempts: 0,
         });
+        await outbox.processQueue();
         expect(sends).toBe(1);
         expect(outbox.getItem(`${DB}:${TABLE}:doc-big`)?.conflict).toBe(true);
         expect(outbox.getItem(`${DB}:${TABLE}:doc-big`)?.lastError).toBe("PAYLOAD_TOO_LARGE");
         await outbox.processQueue();
         expect(sends).toBe(1);
+        outbox.dispose();
+    });
+
+    test("TASK-68: enqueue returns once persisted, without waiting for the upload", async () => {
+        const fallback = new IndexedDBStorage();
+        await fallback.createDBIfNeeded(DB, [TABLE, "_outbox"]);
+
+        let releaseSend: (() => void) | undefined;
+        const sendBlocked = new Promise<void>((resolve) => {
+            releaseSend = resolve;
+        });
+        let sendStarted = false;
+        const outbox = new OutboxManager({
+            fallback,
+            sendFn: async () => {
+                sendStarted = true;
+                await sendBlocked;
+                return { ok: true, version: 1 };
+            },
+        });
+        await outbox.init(DB);
+
+        const item: OutboxItem = {
+            id: outbox.makeKey(DB, TABLE, "doc-large"),
+            database: DB,
+            table: TABLE,
+            recordId: "doc-large",
+            scopedId: "doc-large",
+            ownerUserId: null,
+            value: { id: "doc-large", name: "Large drawing" },
+            updatedAt: Date.now(),
+            attempts: 0,
+        };
+
+        // The upload is still blocked, yet enqueue must resolve: the
+        // document save queue behind it has to snapshot burst edits to
+        // IndexedDB instead of waiting out the PUT (TASK-68 live loss).
+        const enqueued = await Promise.race([
+            outbox.enqueue(item).then(() => "enqueued"),
+            new Promise<string>((resolve) => setTimeout(() => resolve("timed-out"), 1000)),
+        ]);
+        expect(enqueued).toBe("enqueued");
+        expect(sendStarted).toBe(true);
+        expect(outbox.getPendingCount()).toBe(1);
+        const inDb = await fallback.get(DB, "_outbox", item.id);
+        expect(inDb?.recordId).toBe("doc-large");
+
+        releaseSend?.();
+        await outbox.processQueue();
+        expect(outbox.getPendingCount()).toBe(0);
+        expect(await fallback.get(DB, "_outbox", item.id)).toBeUndefined();
+        outbox.dispose();
+    });
+
+    test("TASK-68: newer enqueue during upload survives and inherits earned baseVersion", async () => {
+        const fallback = new IndexedDBStorage();
+        await fallback.createDBIfNeeded(DB, [TABLE, "_outbox"]);
+
+        let releaseFirst: (() => void) | undefined;
+        const firstBlocked = new Promise<void>((resolve) => {
+            releaseFirst = resolve;
+        });
+        const sent: Array<{ name: string; baseVersion?: number }> = [];
+        const outbox = new OutboxManager({
+            fallback,
+            sendFn: async (item: OutboxItem) => {
+                sent.push({ name: item.value.name, baseVersion: item.baseVersion });
+                if (sent.length === 1) {
+                    await firstBlocked;
+                    return { ok: true, version: 5 };
+                }
+                return { ok: true, version: 6 };
+            },
+        });
+        await outbox.init(DB);
+
+        const makeItem = (name: string): OutboxItem => ({
+            id: outbox.makeKey(DB, TABLE, "doc-burst"),
+            database: DB,
+            table: TABLE,
+            recordId: "doc-burst",
+            scopedId: "doc-burst",
+            ownerUserId: null,
+            value: { id: "doc-burst", name },
+            baseVersion: 4,
+            updatedAt: Date.now(),
+            attempts: 0,
+        });
+
+        await outbox.enqueue(makeItem("Burst7"));
+        // Burst edits land while the Burst7 upload is still in flight.
+        await outbox.enqueue(makeItem("Burst9"));
+        expect(outbox.getPendingCount()).toBe(1);
+        expect(outbox.getItem(outbox.makeKey(DB, TABLE, "doc-burst"))?.value.name).toBe("Burst9");
+
+        releaseFirst?.();
+        await outbox.processQueue();
+
+        // Both snapshots uploaded in order; the newer one carried the
+        // version earned by the older upload instead of 409ing on the
+        // stale baseVersion, and was not dequeued by the older success.
+        expect(sent).toEqual([
+            { name: "Burst7", baseVersion: 4 },
+            { name: "Burst9", baseVersion: 5 },
+        ]);
+        expect(outbox.getPendingCount()).toBe(0);
+        expect(await outbox.isDirty(DB, TABLE, "doc-burst")).toBe(false);
+        expect(await fallback.get(DB, "_outbox", outbox.makeKey(DB, TABLE, "doc-burst"))).toBeUndefined();
         outbox.dispose();
     });
 });

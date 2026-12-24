@@ -155,6 +155,7 @@ describe("ApiCloudStorage", () => {
 
             const success = await storage.put(DB, TABLE, ID, docData);
             expect(success).toBe(true);
+            await storage.flushOutbox();
 
             expect(fetchSpy).toHaveBeenCalledTimes(1);
             const [url, init] = fetchSpy.mock.calls[0];
@@ -178,13 +179,60 @@ describe("ApiCloudStorage", () => {
             await storage.createDBIfNeeded(DB, [TABLE]);
 
             await storage.put(DB, TABLE, ID, { id: ID, name: "Small" });
+            await storage.flushOutbox();
             expect(fetchSpy.mock.calls[0][1]?.keepalive).toBe(true);
 
             // Over the 60KB keepalive guard (browser cap is 64KB): the
             // upload must not claim keepalive or Chrome rejects it.
             await storage.put(DB, TABLE, ID, { id: ID, name: "Large", blob: "x".repeat(61_000) });
+            await storage.flushOutbox();
             const lastInit = fetchSpy.mock.calls[fetchSpy.mock.calls.length - 1][1];
             expect(lastInit?.keepalive).toBe(false);
+        });
+
+        test("TASK-68: put returns before a blocked large upload finishes; burst put uploads latest", async () => {
+            let releaseFirst: (() => void) | undefined;
+            const firstBlocked = new Promise<void>((resolve) => {
+                releaseFirst = resolve;
+            });
+            const payloads: Array<{ name: string; baseVersion?: number }> = [];
+            const fetchSpy = rs.fn(async (_input: string | URL | Request, init?: RequestInit) => {
+                const payload = JSON.parse(init?.body as string);
+                payloads.push({ name: payload.name, baseVersion: payload.baseVersion });
+                if (payloads.length === 1) {
+                    await firstBlocked;
+                    return new Response(JSON.stringify({ ok: true, version: 7 }), { status: 200 });
+                }
+                return new Response(JSON.stringify({ ok: true, version: 8 }), { status: 200 });
+            });
+            rs.stubGlobal("fetch", fetchSpy);
+
+            const storage = new ApiCloudStorage({ baseUrl: "/api/storage" });
+            await storage.createDBIfNeeded(DB, [TABLE]);
+
+            // First save must resolve on local durability alone, while its
+            // PUT is still blocked, so the document queue can snapshot the
+            // burst edit that follows instead of losing it on tab close.
+            const firstPut = await Promise.race([
+                storage.put(DB, TABLE, ID, { id: ID, name: "Burst7" }).then(() => "put-returned"),
+                new Promise<string>((resolve) => setTimeout(() => resolve("timed-out"), 1000)),
+            ]);
+            expect(firstPut).toBe("put-returned");
+            expect(storage.getPendingSyncCount()).toBe(1);
+
+            await storage.put(DB, TABLE, ID, { id: ID, name: "Burst9" });
+            const fallback = (storage as any)._fallback;
+            expect((await fallback.get(DB, TABLE, ID)).name).toBe("Burst9");
+
+            releaseFirst?.();
+            await storage.flushOutbox();
+
+            expect(payloads).toEqual([
+                { name: "Burst7", baseVersion: undefined },
+                { name: "Burst9", baseVersion: 7 },
+            ]);
+            expect(storage.getPendingSyncCount()).toBe(0);
+            expect(await storage.isDirty(DB, TABLE, ID)).toBe(false);
         });
 
         test("should return true when API fails but fallback succeeds", async () => {
