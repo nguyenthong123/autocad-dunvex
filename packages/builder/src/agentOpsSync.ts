@@ -23,8 +23,11 @@ export function startAgentOpsSync(app: IApplication): void {
     const badge = document.createElement("div");
     badge.id = "dunvex-agent-sync";
     badge.setAttribute("role", "status");
+    // TASK-52: sit above the 24px statusbar/Command row (12px gap) and use the
+    // theme panel/foreground tokens — --text-color does not exist, so its dark
+    // fallback was unreadable on the dark background.
     badge.style.cssText =
-        "position:fixed;left:12px;bottom:12px;z-index:9999;padding:7px 11px;border-radius:999px;background:var(--background-color,#fff);color:var(--text-color,#222);border:1px solid var(--border-color,#ccc);box-shadow:0 4px 16px rgba(0,0,0,.18);font:12px system-ui;max-width:min(92vw,420px);display:none";
+        "position:fixed;left:12px;bottom:36px;z-index:9999;box-sizing:border-box;padding:7px 11px;border-radius:999px;background:var(--panel-background-color,#fff);color:var(--foreground-color,#222);border:1px solid var(--border-color,#ccc);box-shadow:0 4px 16px rgba(0,0,0,.18);font:500 12px/1.4 system-ui;max-width:min(calc(100vw - 24px),420px);overflow-wrap:anywhere;pointer-events:none;display:none";
     document.body.append(badge);
     let running = false;
     const show = (text: string) => {
