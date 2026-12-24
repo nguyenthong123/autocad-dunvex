@@ -97,3 +97,13 @@ Các điểm trên xác nhận luồng AI thiếu một số bảo vệ/kiểm c
 - `npm run check`: **Mã thoát 0** (Biome lint & format 0 lỗi).
 - `npm run test`: **Mã thoát 0** (593 test files passed, 1 skipped; 10,059 tests passed, 1 skipped; 27 node server tests passed).
 - `npm run build`: **Mã thoát 0** (Rspack compile thành công toàn bộ bundle và plugins; 2 warnings khuyến cáo dung lượng Three.js/WASM).
+
+---
+## BÀN GIAO BỔ SUNG 24/12/2026 — kiểm lại phần không cần login/key/bản vẽ thật (CHỜ REVIEW, không tự đóng)
+- Cây kiểm: branch `dev`, HEAD lúc bắt đầu `9ca7dad28fac70ef7fcc10605a8869881ba1c2e5` (cây sạch); trong lúc chạy full, HEAD chuyển `e6c5c2be7ef4ce179d36256604313fdead662a72` do commit khác, 2 file config của lượt này vẫn chưa commit. Không login, không dùng API key thật, không mở/sửa bản vẽ thật, không deploy.
+- Đã kiểm lại: 103/103 PASS (capabilityEngine 77 + app boolean 26). `verifyThroughCut` + cờ `throughCut` còn trong capabilityEngine/capabilities.generated.
+- CHƯA KIỂM: AI cắt xuyên tường trên bản vẽ thật, gồm ca cutter không giao/transform lệch trên dữ liệu thật.
+
+- Full suite lần 1: rstest 624 file pass / 1 file FAIL `mcp-server/test/server.test.mjs` (No tests found — rstest nhặt file node:test), 10.417 test pass / 1 skipped. File MCP chạy đúng runner `node --test` pass 13/13. Đã sửa tối thiểu: `rstest.config.ts` exclude thêm `mcp-server/**` (như `server/**`) và `package.json` thêm file MCP vào lệnh `node --test` của `npm test` để không mất coverage. Chạy lại full sau sửa: rstest 624 file pass / 1 skipped, 10.417 test pass / 1 skipped; node --test server+MCP 48/48 pass; `npm run test` exit 0.
+- Biome check (không --write) trên ai/app-commands/ui-project/three/server: exit 0, 224 warnings + 893 infos có sẵn, không tự sửa hàng loạt.
+- Trạng thái giữ `[?] WAITING_REVIEW`, không chuyển DONE, chưa commit/push/deploy trong lượt này.

@@ -6,7 +6,7 @@ import packages from "./package.json" with { type: "json" };
 const configDir = import.meta.dirname;
 
 export default defineConfig({
-    exclude: ["**/cpp/**", "server/**"],
+    exclude: ["**/cpp/**", "server/**", "mcp-server/**"],
     coverage: {
         exclude: ["**/wasm/lib/**", "**/test-utils/**"],
     },

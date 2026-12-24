@@ -213,3 +213,13 @@ Dưới đây là số liệu đo đạc thực tế từ Git repository tại t
   - `nginx -t` trong container chili3d: syntax ok. Có cảnh báo trùng khai báo `wasm` tại `nginx.conf` dòng 9, cần dọn sau.
   - RAM: chili3d 10,19 MiB / 128 MiB; storage-api 23,36 MiB / 64 MiB.
 - **Chưa kiểm chứng:** gọi API thật với khóa thật của hãng nào (chưa có). Chỉ kiểm chứng route và upstream trả lỗi xác thực đúng.
+
+---
+## BÀN GIAO BỔ SUNG 24/12/2026 — kiểm lại phần không cần login/key/bản vẽ thật (CHỜ REVIEW, không tự đóng)
+- Cây kiểm: branch `dev`, HEAD lúc bắt đầu `9ca7dad28fac70ef7fcc10605a8869881ba1c2e5` (cây sạch); trong lúc chạy full, HEAD chuyển `e6c5c2be7ef4ce179d36256604313fdead662a72` do commit khác, 2 file config của lượt này vẫn chưa commit. Không login, không dùng API key thật, không mở/sửa bản vẽ thật, không deploy.
+- Đã kiểm lại: 131/131 PASS (providerRegistry/discovery/chatPanel) + server llmProxy/storage trong nhóm SERVER 35/35 PASS.
+- CHƯA KIỂM: dán API key thật từng hãng để discovery danh sách model thật và chat thật qua proxy.
+
+- Full suite lần 1: rstest 624 file pass / 1 file FAIL `mcp-server/test/server.test.mjs` (No tests found — rstest nhặt file node:test), 10.417 test pass / 1 skipped. File MCP chạy đúng runner `node --test` pass 13/13. Đã sửa tối thiểu: `rstest.config.ts` exclude thêm `mcp-server/**` (như `server/**`) và `package.json` thêm file MCP vào lệnh `node --test` của `npm test` để không mất coverage. Chạy lại full sau sửa: rstest 624 file pass / 1 skipped, 10.417 test pass / 1 skipped; node --test server+MCP 48/48 pass; `npm run test` exit 0.
+- Biome check (không --write) trên ai/app-commands/ui-project/three/server: exit 0, 224 warnings + 893 infos có sẵn, không tự sửa hàng loạt.
+- Trạng thái giữ `[?] WAITING_REVIEW`, không chuyển DONE, chưa commit/push/deploy trong lượt này.

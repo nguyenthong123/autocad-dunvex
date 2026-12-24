@@ -79,3 +79,13 @@
    - `server/test/storageServer.test.mjs`: Kiểm thử phân quyền truy cập, từ chối khi thiếu master key, kiểm tra tính bảo mật ciphertext trong SQLite (không chứa plaintext), và xác minh API không bao giờ rò rỉ key.
    - `server/test/llmProxy.test.mjs`: Kiểm thử phân giải và giải mã credential từ user vault, gắn đúng Bearer key vào upstream và không chuyển tiếp user token sang nhà cung cấp AI.
    - 100% tests vượt qua thành công.
+
+---
+## BÀN GIAO BỔ SUNG 24/12/2026 — kiểm lại phần không cần login/key/bản vẽ thật (CHỜ REVIEW, không tự đóng)
+- Cây kiểm: branch `dev`, HEAD lúc bắt đầu `9ca7dad28fac70ef7fcc10605a8869881ba1c2e5` (cây sạch); trong lúc chạy full, HEAD chuyển `e6c5c2be7ef4ce179d36256604313fdead662a72` do commit khác, 2 file config của lượt này vẫn chưa commit. Không login, không dùng API key thật, không mở/sửa bản vẽ thật, không deploy.
+- Đã kiểm lại: 123/123 PASS (settings/chatPanel) + server storage/llmProxy 35/35 PASS. Bảng `ai_credentials` + mã lỗi `ENCRYPTION_KEY_NOT_CONFIGURED` còn trong server/storageServer.mjs.
+- CHƯA KIỂM: đăng nhập tài khoản thật, lưu/nhớ key, tải lại trang khôi phục, và master key vault trên VPS thật.
+
+- Full suite lần 1: rstest 624 file pass / 1 file FAIL `mcp-server/test/server.test.mjs` (No tests found — rstest nhặt file node:test), 10.417 test pass / 1 skipped. File MCP chạy đúng runner `node --test` pass 13/13. Đã sửa tối thiểu: `rstest.config.ts` exclude thêm `mcp-server/**` (như `server/**`) và `package.json` thêm file MCP vào lệnh `node --test` của `npm test` để không mất coverage. Chạy lại full sau sửa: rstest 624 file pass / 1 skipped, 10.417 test pass / 1 skipped; node --test server+MCP 48/48 pass; `npm run test` exit 0.
+- Biome check (không --write) trên ai/app-commands/ui-project/three/server: exit 0, 224 warnings + 893 infos có sẵn, không tự sửa hàng loạt.
+- Trạng thái giữ `[?] WAITING_REVIEW`, không chuyển DONE, chưa commit/push/deploy trong lượt này.
