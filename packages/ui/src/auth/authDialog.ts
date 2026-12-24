@@ -163,7 +163,7 @@ export function showAuthDialog(onSuccess?: (user: AuthUser) => void): void {
     const form = document.createElement("form");
     form.className = style.form;
     form.noValidate = true;
-    const makeField = (label: string, type: string, placeholder: string, autocomplete: string) => {
+    const makeField = (label: string, type: string, placeholder: string, autocomplete: AutoFill) => {
         const wrap = document.createElement("label");
         wrap.className = style.field;
         const span = document.createElement("span");
@@ -247,7 +247,7 @@ export function showAuthDialog(onSuccess?: (user: AuthUser) => void): void {
                 OTP_SEND_LIMIT: "Đã gửi quá 5 mã trong 1 giờ, thử lại sau",
                 EMAIL_DELIVERY_FAILED: "Chưa gửi được email OTP, thử lại sau",
             }) as Record<string, string>
-        )[data?.code] ??
+        )[data?.code ?? ""] ??
         data?.error ??
         "Thao tác thất bại, vui lòng thử lại";
 

@@ -172,7 +172,7 @@ describe("Document", () => {
 
     describe("discardIfPristine", () => {
         test("discards a verified empty new document without saving or prompting", () => {
-            const view = { document } as NonNullable<IApplication["activeView"]>;
+            const view = { document } as unknown as NonNullable<IApplication["activeView"]>;
             mockApp.views.push(view);
             mockApp.activeView = view;
             const save = rs.spyOn(document, "save");

@@ -99,7 +99,7 @@ export class ThreeGeometry extends ThreeVisualObject implements IVisualGeometry 
     }
 
     override updateWorldMatrix(updateParents?: boolean, updateChildren?: boolean): void {
-        super.updateWorldMatrix(updateParents, updateChildren);
+        super.updateWorldMatrix(updateParents ?? false, updateChildren ?? false);
         this._worldBox = undefined;
         this.context?.markInstanceBatchesDirty?.();
     }

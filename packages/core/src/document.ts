@@ -16,6 +16,7 @@ export interface IDocument extends IPropertyChanged, IDisposable {
     readonly selection: ISelection;
     readonly picker: IPicker;
     readonly id: string;
+    readonly isDisposed: boolean;
     readonly history: History;
     readonly visual: IVisual;
     readonly application: IApplication;

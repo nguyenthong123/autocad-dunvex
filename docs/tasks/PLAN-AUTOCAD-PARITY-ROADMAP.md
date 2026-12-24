@@ -1,0 +1,74 @@
+# Kế hoạch hoàn thiện Dunvex CAD so với AutoCAD
+
+Ngày lập: 24/12/2026
+Người lập/quản lý: muse quản lý
+Người thực thi chính: ai thợ
+Chủ dự án chốt hướng: anh Thong
+
+## Vai trò bắt buộc
+
+### muse quản lý
+- Nắm kế hoạch tổng, thứ tự ưu tiên và trạng thái từng phiếu.
+- Kiểm code/màn hình/live trước khi giao việc; viết phiếu hẹp có bằng chứng, phạm vi, ngoài phạm vi và tiêu chí nghiệm thu.
+- Giao việc cho ai thợ qua kết nối Muse Network, theo dõi từng bước, không để hai AI đứng yên khi còn việc đã chốt.
+- Kiểm chéo độc lập mọi bàn giao: đọc diff/commit/phiếu, chạy lại test cần thiết, kiểm live và test thật trên trình duyệt sau deploy bằng cách load lại tab.
+- Tự duyệt deploy khi kiểm chéo đạt; chỉ hỏi anh Thong khi có quyết định thuộc về anh, dữ liệu thật, đăng nhập/mật khẩu, hoặc điểm kẹt chỉ anh xử lý được.
+- Báo anh ngắn gọn: đang làm gì, đã kiểm gì, chưa kiểm gì, chờ ai/cái gì, bước tiếp.
+- Trực tiếp phụ trách phần server Go khi anh Thong chốt; không giành phần UI CAD của ai thợ trừ khi ai thợ kẹt và anh đồng ý.
+
+### ai thợ
+- Nhận một phiếu hẹp tại một thời điểm, sửa code/test trong phạm vi phiếu.
+- Báo muse quản lý theo từng bước: bước đang làm, file đang sửa, test đã chạy/kết quả, commit, điểm kẹt, bước tiếp. Không báo trạng thái chung chung.
+- Tự kiểm màn hình thật khi làm xong; ghi BÀN GIAO ở cuối phiếu và nhắn báo cáo cho muse quản lý, không chỉ ghi file.
+- Commit/push/deploy theo phê duyệt trong phiếu; ghi rõ release, health/version, rollback và phần CHƯA KIỂM.
+- Không tự mở rộng scope, không tự đóng DONE, không đụng dữ liệu thật/token/mật khẩu ngoài phạm vi.
+- Nếu mất kết nối Mac/máy không tới được: nhắn WhatsApp báo anh Thong chạy lại máy tính.
+
+## Nguyên tắc nghiệm thu chung
+- Một phiếu = một nhóm lỗi/tính năng hẹp; xong phiếu này mới sang phiếu tiếp.
+- Test bằng hành động thật trên trình duyệt sau deploy: load lại tab, đăng nhập tài khoản test khi cần, thao tác như người dùng, kiểm desktop/điện thoại, sáng/tối khi phiếu chạm giao diện.
+- Số liệu/kích thước/đối tượng phải đối chiếu được; không relay claim của ai thợ thành kết quả đã kiểm.
+- Phần chưa kiểm thật phải ghi CHƯA KIỂM, không gọi là xong.
+- File dùng lại được giữ có tổ chức; file test/dùng một lần xoá sau khi xong; không lộ token/mật khẩu/secret trong phiếu, log hay báo cáo.
+
+## Thứ tự thực hiện
+
+### Giai đoạn 0 — Nền tảng agent và đóng tồn đọng
+1. TASK-49: link MCP lưu/copy lại sau reload, tab tự nối không cần `?bridge=remote`, presence khai báo rõ account/document/sync, tool `check_connection`.
+2. Đóng/kiểm chéo TASK-45–48, cập nhật ROADMAP đúng trạng thái, sửa hết lỗi typecheck để build không phải bỏ qua kiểm tra kiểu.
+3. Nghiệm thu thật các phiếu cũ còn WAITING_REVIEW theo nhóm: 17, 18, 24, 28, 29, 31, 32, 33, 34, 40; đạt thì đóng, chưa đạt tách phiếu sửa hẹp.
+4. Chốt/đóng hoặc làm tiếp TASK-20, 21, 22, 23, 25, 26, 39 theo hướng hiện tại: agent ngoài qua MCP là chính, AI Assistant trong bản vẽ đã ẩn.
+
+### Giai đoạn 1 — Vẽ 2D chuẩn AutoCAD
+5. Lệnh vẽ/sửa 2D: line, polyline, circle, arc, rectangle, spline, point; move, copy, rotate, scale, mirror, offset, trim, extend, fillet, chamfer, explode, join, array.
+6. Bắt điểm Osnap, Ortho, Polar, Grid/Snap, nhập kích thước/góc chính xác, command line và phím tắt nhất quán.
+7. Layer: tạo/xoá/đổi tên, màu, kiểu nét, độ dày nét, bật/tắt, đóng băng, khoá, in/không in, layer hiện hành.
+8. Block: tạo block, chèn, sửa, thuộc tính, block động cơ bản; xref gắn file ngoài, reload, bind/detach.
+9. Dimension/annotation: linear, aligned, angular, radius, diameter, ordinate, leader, text/mtext, bảng, style kích thước/chữ.
+10. Hatch/gradient, boundary, tô vật liệu 2D; wipeout và thứ tự hiển thị.
+11. Layout/paper space, viewport, tỉ lệ in, plot style, xuất PDF đúng khổ/tỉ lệ/nét.
+12. DWG/DXF tương thích: mở/lưu/xuất, giữ layer/block/dimension/hatch/text, kiểm bằng file mẫu thật và mở lại đối chiếu.
+
+### Giai đoạn 2 — 3D và hình học
+13. Solid/surface/mesh ổn định: extrude, revolve, sweep, loft, shell, fillet/chamfer 3D.
+14. Boolean union/subtract/intersect đúng thể tích, báo lỗi rõ khi không giao nhau, hậu kiểm sau thao tác.
+15. Chọn đối tượng/chi tiết nhỏ chính xác, hết z-fighting, cây đối tượng không nhảy/lag.
+16. Vật liệu, ánh sáng, đổ bóng, mặt cắt, đo khoảng cách/diện tích/thể tích/BOM.
+
+### Giai đoạn 3 — Hiệu năng, plugin, cộng tác
+17. Bản vẽ lớn 1k/10k/50k đối tượng: đo fps/RAM thật trên trình duyệt, BVH picking, LOD/pattern wiring, worker meshing/Boolean, rebase toạ độ.
+18. Đồng bộ/lưu trữ tin cậy: autosave, offline, hai máy, xung đột phiên bản, khôi phục, không mất dữ liệu khi đóng tab.
+19. Plugin/API: manifest, quyền, version, nạp plugin thật, API cho agent ngoài, audit log/rate limit/xác nhận ghi.
+20. Cộng tác: chia sẻ bản vẽ, quyền xem/sửa, bình luận, lịch sử phiên bản, nhiều người cùng sửa có kiểm soát xung đột.
+21. Bảo mật/vận hành VPS: hardening, backup/restore đã kiểm thật, giám sát health, rollback.
+
+## Cách chạy vòng việc
+1. muse quản lý chọn phiếu tiếp theo trong kế hoạch, kiểm hiện trạng code/live, viết/cập nhật phiếu.
+2. Giao ai thợ một phiếu; ai thợ báo từng bước và bàn giao CHỜ REVIEW.
+3. muse quản lý kiểm chéo độc lập + test thật trình duyệt sau deploy.
+4. Đạt: duyệt/đóng, cập nhật ROADMAP/kế hoạch, giao phiếu tiếp ngay.
+5. Chưa đạt: ghi bằng chứng lỗi, giao lại phiếu sửa hẹp trong cùng lượt.
+6. Mất kết nối: ai thợ nhắn WhatsApp anh Thong; muse quản lý ghi rõ đang chờ máy, không suy ra ai thợ đứng yên.
+
+## Trạng thái khi lập kế hoạch
+- TASK-49 đã có phiếu riêng và đang thực hiện; các giai đoạn sau chưa giao đồng loạt, chỉ giao từng phiếu hẹp theo thứ tự trên.

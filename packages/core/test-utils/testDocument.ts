@@ -33,6 +33,7 @@ export class TestDocument implements IDocument {
     modelManager: ModelManager;
     variables: IVariableTable;
     acts: ObservableCollection<Act> = new ObservableCollection<Act>();
+    isDisposed = false;
 
     onPropertyChanged<K extends keyof this>(_handler: PropertyChangedHandler<this, K>): void {
         // no-op: TestDocument is not observable in tests
@@ -47,6 +48,7 @@ export class TestDocument implements IDocument {
     }
 
     dispose() {
+        this.isDisposed = true;
         this.modelManager.dispose();
     }
 

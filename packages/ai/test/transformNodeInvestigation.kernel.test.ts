@@ -130,6 +130,7 @@ describe("Transform Node Error Investigation & LS-3S-150 Shorten/Cut Scenarios",
 
     function measureSolidBounds(shape: IShape) {
         const mesh = shape.mesh.faces;
+        if (!mesh) throw new Error("shape has no face mesh to measure");
         const pos = mesh.position;
         let minX = Infinity,
             minY = Infinity,
@@ -269,7 +270,6 @@ describe("Transform Node Error Investigation & LS-3S-150 Shorten/Cut Scenarios",
 
         const mockProvider: LLMProvider = {
             id: "mock",
-            name: "Mock",
             async *streamChat(): AsyncGenerator<StreamEvent> {
                 providerCallCount++;
                 yield {
@@ -288,8 +288,8 @@ describe("Transform Node Error Investigation & LS-3S-150 Shorten/Cut Scenarios",
         let outputText = "";
         await runAgent({
             provider: mockProvider,
-            config: { provider: "openai", model: "gpt-4o", apiKey: "test" },
-            system: "Test system",
+            config: { provider: "completions", model: "gpt-4o", apiKey: "test" },
+            system: { stable: "Test system", volatile: "" },
             messages: [{ role: "user", content: "Rút ngắn thanh" }],
             tools: [tool],
             callbacks: {
@@ -352,7 +352,6 @@ describe("Transform Node Error Investigation & LS-3S-150 Shorten/Cut Scenarios",
 
         const agentProvider: LLMProvider = {
             id: "mock-chatpanel",
-            name: "MockChatPanel",
             async *streamChat(): AsyncGenerator<StreamEvent> {
                 turnStep++;
                 if (turnStep === 1) {
@@ -394,8 +393,8 @@ describe("Transform Node Error Investigation & LS-3S-150 Shorten/Cut Scenarios",
 
         await runAgent({
             provider: agentProvider,
-            config: { provider: "openai", model: "gpt-4o", apiKey: "test" },
-            system: "System prompt",
+            config: { provider: "completions", model: "gpt-4o", apiKey: "test" },
+            system: { stable: "System prompt", volatile: "" },
             messages: [
                 {
                     role: "user",
@@ -411,7 +410,7 @@ describe("Transform Node Error Investigation & LS-3S-150 Shorten/Cut Scenarios",
                     calledTools.push({
                         name: c.name,
                         args: JSON.parse(c.arguments),
-                        result: JSON.parse(c.result),
+                        result: JSON.parse(c.result ?? "null"),
                     });
                 },
                 onUsage: () => {},

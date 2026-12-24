@@ -37,13 +37,13 @@ export async function applyAgentOp(doc: IDocument, op: AgentOpPayload): Promise<
         let updated = 0;
         Transaction.execute(doc, "Agent update entities", () => {
             for (const entity of op.entities ?? []) {
-                const id = String(entity.nodeId ?? entity.id ?? "");
+                const id = String(entity["nodeId"] ?? entity["id"] ?? "");
                 const node = id ? findNode(doc, id) : undefined;
                 if (!node) continue;
-                if (typeof entity.name === "string") node.name = entity.name;
-                if (typeof entity.visible === "boolean") node.visible = entity.visible;
-                if (typeof entity.content === "string" && "content" in node) {
-                    (node as { content: string }).content = entity.content;
+                if (typeof entity["name"] === "string") node.name = entity["name"];
+                if (typeof entity["visible"] === "boolean") node.visible = entity["visible"];
+                if (typeof entity["content"] === "string" && "content" in node) {
+                    (node as { content: string }).content = entity["content"];
                 }
                 updated++;
             }

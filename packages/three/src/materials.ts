@@ -12,11 +12,11 @@ import { ThreeHelper } from "./threeHelper";
 const LINE_CAMERA_SPACE_ANCHOR =
     "vec4 start = modelViewMatrix * vec4( instanceStart, 1.0 );\n\t\t\tvec4 end = modelViewMatrix * vec4( instanceEnd, 1.0 );";
 if (
-    ShaderLib.line?.vertexShader &&
-    ShaderLib.line.vertexShader.includes(LINE_CAMERA_SPACE_ANCHOR) &&
-    !ShaderLib.line.vertexShader.includes("/* chili3d_edge_bias */")
+    ShaderLib["line"]?.vertexShader &&
+    ShaderLib["line"].vertexShader.includes(LINE_CAMERA_SPACE_ANCHOR) &&
+    !ShaderLib["line"].vertexShader.includes("/* chili3d_edge_bias */")
 ) {
-    ShaderLib.line.vertexShader = ShaderLib.line.vertexShader.replace(
+    ShaderLib["line"].vertexShader = ShaderLib["line"].vertexShader.replace(
         LINE_CAMERA_SPACE_ANCHOR,
         `${LINE_CAMERA_SPACE_ANCHOR}
 \t\t\t/* chili3d_edge_bias */
