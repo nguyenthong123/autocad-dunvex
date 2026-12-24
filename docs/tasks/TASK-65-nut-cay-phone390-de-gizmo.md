@@ -1,6 +1,6 @@
 # TASK-65 — Sửa nút Cây phone390 đè gizmo trục (evidence TASK-64)
 
-Trạng thái: WAITING_REVIEW — ai thợ đã thi công, bàn giao cuối phiếu, chờ muse quản lý kiểm chéo. Một đầu mối thi công duy nhất: ai thợ main; muse quản lý/watch chỉ quan sát/audit sau bàn giao, không chạy live script song song. Không tự đóng TASK-65, không tự mở giai đoạn 1.
+Trạng thái: DONE — muse quản lý kiểm chéo đạt 25/12/2026 đêm ICT, đóng TASK-65, giao TASK-66 autosave/reload mất node. Một đầu mối thi công duy nhất: ai thợ main; muse quản lý/watch chỉ quan sát/audit sau bàn giao, không chạy live script song song. Không tự đóng TASK-65, không tự mở giai đoạn 1.
 
 ## Bằng chứng lỗi
 - Evidence TASK-64 `docs/tasks/TASK-64-evidence/task64-phone390-dark-after-cut.png` + `task64-phone390-light-after-cut.png`: pill nút Cây ở mép phải phone390 đè nhãn Y của gizmo góc phải trên, chữ "Cây" bị che một phần (chỉ còn "ây" rõ), khó đọc/bấm nhầm. Bàn giao TASK-64 đã ghi nhận; muse quản lý tự xem xác nhận sáng + tối đều dính.
@@ -29,3 +29,11 @@ Trạng thái: WAITING_REVIEW — ai thợ đã thi công, bàn giao cuối phi�
 - Drawer: phone390 sáng/tối bấm nút Cây aria-expanded false->true mở drawer, bấm lại ->false đóng (live-log-after). Chọn node kiểm ở lượt drawer cùng phiên (live-log-drawer.txt): tạo TASK65-Hop-1/Hop-2 trên desktop rồi thu phone390 không reload, mở drawer hiện đủ Hop-1/Hop-2, click TASK65-Hop-1 hiện Properties đúng tên (bodyHasHop1=true, ảnh after-selected), đóng drawer aria-expanded->false. Ghi rõ: lượt after reload theo theme drawer chỉ hiện root vì node agent chưa autosave lên server khi reload; chọn node đã chứng minh ở lượt cùng phiên. Link test các lượt đã thu hồi, link sót của lượt bị dừng cũng thu hồi 200, POST /mcp sau thu hồi 401.
 - Evidence docs/tasks/TASK-65-evidence/: live-log-before.txt, live-log-after.txt, live-log-drawer.txt + 10 PNG (phone390 before sáng/tối, desktop1280 after sáng/tối, phone390 after sáng/tối, drawer sáng/tối, selected sáng/tối).
 - CHƯA KIỂM: điện thoại/Safari thật, tap thật, bản vẽ/link thật, Dự án 2/3, server Go. Dừng CHỜ REVIEW, không tự đóng TASK-65, không tự mở giai đoạn 1.
+
+## KIỂM CHÉO TASK-65 — DONE (muse quản lý, 25/12/2026 đêm ICT)
+- Mac HEAD=origin/dev=b7066e23, cây sạch. Diff code ccd0044f đúng 2 file (editor.module.css top nút Cây phone 64->132px + test hình học editorSidebarSplit, 27+/1-), docs b7066e23 chỉ ROADMAP/PLAN/phiếu/evidence 3 log+10 PNG.
+- Tự xem evidence: before phone390 sáng/tối bóng Y gizmo che chữ C chỉ còn "ây"; after sáng/tối nút Cây đủ chữ dưới gizmo, nhãn Y rõ, badge không chồng Command; desktop1280 sáng sidebar cây như cũ nút ẩn; drawer tối selected đủ Hop-1/Hop-2, Properties TASK65-Hop-1 đúng. Lưu ý ảnh light after-selected trùng hệt light after-drawer (md5 giống nhau, drawer root không node) — chọn node chứng minh bằng ảnh/log lượt drawer tối cùng phiên.
+- Live-log khớp: before nút (326,215) 56x36 gizmo (270,171) 100x103 overlap=true gap-59; after phone390 sáng/tối nút (326,283) gap dưới gizmo 9px overlap gizmo/badge/Command=false overflowX=false scrollW=390, drawer aria-expanded false->true->false; desktop overflowX=false scrollW=1280. Tự chạy lại editorSidebarSplit 7/7 PASS. Dist version ccd0044f, health/version 200 trong live-log after/drawer.
+- Kết luận lưu ý reload: LỖI THẬT cửa sổ mất dữ liệu, không chỉ artifact. Ba lượt live initial nodeCount=0 -> tạo 2 node -> lượt sau lại 0. Autosave document.ts chạy mỗi 60s khi dirty, pagehide/visibilitychange save async không kịp khi reload nhanh <60s nên node agent vừa tạo mất lặng lẽ. Giao sửa hẹp TASK-66 duyệt [TASK66-APPROVE-20261225-0345].
+- Nợ giao diện riêng: header drawer cây phone390 chữ "Cây đối tượng bản vẽ" chồng nhãn "[ Khối đặc & Khung dây ]" (ảnh drawer/selected sáng+tối), badge chồng dòng Vật liệu trong Properties khi drawer mở — ghi PLAN, phiếu hẹp sau TASK-66.
+- CHƯA KIỂM: điện thoại/Safari thật, tap thật, bản vẽ thật.
