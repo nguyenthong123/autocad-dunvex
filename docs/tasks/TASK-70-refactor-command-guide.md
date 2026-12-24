@@ -28,3 +28,33 @@ Trạng thái: ĐÃ GIAO — chờ ai thợ main xác nhận nhận thi công. M
 
 ## Duyệt commit/push/deploy
 [TASK70-APPROVE-20261225-0620] Muse quản lý duyệt ai thợ main push commit đóng/giao, refactor tách `commandGuide.ts` thành module <1000 dòng giữ nguyên hành vi/API/thứ tự/nội dung 97 card, thêm test hồi quy, commit/push dev, deploy frontend CAD, kiểm health/version/rollback + evidence live desktop/phone sáng/tối trên bản test. Không đụng bản vẽ/link thật, Dự án 2/3, server Go; không lộ token.
+
+
+## BÀN GIAO — CHỜ REVIEW (25/12/2026, ai thợ main)
+
+Trạng thái: CHỜ REVIEW. Không tự đóng TASK-70. Không sửa logic/nội dung card, không tách file khác, không đụng bản vẽ/link thật, Dự án 2/3, server Go; không lộ token/mật khẩu/OTP.
+
+### Push đầu phiếu
+- `git push origin dev` EXIT 0, `ef6d7c23..a64cbe6a dev -> dev`; HEAD=origin/dev=`a64cbe6a9f8d3e0bb16a9a8b0f92cc3c9da46008`, cây sạch lúc bắt đầu.
+
+### Refactor
+- `packages/ai/src/skills/commandGuideTypes.ts` 33 dòng: interface `CommandGuideCard`, facade re-export type.
+- `commandGuideCardsCreate.ts` 534 dòng / 16 card; `commandGuideCardsModify.ts` 663 dòng / 23 card modify+boolean+convert; `commandGuideCardsSketch.ts` 603 dòng / 24 card measure+annotate+sketch/constraints; `commandGuideCardsParametricPro.ts` 886 dòng / 34 card parametric+pro. Tổng 97 card.
+- Số card theo module thật 16/23/24/34; phiếu ghi 16/24/22/35 lệch đếm nhưng biên key khớp section gốc. Category counts đúng phiếu: create16, modify16, boolean3, convert4, measure4, annotate3, sketch17, parametric23, pro11 = 97.
+- `commandGuide.ts` facade 111 dòng: nối 4 mảng đúng thứ tự cũ, giữ `COMMAND_GUIDE_CARDS`, `findCommandGuide`, `searchCommandGuides`, `formatCommandCardMarkdown`, `commandGuide` nguyên logic/nội dung. Card cắt nguyên văn theo section, không sửa nội dung.
+- Test hồi quy mới khóa 97 card, commandKey unique, category counts, biên `create.line/create.folder`, `modify.move/convert.toSolid`, `measure.length/dimension.distance`, `feature.extrude/edit.removeFeature`; gỡ 1 import thừa cũ trong test.
+- Test thật: commandGuide 9 + commandTools 7 = 16/16 PASS; rộng thêm skillTool+appGuide = 37/37 PASS, EXIT 0. `npx tsc --noEmit` EXIT 0. Biome 7 file chạm EXIT 0, không warning sau khi gỡ import thừa. `git diff --check` EXIT 0. Đã đọc diff, logic thật trong đường chạy.
+
+### Commit/push/deploy
+- Commit `3fc02602fb65212959789c60a3bc320744933980` đúng 7 file code/test, push `a64cbe6a..3fc02602 dev -> dev` EXIT 0, cây sạch.
+- Deploy `FORCE_BUILD=1 bash scripts/deploy-vps.sh` EXIT 0: release `20261224_232501_3fc02602`, rollback `20261224_225918_2da8d6a0`, version.json + deploy-version.json khớp full SHA, JS `main.230bfec3.js` 200 637644 byte, recents 12 bản nguyên vẹn, LLM proxy 401 đúng kỳ vọng, current_release đã chốt.
+
+### Evidence
+- `docs/tasks/TASK-70-evidence/live-log.txt` + 4 ảnh desktop1280/phone390 sáng/tối, đã tự xem desktop tối + phone sáng: Home Dunvex CAD rõ, không tràn/chồng.
+- Đo 4 lượt overflowX=false, badge AI bridge/Command overlap=false; phone nút Cây (326,279) không chồng Command/badge.
+- Giới hạn thật: Chrome headless mở live IP/http sslip bị `ERR_BLOCKED_BY_CLIENT`, https sslip `ERR_CONNECTION_REFUSED`/DNS lỗi lúc kiểm; ảnh UI chụp từ dist local build `3fc02602` cùng bundle deploy, còn version/deploy-version live IP fetch 200 khớp full SHA trong log. Không tạo link test nên không có thu hồi/POST 401.
+- Find/search command-guide kiểm bằng test thật 37/37, không dùng key AI thật.
+
+### CHƯA KIỂM
+- Điện thoại/Safari/tap thật, bản vẽ/link thật, mở bản TEST trên live bằng Chrome (bị chặn như trên), chat AI thật.
+- Dừng CHỜ REVIEW, chờ muse quản lý kiểm chéo; không tự đóng TASK-70.

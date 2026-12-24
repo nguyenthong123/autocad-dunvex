@@ -285,4 +285,4 @@ Nguyên tắc bắt buộc từ nay:
 - Tự xem 4 ảnh after3 desktop1280/phone390 sáng/tối: 160 hộp seed + cây B rõ, badge không chồng COMMAND, phone nút Cây dưới gizmo; nợ cũ chữ "Quản lý" che một phần tab A desktop ghi nhận ngoài phạm vi.
 - Tự chạy lại application+documentAutosave+apiCloudStorage+outbox+outboxOwnerIsolation **107/107 PASS**, `tsc --noEmit` exit 0. Tự fetch live `/health` ok, `/version.json` codeShort `2da8d6a0` khớp deploy.
 - Kết luận: **TASK-69 DONE**. CHƯA KIỂM điện thoại/Safari/tap thật, vẽ tay, bản vẽ/link thật, profile/máy khác trước flush, đóng cả trình duyệt/tắt máy giữa serialize, >2 bản dirty, conflict park sẵn từ trước bản sửa tự giải phóng.
-- Phiếu kế TASK-70 refactor lát đầu `commandGuide.ts` theo chốt Thong 05:25 ICT 25/12 (file nguồn viết tay >1000 dòng phải tách module).
+- TASK-70 refactor `commandGuide.ts` 2792 dòng thành Types+4 module <1000, facade 111 dòng giữ API/thứ tự/97 card: BÀN GIAO CHỜ REVIEW, commit/deploy `3fc02602`, test liên quan 37/37, tsc/Biome exit 0.
