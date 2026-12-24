@@ -245,7 +245,11 @@ export class CommandContext extends HTMLElement implements IDisposable {
         // Only a command with a real grid of parameters spends the extra room: one (or no)
         // parameter would just become a long empty bar.
         const grow = columns > 1 ? (ceiling - content) / 2 : 0;
-        this.style.width = `${Math.ceil(content + Math.max(0, grow))}px`;
+        // Never wider than the ceiling: on a phone the badge + parameters + confirm bar
+        // need more than 90% of the viewport, and an inline width past the ceiling left
+        // the flex row to shrink its children into each other (labels overlapped).
+        // Capped, the narrow-screen stylesheet wraps the bar onto its own row instead.
+        this.style.width = `${Math.ceil(Math.min(ceiling, content + Math.max(0, grow)))}px`;
     }
 
     /**

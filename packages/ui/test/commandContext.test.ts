@@ -765,6 +765,37 @@ describe("CommandContext", () => {
                 rect.mockRestore();
             }
         });
+
+        test("on a phone-width parent the panel never exceeds the 90% ceiling", () => {
+            const ctx = track(new CommandContext(new GroupedCommand()));
+            document.body.appendChild(ctx);
+            const rect = rs
+                .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+                .mockImplementation(function (this: HTMLElement) {
+                    // A 390px phone: the parameters alone need more than the ceiling,
+                    // so an uncapped width would push past it and squeeze the row.
+                    const width =
+                        this === document.body ? 390 : this.classList.contains("cc-groups") ? 200 : 170;
+                    return {
+                        width,
+                        height: 10,
+                        top: 0,
+                        left: 0,
+                        right: width,
+                        bottom: 10,
+                        x: 0,
+                        y: 0,
+                        toJSON: () => ({}),
+                    } as DOMRect;
+                });
+            try {
+                (ctx as any).fitWidth();
+
+                expect(Number.parseFloat(ctx.style.width)).toBeLessThanOrEqual(390 * 0.9);
+            } finally {
+                rect.mockRestore();
+            }
+        });
     });
 
     describe("fit scheduling", () => {
