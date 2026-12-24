@@ -41,3 +41,16 @@ Trạng thái: WAITING_REVIEW / CHỜ REVIEW. Không tự đóng TASK-63/28, kh�
 - Live-log khớp node nguyên trạng 4 node brepLen Tuong 780/Dao 764/Shell 519 trước/sau, serverVersion 4 trong lượt cuối (phiếu ghi 3 là lượt trước, không đổi trong từng ca), toast tự hết hạn, 8 CASE_DONE. Tự chạy lại boolean command 26/26 + commandContext 33/33 = 59/59 PASS.
 - Đóng TASK-63 DONE. TASK-28 giữ WAITING_REVIEW: điện thoại/Safari thật, tap/chuột thật, bản vẽ thật CHƯA KIỂM.
 - Giao TASK-64 nghiệm thu live xoay transform Boolean Cut qua run_program/agent (nợ TASK-32) trên bản test, duyệt [TASK64-APPROVE-20261225-0245], dừng CHỜ REVIEW; không tự mở giai đoạn 1.
+
+## BÀN GIAO BỔ SUNG fix evidence (25/12/2026 đêm) — CHỜ REVIEW
+
+Trạng thái: CHỜ REVIEW phần evidence bổ sung. Không tự đóng TASK-63/28, chưa push `89af91ee`, chưa thi công TASK-64.
+
+- Lý do bổ sung: ảnh `*-toast.png` lượt trước chụp sau khi drawer mở nên toast không còn trong khung. Lượt này chụp lại riêng 8 ảnh `*-toast-fix.png` (phone390/desktop1280 × sáng/tối × tool/target) ngay lúc toast còn hiện, drawer đóng (`treeExpanded=false` cả 8 ca; phone thấy nút Cây, desktop sidebar cây bình thường), log riêng `live-log-fix.txt` không đè log cũ, không chạy live song song.
+- Tự xem ảnh phone390 sáng/tối tool+target và desktop1280 sáng + tối: nguyên văn toast trong khung, đủ chữ, không cắt/tràn, không chồng panel Subtract/Command/badge/nút Cây.
+  - Tool: `error: Tool "TASK63-Shell" is a Shell, not a solid body. Boolean cut requires solid bodies.`
+  - Target: `error: Target "TASK63-Shell" is a Shell, not a solid body. Boolean cut requires solid bodies.`
+- Số đo lượt fix: phone390 tool toast (98,253) 195×136, target toast (98,253) 195×156, panel (19,121) 353×104, Command (8,820) 348×24, badge (12,775) 184×33, nút Cây (326,215) 56×36; desktop1280 toast (320,270) 640×76, panel (570,155) 501×63; overlap panel/Command/badge/nút Cây false, overflowX=false, scrollW=clientW. 8/8 CASE_DONE, `TASK63_FIX_LIVE_DONE`, health 200, version `ba0d5eaf`.
+- Node nguyên trạng trước/sau từng ca: 4 node root/TASK63-Tuong/TASK63-Dao/TASK63-Shell, brepLen 780/764/519 không đổi, không Boolean1.
+- Đính chính serverVersion: BÀN GIAO đầu ghi 3 (lượt trước), kiểm chéo ghi lượt cuối 4, lượt fix này là 5 và giữ nguyên 5 trước/sau cả 8 ca. Số tăng do mở/autosave bản vẽ giữa các lượt, không đổi trong từng ca reject.
+- Không sửa code, không deploy. CHƯA KIỂM: điện thoại/Safari thật, tap/chuột thật, bản vẽ thật.
