@@ -20,3 +20,11 @@ Lưu bản vẽ rồi bấm Home thì danh sách trống, không thấy bản v�
 - Màn thật Chrome Mac, dev localhost:8080, khách chưa đăng nhập, bản vẽ test tự tạo: Home trống hiện đúng trạng thái trống → Tạo bản vẽ mới "Dự án 1" → Lưu (Đã lưu trên máy) → reload trang → Home hiện thẻ Dự án 1 ngày 24/12/2026 kèm thumbnail → bấm thẻ mở lại Dự án 1 → bấm nút Home quay lại vẫn thấy thẻ. Không cột video chili3d, desktop sáng không tràn/chồng.
 - CHƯA KIỂM: điện thoại thật/Safari, giao diện tối, tài khoản thật trên live sau deploy (bản vẽ 192 đối tượng của An), nút xoá trên màn thật (chỉ code + chưa bấm xoá bản test).
 - Commit/push: ghi SHA ở báo cáo muse quản lý. Deploy chờ muse quản lý kiểm chéo duyệt.
+
+## BÀN GIAO DEPLOY (24/12/2026) — CHỜ REVIEW
+- Commit `fdb7166f03e378b2cf7a43cae779e42a180d6a3c`, branch `dev`, cây sạch trước deploy, remote khớp.
+- Test lại `npx rstest packages/ui/test/home.test.ts` 5/5 PASS.
+- Deploy `FORCE_BUILD=1 bash scripts/deploy-vps.sh` exit 0, release `20261224_093431_fdb7166f`, version/deploy-version khớp full SHA, storage recents nguyên vẹn 12 bản vẽ. Rollback `20261224_090008_5b86d633` bằng `bash scripts/deploy-vps.sh --rollback` rồi `bash scripts/deploy-mcp.sh`.
+- Relay/Caddy chạy lại; health race lần đầu, kiểm lại `https://136.66.95.155.sslip.io/health` 200 `{"status":"ok"}`, version live `fdb7166f`.
+- Test live Chrome Mac desktop sáng, tài khoản Thong Nguyen: Home hiện BẢN VẼ GẦN ĐÂY gồm Phối cảnh 3D/mặt bằng dự án/Dự án 1 → Tạo bản vẽ mới Dự án 1 → Lưu, trạng thái Đã đồng bộ VPS → Home thấy thẻ Dự án 1 mới nhất đầu danh sách → bấm thẻ mở lại → reload trang → Home vẫn hiện Dự án 1/Phối cảnh 3D/mặt bằng dự án. Không xoá bản test để tránh nhầm bản thật.
+- CHƯA KIỂM: điện thoại/Safari thật, giao diện tối, nút xoá trên màn thật.
