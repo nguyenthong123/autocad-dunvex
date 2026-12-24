@@ -159,3 +159,7 @@ Nguyên tắc bắt buộc từ nay:
 ## Cập nhật TASK-57 DONE + giao TASK-58 (24/12/2026 đêm)
 - Kiểm chéo TASK-57 ĐẠT, đóng DONE; TASK-18 giữ WAITING_REVIEW (chuột thật/bản vẽ thật/Safari CHƯA KIỂM).
 - Giao TASK-58 nghiệm thu live TASK-28 (Boolean Cut solid-solid, tool Shell báo lỗi đích danh, đồng bộ chọn viewport/cây) trên bản test, không cần key AI như 24/29/31/33, duyệt [TASK58-APPROVE-20261224-2250], dừng CHỜ REVIEW; không tự mở giai đoạn 1.
+
+## Cập nhật TASK-58 (24/12/2026 đêm) — WAITING_REVIEW
+- Nghiệm thu live TASK-28 bản test đúng kích thước: Shell tool/target bị từ chối đích danh không đổi hình, Boolean Cut solid-solid tạo Boolean1 lỗ xuyên tường, undo/redo/autosave/reload giữ, đồng bộ chọn viewport/cây đúng tên, desktop1280/phone390 sáng/tối không tràn/chồng badge-Command, test 136/136. Không lỗi thật nên không sửa code/deploy; evidence `docs/tasks/TASK-58-evidence/`.
+- Panel Subtract phone390 chồng chữ + toast phone, điện thoại/Safari thật, bản vẽ thật CHƯA KIỂM. TASK-28/58 WAITING_REVIEW chờ kiểm chéo, không tự mở giai đoạn 1.

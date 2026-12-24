@@ -1,6 +1,6 @@
 # TASK-58 — Nghiệm thu live TASK-28 trên bản vẽ test (Boolean Cut + đồng bộ chọn viewport/cây)
 
-Trạng thái: ĐÃ GIAO — chờ ai thợ xác nhận nhận thi công. TASK-57 DONE sau kiểm chéo muse quản lý 24/12/2026 đêm. Chọn TASK-28 trước TASK-45 large/phiếu cũ còn lại vì Boolean Cut là việc vẽ hằng ngày, dựng cảnh test được, không cần key AI như 24/29/31/33.
+Trạng thái: `[?] WAITING_REVIEW` — ai thợ đã nghiệm thu live bản test, ghi BÀN GIAO cuối phiếu, chờ muse quản lý kiểm chéo; không tự đóng DONE. TASK-57 DONE sau kiểm chéo muse quản lý 24/12/2026 đêm. Chọn TASK-28 trước TASK-45 large/phiếu cũ còn lại vì Boolean Cut là việc vẽ hằng ngày, dựng cảnh test được, không cần key AI như 24/29/31/33.
 
 ## Việc làm
 1. Push commit đóng/giao của muse quản lý lên origin/dev trước, báo kết quả.
@@ -23,3 +23,14 @@ Trạng thái: ĐÃ GIAO — chờ ai thợ xác nhận nhận thi công. TASK-5
 
 ## Duyệt commit/push/deploy
 [TASK58-APPROVE-20261224-2250] Muse quản lý duyệt ai thợ push commit đóng/giao, nghiệm thu live TASK-28 trên tài khoản/bản vẽ test, sửa hẹp lỗi TASK-28 nếu phát hiện (kèm test) + commit/push dev + deploy frontend/server CAD + kiểm health/version/rollback + evidence. Không đụng bản vẽ/link thật, Dự án 2/3, server Go; không lộ token.
+
+## BÀN GIAO 24/12/2026 đêm — CHỜ REVIEW
+- Push đầu: HEAD `beed3c028d9f8a857eb522944494976f509aa319`, origin/dev trước push `61a32dde56e7e6a5d5c9fcf8688943b533315ecb`, cây sạch; `git push origin dev` EXIT 0 (`61a32dde..beed3c02`), ls-remote origin/dev khớp HEAD. Live `/health` 200 `{"status":"ok","version":"1.0.0"}`, `/version.json` 200 codeShort `9b0106e2`, codeSha `9b0106e200e824972d8799ac578bb0884bd4e5e3`, branch dev.
+- Bản vẽ/tài khoản test riêng `TASK58-boolean-cut-test`: tường đặc 3000x1200x370 length -370, dao đặc 600x800 length -500 giao xuyên tường, Shell hở 600x800 length -500; transform chỉ xoay/dịch. Wasm độc lập: tường volume 1.332.000.000 faces 6, dao 240.000.000, sau cut 1.154.400.000 faces 10 (phần cắt 177.600.000). Vòng 1 scale-section bị checkShape failed là artifact cảnh dựng; cảnh đúng kích thước chạy đúng.
+- Đồng bộ chọn: click viewport Dao/Shell/Tuong -> Properties đúng `TASK58-Dao`/`TASK58-Shell`/`TASK58-Tuong`, cây Dao sáng bg `rgba(255,255,255,0.2)`; click dòng cây Shell/Dao -> Properties đúng tên; desktop light click viewport -> `Boolean1`, click cây Shell -> `TASK58-Shell`. Cây ngắn không cần cuộn, không thấy nhảy scroll; scrollTop riêng CHƯA ĐO.
+- Tool Shell: toast nguyên văn `error: Tool "TASK58-Shell" is a Shell, not a solid body. Boolean cut requires solid bodies.` Enter xong node/hình giữ nguyên. Target Shell: toast nguyên văn `error: Target "TASK58-Shell" is a Shell, not a solid body. Boolean cut requires solid bodies.` Enter xong node giữ nguyên.
+- Cut solid-solid click thật: console `[BooleanOperate] cut target="TASK58-Tuong" (type=Solid), tools=["TASK58-Dao" (type=Solid)]`; Enter xong cây còn `TASK58-Shell` + `Boolean1`, Tuong/Dao mất, ảnh thấy lỗ xuyên tường. Undo Ctrl+Z trả Tuong/Dao, redo Ctrl+Y về Boolean1. Autosave console `Auto-saved document: TASK58-boolean-cut-test`; fetch server serverVersion 4 nodes 3 gồm Boolean1 BooleanNode/OccCompound brepLen 8742; navigate home mở lại reload giữ Boolean1.
+- Desktop 1280 sáng/tối + phone 390 sáng/tối tự xem ảnh: overflowX=false, badge/Command overlap=false, chữ/hình rõ. Ghi nhận phone390 panel Subtract chồng nhãn `[Khối đặc & Khung dây]` và `0/Đã chọn` chồng `Giữ lại công cụ`; tap emulation không chọn được target Shell nên toast lỗi phone CHƯA KIỂM.
+- Test liên quan thật: rstest boolean command/bodys/tree/treeItem/nodeSelection/selection 6 file, 136/136 PASS, EXIT 0.
+- Lỗi thật phạm vi TASK-28: không phát hiện trên cảnh đúng kích thước -> không sửa code, không deploy. Commit docs/evidence là commit chứa BÀN GIAO này (SHA báo muse quản lý sau push); rollback docs về `beed3c02`, live giữ `9b0106e2`. Evidence `docs/tasks/TASK-58-evidence/` gồm before/select/Shell reject/target reject/cut preview/after-cut/undo/redo/reload/desktop light/phone390 sáng-tối/panel phone + live-log.txt/part3/part4/part5.
+- CHƯA KIỂM: điện thoại/Safari thật, chuột/tap thật máy An, bản vẽ thật, toast lỗi phone390. Không đụng bản vẽ/link MCP thật, không xoá Dự án 2/3, không sửa server Go, không lộ token/mật khẩu. TASK-28 + TASK-58 giữ WAITING_REVIEW, dừng CHỜ REVIEW.

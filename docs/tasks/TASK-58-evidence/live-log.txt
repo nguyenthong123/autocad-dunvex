@@ -1,0 +1,53 @@
+TASK-58 live log — 24/12/2026 đêm ICT, tài khoản/bản vẽ test riêng TASK58-boolean-cut-test, Chrome headless CDP profile riêng. Không ghi token/mật khẩu.
+
+[PUSH + LIVE]
+git push origin dev EXIT 0: 61a32dde..beed3c02 dev -> dev; ls-remote origin/dev = beed3c028d9f8a857eb522944494976f509aa319 khớp HEAD, cây sạch trước nghiệm thu.
+GET /health 200 {"status":"ok","version":"1.0.0"}; GET /version.json 200 codeShort=9b0106e2 codeSha=9b0106e200e824972d8799ac578bb0884bd4e5e3 branch=dev.
+
+[CẢNH TEST ĐÚNG KÍCH THƯỚC]
+TASK58-Tuong: mặt 3000x1200, Extrude length -370, xám. TASK58-Dao: mặt 600x800, length -500, đỏ, giao xuyên tường. TASK58-Shell: wire hở U 600x800, length -500, cam, prism là Shell 3 faces. Transform node chỉ xoay/dịch, không scale. PUT document/recent 200, serverVersion 3 trước cut.
+Wasm độc lập cùng hình học: wall type=4 Solid checkShape=true volume=1332000000 faces=6; knife type=4 checkShape=true volume=240000000; cut type=1 checkShape=true volume=1154400000 faces=10; phần cắt kỳ vọng 600*800*370=177600000.
+Vòng 1 dựng scale section bị toast Target checkShape failed; dựng lại đúng kích thước thì chạy đúng nên kết luận artifact cảnh test, không phải lỗi code TASK-28.
+
+[ĐỒNG BỘ CHỌN]
+Click viewport Dao [925,427] -> Properties TASK58-Dao, cây sáng dòng Dao bg rgba(255,255,255,0.2), dao viền xanh.
+Click viewport Shell [791,524] -> Properties TASK58-Shell.
+Click viewport Tuong [650,550] -> Properties TASK58-Tuong.
+Click dòng cây Shell -> Properties TASK58-Shell; click dòng cây Dao -> Properties TASK58-Dao.
+Desktop light sau cut: click viewport tường [650,550] -> input Boolean1; click dòng cây Shell -> input TASK58-Shell.
+Cây chỉ 4 node trước cut/3 node sau cut nên không cần cuộn; không thấy cây nhảy scroll sai. ScrollTop riêng CHƯA ĐO.
+
+[TOOL SHELL BỊ TỪ CHỐI]
+SU -> console executing command boolean.cut, prompt Vui lòng chọn hình, panel Cắt khối (Subtract) 0 Đã chọn.
+Target Tuong + tool Shell -> toast nguyên văn: error: Tool "TASK58-Shell" is a Shell, not a solid body. Boolean cut requires solid bodies.
+Enter xong labels giữ TASK58-Tuong/TASK58-Dao/TASK58-Shell, hình không đổi lặng lẽ.
+
+[TARGET SHELL BỊ TỪ CHỐI]
+Target Shell + tool Tuong -> toast nguyên văn: error: Target "TASK58-Shell" is a Shell, not a solid body. Boolean cut requires solid bodies.
+Enter xong labels giữ nguyên 3 node con, Escape thoát lệnh.
+
+[CUT SOLID-SOLID + UNDO/REDO]
+Console: [BooleanOperate] cut target="TASK58-Tuong" (type=Solid, closed=false), tools=["TASK58-Dao" (type=Solid, closed=false)]; history added boolean.
+Enter xong labels: TASK58-boolean-cut-test, TASK58-Shell, Boolean1. Tuong/Dao mất, Shell còn, ảnh after-cut thấy lỗ xuyên tường.
+Undo Ctrl+Z labels về TASK58-Shell/TASK58-Dao/TASK58-Tuong. Redo Ctrl+Y labels về TASK58-Shell/Boolean1.
+Cut lại vòng autosave: labels Boolean1 + TASK58-Shell.
+
+[AUTOSAVE + RELOAD]
+Console: Auto-saved document: TASK58-boolean-cut-test.
+FETCHDOC after-autosave-wait status 200 serverVersion 4 updated 2026-12-24T16:09:42.993Z nodes 3: FolderNode, TASK58-Shell ExtrudeNode/OccWire, Boolean1 BooleanNode/OccCompound brepLen 8742.
+Navigate home + mở lại: labels TASK58-boolean-cut-test/TASK58-Shell/Boolean1; FETCHDOC after-reload status 200 serverVersion 4 nodes 3. Reload giữ Boolean1.
+
+[LAYOUT]
+Desktop 1280x813 dark: before/select/shell-reject/cut/undo/redo/reload tự xem ảnh, chữ rõ, badge/Command không chồng.
+Desktop 1280x813 light: overflowX=false, theme=light, bodyBg rgb(238,238,238), badge top744 bottom777, command top789 bottom813, overlap=false.
+Phone 390x844 dark: overflowX=false scrollW=390 theme=dark bodyBg rgb(24,24,24), badge top775 bottom808, command top820 bottom844, overlap=false, canvas 390x668.
+Phone 390x844 light: overflowX=false scrollW=390 theme=light bodyBg rgb(238,238,238), badge/command overlap=false.
+Phone SU panel mở được nhưng panel Cắt khối chồng nhãn [Khối đặc & Khung dây] và chữ 0/Đã chọn chồng Giữ lại công cụ; tap emulation không chọn được target Shell nên toast lỗi trên phone CHƯA KIỂM. Ảnh task58-phone390-subtract-panel.png.
+
+[TEST LIÊN QUAN]
+npx rstest run packages/app/test/commands/boolean.test.ts packages/app/test/bodys/boolean.test.ts packages/ui/test/tree.test.ts packages/ui/test/treeItem.test.ts packages/core/test/nodeSelectionEventHandler.test.ts packages/app/test/selection.test.ts
+Test Files 6 passed; Tests 136 passed; TEST_EXIT:0.
+
+[KẾT LUẬN AI THỢ]
+Không phát hiện lỗi thật phạm vi TASK-28 trên cảnh đúng kích thước: không sửa code, không deploy. Ghi nhận riêng panel Subtract phone390 chồng chữ + toast phone CHƯA KIỂM để muse quản lý quyết phiếu UI riêng nếu cần.
+CHƯA KIỂM: điện thoại/Safari thật, chuột/tap thật máy An, bản vẽ thật, toast lỗi phone390.

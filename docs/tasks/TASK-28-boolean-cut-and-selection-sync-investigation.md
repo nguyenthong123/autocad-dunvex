@@ -147,3 +147,9 @@ Toàn bộ 26/26 tests trong `boolean.test.ts` **PASS 100%**.
 - Full suite lần 1: rstest 624 file pass / 1 file FAIL `mcp-server/test/server.test.mjs` (No tests found — rstest nhặt file node:test), 10.417 test pass / 1 skipped. File MCP chạy đúng runner `node --test` pass 13/13. Đã sửa tối thiểu: `rstest.config.ts` exclude thêm `mcp-server/**` (như `server/**`) và `package.json` thêm file MCP vào lệnh `node --test` của `npm test` để không mất coverage. Chạy lại full sau sửa: rstest 624 file pass / 1 skipped, 10.417 test pass / 1 skipped; node --test server+MCP 48/48 pass; `npm run test` exit 0.
 - Biome check (không --write) trên ai/app-commands/ui-project/three/server: exit 0, 224 warnings + 893 infos có sẵn, không tự sửa hàng loạt.
 - Trạng thái giữ `[?] WAITING_REVIEW`, không chuyển DONE, chưa commit/push/deploy trong lượt này.
+
+## BỔ SUNG TASK-58 24/12/2026 đêm — nghiệm thu live bản test (CHỜ REVIEW)
+- Cảnh đúng kích thước tường 3000x1200x370 + dao 600x800 xuyên tường + Shell hở 600x800: tool Shell và target Shell đều bị từ chối đích danh `is a Shell, not a solid body`, node/hình giữ nguyên sau Enter.
+- Cut solid-solid click thật tạo `Boolean1`, lỗ xuyên tường, undo/redo đúng, autosave serverVersion 4, reload giữ Boolean1. Wasm cùng hình học volume 1.332.000.000/faces 6 -> 1.154.400.000/faces 10.
+- Đồng bộ chọn viewport/cây đúng tên Dao/Shell/Tuong/Boolean1; desktop1280/phone390 sáng/tối overflowX=false, badge/Command overlap=false. Panel Subtract phone390 chồng chữ và toast phone CHƯA KIỂM ghi ở TASK-58.
+- Test liên quan 136/136 PASS. Không lỗi thật phạm vi TASK-28 nên không sửa code/deploy. Evidence `docs/tasks/TASK-58-evidence/`. Trạng thái giữ `[?] WAITING_REVIEW`, không tự đóng DONE; điện thoại/Safari thật + bản vẽ thật CHƯA KIỂM.

@@ -138,3 +138,7 @@ packages/web ──> packages/builder ──> packages/app ───────
 ## Cập nhật TASK-57 DONE + giao TASK-58 (24/12/2026 đêm)
 - Muse quản lý kiểm chéo TASK-57 ĐẠT (diff docs/evidence, tự xem click Lam-5/z-fighting sáng-tối/phone, live-log khớp số, health 200 version 9b0106e2). Đóng TASK-57 DONE; TASK-18 giữ WAITING_REVIEW nợ chuột thật/bản thật/Safari.
 - Giao TASK-58 nghiệm thu live TASK-28 Boolean Cut + đồng bộ chọn viewport/cây trên bản test, duyệt [TASK58-APPROVE-20261224-2250], CHỜ REVIEW.
+
+## Cập nhật TASK-58 (24/12/2026 đêm) — WAITING_REVIEW
+- Nghiệm thu live TASK-28 bản test: push `beed3c02` origin/dev EXIT 0, health 200 version `9b0106e2`. Tường 3000x1200x370 + dao 600x800 + Shell hở: tool/target Shell bị từ chối đích danh, cut solid tạo Boolean1 lỗ xuyên tường, undo/redo đúng, autosave serverVersion 4, reload giữ; wasm volume 1.332.000.000/faces6 -> 1.154.400.000/faces10; đồng bộ chọn viewport/cây đúng tên; desktop1280/phone390 sáng/tối overflowX=false overlap=false; test 136/136. Không lỗi thật TASK-28, không sửa code/deploy. Evidence `docs/tasks/TASK-58-evidence/`.
+- Ghi nhận panel Subtract phone390 chồng chữ, toast phone CHƯA KIỂM. CHƯA KIỂM điện thoại/Safari thật, chuột/tap thật, bản vẽ thật. TASK-28 + TASK-58 giữ WAITING_REVIEW chờ muse quản lý kiểm chéo.

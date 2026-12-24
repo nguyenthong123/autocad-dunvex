@@ -1,0 +1,51 @@
+CONSOLE log document: TASK58-boolean-cut-test opened
+OPENED {"labels":["TASK58-boolean-cut-test","TASK58-Tuong","TASK58-Dao","TASK58-Shell"],"inputs":[],"toastEls":[],"theme":"dark","inner":"1280x813"}
+FETCHDOC live3-before status 200 serverVersion 3 updated 2026-12-24T16:04:06.859Z nodes 4 [{"name":"TASK58-boolean-cut-test","cla":"FolderNode","brepLen":0,"faCount":0,"keys":["id","name","visible","userData","__cla$$__"]},{"name":"TASK58-Tuong","cla":"ExtrudeNode","sec":"OccFace","brepLen":0,"faCount":0,"keys":["section","length","materialId","faceMaterialPair","transform","id","name","visible","userData","__cla$$__","parentId"]},{"name":"TASK58-Dao","cla":"ExtrudeNode","sec":"OccFace","brepLen":0,"faCount":0,"keys":["section","length","materialId","faceMaterialPair","transform","id","name","visible","userData","__cla$$__","parentId"]},{"name":"TASK58-Shell","cla":"ExtrudeNode","sec":"OccWire","brepLen":0,"faCount":0,"keys":["section","length","materialId","faceMaterialPair","transform","id","name","visible","userData","__cla$$__","parentId"]}]
+cmd inputs target-shell [{"x":81.5625,"y":790,"w":274,"h":22}]
+CLICK cmd focus target-shell 219 801 {"labels":["TASK58-boolean-cut-test","TASK58-Tuong","TASK58-Dao","TASK58-Shell"],"inputs":[],"toastEls":[],"theme":"dark","inner":"1280x813"}
+CONSOLE log executing command boolean.cut
+KEY Enter {"labels":["TASK58-boolean-cut-test","TASK58-Tuong","TASK58-Dao","TASK58-Shell"],"inputs":[],"toastEls":[],"theme":"dark","inner":"1280x813"}
+SU started target-shell {"labels":["TASK58-boolean-cut-test","TASK58-Tuong","TASK58-Dao","TASK58-Shell"],"inputs":[],"toastEls":[],"theme":"dark","inner":"1280x813"}
+CLICK subtract target Shell 791 524 {"labels":["TASK58-boolean-cut-test","TASK58-Tuong","TASK58-Dao","TASK58-Shell"],"inputs":[],"toastEls":[],"theme":"dark","inner":"1280x813"}
+CLICK subtract tool Tuong (target shell case) 650 550 {"labels":["TASK58-boolean-cut-test","TASK58-Tuong","TASK58-Dao","TASK58-Shell"],"inputs":[],"toastEls":["error: Target \"TASK58-Shell\" is a Shell, not a solid body. Boolean cut requires solid bodies."],"theme":"dark","inner":"1280x813"}
+screenshot docs/tasks/TASK-58-evidence/task58-target-shell-reject.png
+TARGET SHELL STATE {"labels":["TASK58-boolean-cut-test","TASK58-Tuong","TASK58-Dao","TASK58-Shell"],"inputs":[],"toastEls":[],"theme":"dark","inner":"1280x813"}
+KEY Enter {"labels":["TASK58-boolean-cut-test","TASK58-Tuong","TASK58-Dao","TASK58-Shell"],"inputs":[],"toastEls":["error: Target \"TASK58-Shell\" is a Shell, not a solid body. Boolean cut requires solid bodies."],"theme":"dark","inner":"1280x813"}
+screenshot docs/tasks/TASK-58-evidence/task58-target-shell-after-enter.png
+KEY Escape {"labels":["TASK58-boolean-cut-test","TASK58-Tuong","TASK58-Dao","TASK58-Shell"],"inputs":[],"toastEls":[],"theme":"dark","inner":"1280x813"}
+cmd inputs solid-cut2 [{"x":81.5625,"y":790,"w":274,"h":22}]
+CLICK cmd focus solid-cut2 219 801 {"labels":["TASK58-boolean-cut-test","TASK58-Tuong","TASK58-Dao","TASK58-Shell"],"inputs":[],"toastEls":[],"theme":"dark","inner":"1280x813"}
+CONSOLE log executing command boolean.cut
+KEY Enter {"labels":["TASK58-boolean-cut-test","TASK58-Tuong","TASK58-Dao","TASK58-Shell"],"inputs":[],"toastEls":[],"theme":"dark","inner":"1280x813"}
+SU started solid-cut2 {"labels":["TASK58-boolean-cut-test","TASK58-Tuong","TASK58-Dao","TASK58-Shell"],"inputs":[],"toastEls":[],"theme":"dark","inner":"1280x813"}
+CLICK subtract target Tuong2 650 550 {"labels":["TASK58-boolean-cut-test","TASK58-Tuong","TASK58-Dao","TASK58-Shell"],"inputs":[],"toastEls":[],"theme":"dark","inner":"1280x813"}
+CONSOLE warning [BooleanOperate] cut target="TASK58-Tuong" (type=Solid, closed=false), tools=["TASK58-Dao" (type=Solid, closed=false)]
+CLICK subtract tool Dao2 925 427 {"labels":["TASK58-boolean-cut-test","TASK58-Tuong","TASK58-Dao","TASK58-Shell"],"inputs":[],"toastEls":[],"theme":"dark","inner":"1280x813"}
+CONSOLE warning [BooleanOperate] cut target="TASK58-Tuong" (type=Solid, closed=false), tools=["TASK58-Dao" (type=Solid, closed=false)]
+CONSOLE log history added boolean
+KEY Enter {"labels":["TASK58-boolean-cut-test","TASK58-Shell","Boolean1"],"inputs":[],"toastEls":[],"theme":"dark","inner":"1280x813"}
+screenshot docs/tasks/TASK-58-evidence/task58-after-cut2.png
+AFTER CUT2 {"labels":["TASK58-boolean-cut-test","TASK58-Shell","Boolean1"],"inputs":[],"toastEls":[],"theme":"dark","inner":"1280x813"}
+waiting autosave 75s
+CONSOLE log Auto-saved document: TASK58-boolean-cut-test
+FETCHDOC after-autosave-wait status 200 serverVersion 4 updated 2026-12-24T16:09:42.993Z nodes 3 [{"name":"TASK58-boolean-cut-test","cla":"FolderNode","brepLen":0,"faCount":0,"keys":["id","name","visible","userData","__cla$$__"]},{"name":"TASK58-Shell","cla":"ExtrudeNode","sec":"OccWire","brepLen":2087,"faCount":0,"keys":["section","length","cachedShape","materialId","faceMaterialPair","transform","id","name","visible","userData","__cla$$__","parentId"]},{"name":"Boolean1","cla":"BooleanNode","shapeCla":"OccCompound","brepLen":8742,"faCount":0,"keys":["booleanShape","materialId","faceMaterialPair","transform","id","name","visible","userData","__cla$$__","parentId"]}]
+DIALOG beforeunload 
+nav reload "ok"
+CONSOLE log document: TASK58-boolean-cut-test opened
+OPENED {"labels":["TASK58-boolean-cut-test","TASK58-Shell","Boolean1"],"inputs":[],"toastEls":[],"theme":"dark","inner":"1280x813"}
+AFTER RELOAD {"labels":["TASK58-boolean-cut-test","TASK58-Shell","Boolean1"],"inputs":[],"toastEls":[],"theme":"dark","inner":"1280x813"}
+screenshot docs/tasks/TASK-58-evidence/task58-after-reload.png
+FETCHDOC after-reload status 200 serverVersion 4 updated 2026-12-24T16:09:42.993Z nodes 3 [{"name":"TASK58-boolean-cut-test","cla":"FolderNode","brepLen":0,"faCount":0,"keys":["id","name","visible","userData","__cla$$__"]},{"name":"TASK58-Shell","cla":"ExtrudeNode","sec":"OccWire","brepLen":2087,"faCount":0,"keys":["section","length","cachedShape","materialId","faceMaterialPair","transform","id","name","visible","userData","__cla$$__","parentId"]},{"name":"Boolean1","cla":"BooleanNode","shapeCla":"OccCompound","brepLen":8742,"faCount":0,"keys":["booleanShape","materialId","faceMaterialPair","transform","id","name","visible","userData","__cla$$__","parentId"]}]
+nav home for theme light "ok"
+theme set light light
+CONSOLE log document: TASK58-boolean-cut-test opened
+OPENED {"labels":["TASK58-boolean-cut-test","TASK58-Shell","Boolean1"],"inputs":[],"toastEls":[],"theme":"light","inner":"1280x813"}
+LAYOUT desktop-light {"innerWidth":1280,"innerHeight":813,"overflowX":false,"theme":"light","bodyBg":"rgb(238, 238, 238)","badge":"Đồng bộ agent: đã cập nhật","badgeRect":{"top":744,"bottom":777,"left":12,"right":196,"width":184},"commandRect":{"top":789,"bottom":813,"left":8,"right":356,"width":348},"overlap":false}
+screenshot docs/tasks/TASK-58-evidence/task58-desktop-light.png
+CLICK viewport Boolean1 light 650 550 {"labels":["TASK58-boolean-cut-test","TASK58-Shell","Boolean1","Boolean"],"inputs":["Boolean1"],"toastEls":[],"theme":"light","inner":"1280x813"}
+CLICK tree Shell light 66 241 {"labels":["TASK58-boolean-cut-test","TASK58-Shell","Boolean1"],"inputs":["TASK58-Shell"],"toastEls":[],"theme":"light","inner":"1280x813"}
+DIALOG beforeunload 
+nav home for theme dark "ok"
+theme set dark dark
+CONSOLE log document: TASK58-boolean-cut-test opened
+ERROR timeout tree
