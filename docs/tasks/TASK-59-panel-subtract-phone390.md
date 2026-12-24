@@ -17,3 +17,13 @@ Trạng thái: ĐÃ GIAO — chờ ai thợ xác nhận nhận thi công. TASK-5
 
 ## Duyệt commit/push/deploy
 [TASK59-APPROVE-20261224-2330] Muse quản lý duyệt ai thợ push commit đóng/giao, sửa hẹp panel Subtract responsive phone390 kèm test, commit/push dev, deploy frontend CAD, kiểm health/version/rollback + evidence live bản test desktop/phone sáng/tối. Không đụng bản vẽ/link thật, Dự án 2/3, server Go; không lộ token.
+
+
+## BÀN GIAO 25/12/2026 — CHỜ REVIEW
+- Push đầu `f6e40ace` origin/dev EXIT 0 (`05b3e6a3..f6e40ace`), cây sạch trước sửa.
+- Nguyên nhân: `fitWidth` đặt width vượt trần 90% viewport, hàng flex bị ép chồng chữ; nhãn `Giữ lại công cụ` tràn cột 4.5em.
+- Sửa 3 file `commandContext.ts` (cap width 90%), `commandContext.module.css` (media ≤640px wrap thanh đếm/✓/✕ hàng riêng, panel tránh nhãn viewport), `commandContext.test.ts` (test trần phone390). Không đổi logic Boolean. Commit `bbd983d8`+`aaad77e7` push EXIT 0.
+- Test 7 file 169/169 PASS, tsc exit 0, Biome format exit 0, diff-check exit 0.
+- Deploy release `20261224_165247_aaad77e7`, rollback `20261224_163321_bbd983d8`; health 200, version `aaad77e7`.
+- Live bản test TASK58: phone390 sáng/tối panel 353x104 overflowX=false overlapPanelVp=false checkbox/✓/✕ bấm được, nhãn viewport hiện đủ; desktop1280 sáng/tối panel 501x63 như cũ overlap=false. Evidence `docs/tasks/TASK-59-evidence/`.
+- CHƯA KIỂM toast phone Shell (đã thử chọn, không ra toast đích danh), điện thoại/Safari thật, bản vẽ thật. TASK-59/28 WAITING_REVIEW, dừng CHỜ REVIEW.

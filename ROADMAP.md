@@ -146,3 +146,7 @@ packages/web ──> packages/builder ──> packages/app ───────
 ## Cập nhật TASK-58 DONE + giao TASK-59 (24/12/2026 đêm)
 - Kiểm chéo muse quản lý ĐẠT: diff docs/evidence không code, tự xem evidence cut lỗ xuyên/undo/chọn Dao/toast Shell/desktop+phone sáng, tự chạy lại test 136/136, live health/version 200 `9b0106e2`. Đóng TASK-58 DONE; TASK-28 giữ WAITING_REVIEW (Safari/chuột thật/bản thật/toast phone CHƯA KIỂM).
 - Giao TASK-59 sửa hẹp panel Subtract chồng chữ trên phone390 (evidence TASK-58), duyệt [TASK59-APPROVE-20261224-2330], CHỜ REVIEW.
+
+## Cập nhật TASK-59 (25/12/2026) — WAITING_REVIEW
+- Sửa panel Subtract phone390 chồng chữ: cap width theo trần 90%, media ≤640px wrap thanh đếm/✓/✕ xuống hàng riêng + panel tránh nhãn viewport. Commit `bbd983d8`+`aaad77e7` push origin/dev, deploy release `20261224_165247_aaad77e7` rollback `20261224_163321_bbd983d8`, health/version 200 `aaad77e7`. Phone390 sáng/tối panel 353x104 overflowX=false overlapPanelVp=false checkbox/✓/✕ bấm được; desktop1280 panel 501x63 như cũ; test 169/169, tsc/Biome format/diff-check exit 0. Evidence `docs/tasks/TASK-59-evidence/`.
+- CHƯA KIỂM toast phone Shell, điện thoại/Safari thật, bản vẽ thật. TASK-59 + TASK-28 giữ WAITING_REVIEW chờ muse quản lý kiểm chéo.
