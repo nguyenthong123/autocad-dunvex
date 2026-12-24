@@ -22,3 +22,8 @@ Agent ngoài vẽ/ghi nét lên VPS trước, app đồng bộ về máy, RAM m�
 
 ## Nghiệm thu
 Benchmark browser thật 1k/10k/50k fps/RAM/sync trước-sau; bản vẽ mẫu không lệch toạ độ/số lượng; agent qua MCP link đúng tài khoản/scope; offline mở lại pull đủ delta; plugin lỗi không treo app.
+
+## BÀN GIAO TỪNG ĐỢT
+### Đợt 1 — Đo trước (24/12/2026)
+- Script cố định scripts/benchmark-large-drawing.mjs (node mẫu dạng serialized node, không sửa code app). Kết quả Mac An: 1k JSON 338.820B/gzip 21.040B serialize 1,2ms; 10k JSON 3.458.594B/gzip 208.074B serialize 16,1ms heap +23,9MB; 50k JSON 17.504.558B VƯỢT trần PUT 10MB, gzip 1.041.262B (ratio 0,059) serialize 79,8ms gzip 150,6ms gunzip+parse 133,4ms heap +112MB, nodes parse đủ 50.000.
+- Kết luận: gzip upload là đòn bẩy lớn nhất đợt 2 (50k từ quá trần xuống ~1MB). CHƯA KIỂM: fps/RAM tab browser thật + thời gian mở document thật 1k/10k/50k (benchmark node mẫu, chưa phải bản vẽ OCC thật).
