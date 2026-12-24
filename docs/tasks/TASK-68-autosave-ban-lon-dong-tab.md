@@ -70,3 +70,11 @@ Trạng thái: CHỜ REVIEW, không tự đóng TASK-68, không tự mở giai �
 - Nợ giao diện cũ giữ nguyên ngoài phạm vi: header drawer cây phone390 chồng nhãn "[ Khối đặc & Khung dây ]", badge chồng dòng Vật liệu Properties khi drawer mở.
 
 Dừng CHỜ REVIEW, chờ muse quản lý kiểm chéo.
+
+## Kiểm chéo muse quản lý — TASK-68 DONE (25/12/2026 đêm)
+- Mac HEAD=origin/dev=5957b9a9 cây sạch lúc kiểm. Diff code fa6b3316 đúng phạm vi: packages/storage/src/outbox.ts (enqueue trả về khi IndexedDB document + hàng _outbox bền, upload nền một runner, force chạy lại một lần, item mới giữa upload không bị dequeue/ghi đè và kế thừa baseVersion) + 2 test + evidence trước sửa; docs 5957b9a9 chỉ ROADMAP/PLAN/phiếu/evidence burst4. Không vào Go.
+- Tự xem evidence after desktop1280 tối + phone390 sáng/tối: 160 hộp seed rõ, cây TASK68, badge "Đồng bộ agent: đã cập nhật" không chồng Command, nút Cây phone đủ chữ dưới gizmo.
+- Live-log khớp: main seed160 JSON 819870 gzip 68306 keepalive=false, cycle1 reload 121ms node161 v12->13, cycle2 đóng tab node162 v13->14; burst3 chặt trước sửa mất Burst8/9 (node169 v20->21, FLUSH_TIMEOUT 47320ms); burst4 sau sửa Burst10 + Burst11/12 song song 720ms đóng tab 0ms, mở lại node172 đủ Burst10/11/12, PUT 70881 keepalive=false 200, serverVersion 21->23 fetch gzip 71431 chứa Burst12, outbox 0, overflowX=false overlap badge/Command=false, health 200 version fa6b3316 trong log + dist khớp, link thu hồi POST 401.
+- Tự chạy lại rstest outbox+apiCloudStorage+outboxOwnerIsolation+documentAutosave: 45/45 PASS EXIT 0.
+- Giới hạn đánh giá: profile/máy khác mở trước flush thấy bản cũ trên server là giới hạn cơ chế (hàng outbox bền ở profile gốc, 409 thì park conflict + emitStatus conflict, local giữ) — không mất lặng lẽ, ghi nhận không chase. Còn cửa sổ thật chưa chứng minh: nhiều bản dirty cùng lúc pagehide — saveAllDirtyDocuments await tuần tự từng bản (serialize+IndexedDB từng bản lớn), bản sau có thể chưa kịp ghi khi tab đóng. Giao TASK-69 nghiệm thu/sửa hẹp ca đó trước nợ header drawer/badge Properties phone.
+- CHƯA KIỂM điện thoại/Safari/tap thật, node vẽ tay, bản vẽ/link thật, nhiều bản dirty pagehide (TASK-69). TASK-68 DONE.
