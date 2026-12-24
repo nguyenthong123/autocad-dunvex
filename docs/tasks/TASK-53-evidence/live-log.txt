@@ -1,0 +1,19 @@
+TASK-53 live check 24/12/2026, release 20261224_130624_eace0e3f, version eace0e3f, health HTTP 200 {status:ok}, rollback 20261224_123918_8ddc4a10
+Drawing: TASK51-agent-op-test docId eN6XR_DV1DOl91THTzvVu (test account only, no real drawing/link touched)
+
+baseline nodes=4 names=[TASK51-agent-op-test,TASK51-rect,TASK51-text,TASK51-rect] (duplicate from TASK-52 fresh-profile replay)
+fresh profile A (no local cursor): badge "Đồng bộ agent: đã cập nhật", cursor-keys=[], nodes after=4 unchanged=true
+pull cursor=0 after fresh A: status=200 ops=[] cursor=8 appliedSeq=8 claimed=false
+cleanup duplicates: keep folder+first TASK51-rect, remove 2, PUT 200, nodes after=2 [TASK51-agent-op-test,TASK51-rect]
+create temp link TASK53-agent-op-test scope=write: 201 (token not logged)
+fresh profile B: badge đã cập nhật, nodes=2; post new op add TASK53-rect status=201 seq=9; badge "Agent: đã thêm 1 chi tiết · đã lưu"; nodes=3 [TASK51-agent-op-test,TASK51-rect,TASK53-rect]; local cursor=9
+pull cursor=0 after new op: ops=[] cursor=9 appliedSeq=9
+reload profile B: badge đã cập nhật, nodes=3 (no duplicate)
+fresh profile C desktop1280 dark / phone390 light / phone390 dark + fresh profile D desktop1280 light: badge đã cập nhật, cursor-keys=[], nodes=3 each time, gap=12 overlap=false overflowX=false; light bg=rgb(255,255,255) color=rgb(51,51,51), dark bg=rgb(31,31,31) color=rgb(255,255,255)
+delete TASK53-rect via op: status=201 seq=10, badge "Agent: đã xoá 1 chi tiết · đã lưu", nodes=2
+revoke temp link: 200; post op after revoke status=401 unauthorized; pull with revoked link status=401
+final nodes=2 [TASK51-agent-op-test,TASK51-rect]
+Screenshots: task53-desktop-light.png task53-desktop-dark.png task53-phone-light.png task53-phone-dark.png (ai thợ tự xem desktop-light + phone-dark: cây folder+rect, badge rõ, không chồng Command)
+Note: first desktop-light attempt hit theme-select timing (select null, image dark); rerun with fresh profile D set light before open, measure theme=light above.
+Tests: rstest storage+builder agentOps 6/6 PASS; node server agentOps 3/3 PASS; npx tsc --noEmit exit 0; Biome 5 files exit 0; git diff --check exit 0.
+CHƯA KIỂM: điện thoại/Safari thật, OTP hộp thư thật (nợ TASK-46).
