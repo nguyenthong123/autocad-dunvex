@@ -1,6 +1,6 @@
 # TASK-62 — Nghiệm thu live kéo-thả cây + panel cây phone390 (nợ TASK-17)
 
-Trạng thái: WAITING_REVIEW / CHỜ REVIEW — đã thi công + BÀN GIAO cuối phiếu 25/12/2026 đêm, chờ muse quản lý kiểm chéo. TASK-17 giữ WAITING_REVIEW. Không tự đóng TASK-62/17.
+Trạng thái: DONE — muse quản lý kiểm chéo đạt 25/12/2026 đêm (diff đúng phạm vi panel cây, tự xem evidence phone390 sáng/tối drawer 10 node + desktop1280, live-log khớp drag/undo/redo/autosave version15, tự chạy editorSidebarSplit 6/6). TASK-17 giữ WAITING_REVIEW: điện thoại/Safari/tap thật, touch drag phone, bản vẽ thật CHƯA KIỂM.
 
 ## Việc làm
 1. Push commit đóng/giao của muse quản lý lên origin/dev trước, báo kết quả.
