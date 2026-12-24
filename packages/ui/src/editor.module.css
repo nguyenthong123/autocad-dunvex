@@ -156,7 +156,9 @@
         & .mobileTreeToggle {
             display: block;
             position: absolute;
-            top: 64px;
+            /* Below the view gizmo (top 20px + 100px canvas) so its axis
+               bubbles never cover the button label on narrow screens. */
+            top: 132px;
             right: 8px;
             z-index: 30;
             min-height: 36px;

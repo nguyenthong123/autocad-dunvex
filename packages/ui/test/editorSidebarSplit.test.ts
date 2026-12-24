@@ -1,6 +1,8 @@
 // Part of the Chili3d Project, under the AGPL-3.0 License.
 // See LICENSE file in the project root for full license information.
 
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { createMockApplication } from "@chili3d/core/test-utils";
 import { describe, expect, test } from "@rstest/core";
 
@@ -204,6 +206,28 @@ describe("Editor sidebar split", () => {
         toggle.click();
         expect(sidebar.classList.contains("ed-sidebar-open")).toBe(false);
         expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    });
+
+    test("mobile tree toggle sits below the view gizmo, clear of its axis bubbles (TASK-65)", () => {
+        // Geometry from the real sources: the gizmo is absolutely positioned in the
+        // viewport (viewGizmo.ts) and the toggle in the phone media block
+        // (editor.module.css), both relative to the same content box. At top:64px
+        // the gizmo's Y bubble covered the "C" of "Cây" on a 390px phone.
+        const css = readFileSync(join(process.cwd(), "packages/ui/src/editor.module.css"), "utf8");
+        const phone = css.match(/@media \(max-width: 680px\) \{([\s\S]*)\}\s*$/)?.[1] ?? "";
+        const toggleBlock = phone.match(/\.mobileTreeToggle \{([^}]*)\}/)?.[1] ?? "";
+        const toggleTop = toggleBlock.match(/top:\s*(\d+)px/);
+        expect(toggleTop).not.toBeNull();
+
+        const gizmoSrc = readFileSync(join(process.cwd(), "packages/three/src/viewGizmo.ts"), "utf8");
+        const gizmoTop = gizmoSrc.match(/this\.style\.top = "(\d+)px"/);
+        const gizmoSize = gizmoSrc.match(/const options = \{\s*size: (\d+),/);
+        expect(gizmoTop).not.toBeNull();
+        expect(gizmoSize).not.toBeNull();
+        // Canvas CSS height is options.size * 0.5 (see _initCanvas).
+        const gizmoBottom = Number(gizmoTop?.[1]) + Number(gizmoSize?.[1]) * 0.5;
+
+        expect(Number(toggleTop?.[1])).toBeGreaterThanOrEqual(gizmoBottom + 8);
     });
 
     test("stops following the pointer once released", () => {
