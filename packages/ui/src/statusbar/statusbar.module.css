@@ -84,10 +84,27 @@
 
 @media (max-width: 680px) {
     .panel {
-        justify-content: flex-end;
+        justify-content: flex-start;
+        overflow-x: auto;
+        overflow-y: hidden;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
     }
 
-    .left {
-        display: none;
+    .left,
+    .right {
+        flex: 0 0 auto;
+        flex-wrap: nowrap;
+    }
+
+    .left > *,
+    .right > * {
+        flex: 0 0 auto;
+    }
+
+    .left .tip {
+        overflow: visible;
+        text-overflow: clip;
     }
 }

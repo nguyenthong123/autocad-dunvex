@@ -176,6 +176,19 @@
     .viewControls {
         display: none;
     }
+
+    .actsContainer .border {
+        display: block;
+        max-width: calc(100% - 16px);
+    }
+
+    .actsContainer .border .acts {
+        overflow-x: auto;
+        overflow-y: hidden;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+    }
 }
 
 .viewModeControl {
