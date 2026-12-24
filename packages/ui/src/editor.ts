@@ -71,7 +71,22 @@ export class Editor extends HTMLElement {
             }),
         );
         this.applySidebarSplit();
-        this._contentEl = div({ className: style.content }, this._sidebarEl, this._viewportContainer);
+        const treeToggle = document.createElement("button");
+        treeToggle.type = "button";
+        treeToggle.className = style.mobileTreeToggle;
+        treeToggle.textContent = "Cây";
+        treeToggle.setAttribute("aria-label", "Mở hoặc đóng cây đối tượng");
+        treeToggle.setAttribute("aria-expanded", "false");
+        treeToggle.onclick = () => {
+            const open = this._sidebarEl?.classList.toggle(style.sidebarOpen) ?? false;
+            treeToggle.setAttribute("aria-expanded", String(open));
+        };
+        this._contentEl = div(
+            { className: style.content },
+            this._sidebarEl,
+            this._viewportContainer,
+            treeToggle,
+        );
         this.append(
             div(
                 { className: style.root },

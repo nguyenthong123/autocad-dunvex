@@ -8,6 +8,8 @@ rs.mock("../src/editor.module.css", () => ({
     root: "ed-root",
     content: "ed-content",
     sidebar: "ed-sidebar",
+    sidebarOpen: "ed-sidebar-open",
+    mobileTreeToggle: "ed-mobile-tree-toggle",
     sidebarItem: "ed-sidebar-item",
     sidebarItemResizer: "ed-sidebar-item-resizer",
     sidebarResizer: "ed-sidebar-resizer",
@@ -184,6 +186,24 @@ describe("Editor sidebar split", () => {
         expect(property.style.flexGrow).toBe("0.15");
 
         release();
+    });
+
+    test("mobile tree toggle opens and closes the sidebar drawer", () => {
+        const { editor } = createEditor();
+        const toggle = mustQuery(editor, ".ed-mobile-tree-toggle") as HTMLButtonElement;
+        const sidebar = mustQuery(editor, ".ed-sidebar");
+
+        expect(toggle.textContent).toBe("Cây");
+        expect(toggle.getAttribute("aria-expanded")).toBe("false");
+        expect(sidebar.classList.contains("ed-sidebar-open")).toBe(false);
+
+        toggle.click();
+        expect(sidebar.classList.contains("ed-sidebar-open")).toBe(true);
+        expect(toggle.getAttribute("aria-expanded")).toBe("true");
+
+        toggle.click();
+        expect(sidebar.classList.contains("ed-sidebar-open")).toBe(false);
+        expect(toggle.getAttribute("aria-expanded")).toBe("false");
     });
 
     test("stops following the pointer once released", () => {
