@@ -54,3 +54,9 @@ Trạng thái: CHỜ REVIEW phần evidence bổ sung. Không tự đóng TASK-6
 - Node nguyên trạng trước/sau từng ca: 4 node root/TASK63-Tuong/TASK63-Dao/TASK63-Shell, brepLen 780/764/519 không đổi, không Boolean1.
 - Đính chính serverVersion: BÀN GIAO đầu ghi 3 (lượt trước), kiểm chéo ghi lượt cuối 4, lượt fix này là 5 và giữ nguyên 5 trước/sau cả 8 ca. Số tăng do mở/autosave bản vẽ giữa các lượt, không đổi trong từng ca reject.
 - Không sửa code, không deploy. CHƯA KIỂM: điện thoại/Safari thật, tap/chuột thật, bản vẽ thật.
+
+## Cập nhật TASK-63 DONE chính thức sau fix evidence + tiếp TASK-64 (25/12/2026 đêm)
+- Xung đột hai luồng đã khép một đầu mối: TASK-64 tạm giữ, ai thợ main chụp lại evidence TASK-63 trước. Commit bổ sung 6555710c chỉ phiếu + 8 ảnh *-toast-fix.png + live-log-fix.txt, không code/deploy.
+- Muse quản lý tự xem phone390 sáng tool + tối target, desktop1280 sáng target + tối tool: toast Shell reject nguyên văn còn hiện rõ trong khung, drawer đóng phone, đủ chữ, không chồng panel Subtract/Command/badge/nút Cây. Live-log-fix 8/8 CASE_DONE, TASK63_FIX_LIVE_DONE, overlap/overflow false, node 4 brepLen 780/764/519 nguyên, serverVersion 5 giữ nguyên trước/sau 8 ca (đính chính phiếu đầu 3, lượt trước 4).
+- Xác nhận TASK-63 DONE chính thức. TASK-28 giữ WAITING_REVIEW: điện thoại/Safari/tap/chuột thật, bản vẽ thật CHƯA KIỂM.
+- Tiếp TASK-64 xoay transform Boolean Cut qua run_program/agent, duyệt [TASK64-APPROVE-20261225-0245]; ai thợ push 89af91ee + 6555710c + commit đóng chính thức bước đầu, một đầu mối ai thợ main, dừng CHỜ REVIEW.
