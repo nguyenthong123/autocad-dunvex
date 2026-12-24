@@ -27,3 +27,26 @@ export async function pullAgentOps(
     if (!response.ok) throw new Error(`agent-ops pull failed: HTTP ${response.status}`);
     return (await response.json()) as { ops: AgentOp[]; cursor: number };
 }
+
+/** TASK-45 dot 7: pull every delta batch until cursor stops moving. */
+export async function pullAllAgentOps(
+    docId: string,
+    cursor: number,
+    options: { baseUrl?: string; token?: string; limit?: number } = {},
+): Promise<{ ops: AgentOp[]; cursor: number }> {
+    const ops: AgentOp[] = [];
+    let current = cursor;
+    for (;;) {
+        const batch = await pullAgentOps(docId, current, options);
+        ops.push(...batch.ops);
+        if (batch.ops.length === 0 || batch.cursor === current) return { ops, cursor: batch.cursor };
+        current = batch.cursor;
+    }
+}
+
+/** Split entities into server-accepted batches (cap 5000/op). */
+export function splitEntityBatches<T>(entities: T[], size = 5000): T[][] {
+    const batches: T[][] = [];
+    for (let i = 0; i < entities.length; i += size) batches.push(entities.slice(i, i + size));
+    return batches;
+}
