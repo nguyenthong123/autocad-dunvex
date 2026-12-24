@@ -22,3 +22,11 @@ Trạng thái: ĐANG LÀM — ai thợ UI/test, muse quản lý Go OTP/deploy du
 - Test thật: rstest agentOps+entityTools+elements 35/35 PASS; node agentOps+profileMcp 5/5 PASS; mock Go OTP proxy request 202, sai OTP 400 INVALID_OTP, verify 200 CAD JWT, forgot 202, reset 200. Build production exit 0. git diff --check PASS.
 - Evidence docs/tasks/TASK-46-evidence/: auth desktop/phone 1280/390 sáng/tối, overflow=false, DV=true, AI Assistant/API Key=false trên home/auth.
 - CHƯA KIỂM: Go OTP 981440b chưa deploy nên OTP email thật/live chưa kiểm; agent op áp trên document thật đang mở/reload không trùng chưa kiểm live; trong bản vẽ desktop/phone sáng/tối chưa chụp sau deploy; điện thoại/Safari thật chưa kiểm. Không commit/deploy CAD trước kiểm chéo muse quản lý.
+
+## BÀN GIAO DEPLOY 24/12/2026 — CHỜ REVIEW
+- Muse quản lý duyệt deploy qua kết nối. Go 981440bfd9e22a658609b1047a0120347f977378: push origin, release gate staging+production PASS, go vet + go test -race ./... PASS, backup production /opt/dunvex/backups/gate-production-20261224T084441Z-2973373.
+- CAD d074f01ddba0f3b349f8919bc52f7de53581cf33: FORCE_BUILD=1 deploy release 20261224_084629_d074f01d, version.json khớp full SHA, rollback 20261224_081837_634dd129 (bash scripts/deploy-vps.sh --rollback, rồi bash scripts/deploy-mcp.sh). Relay deploy lại, health kiểm lại 200 ok, favicon DV 200.
+- Live OTP tài khoản test: request-otp 202 (300s/60s), resend ngay 429 RESEND_TOO_SOON, verify sai 400 INVALID_OTP, forgot email lạ 202, reset sai 400 INVALID_OTP. Không lộ mật khẩu/OTP.
+- Live agent op tài khoản test: login 200, POST op 201 seq 5, trùng 200 duplicate, pull cursor 1 op, pull tiếp 0, anon 401.
+- Màn thật Chrome Mac desktop sáng: DV DUNVEX CAD, favicon DV, không logo ớt, không AI Assistant/API Key trên home.
+- CHƯA KIỂM: verify/reset OTP đúng mã qua hộp thư thật (Gmail chưa nối ở máy kiểm, không đọc OTP hộ), UI tự áp op trên document thật đang mở/reload, trong bản vẽ desktop/phone sáng/tối, điện thoại/Safari thật.
