@@ -163,3 +163,7 @@ Nguyên tắc bắt buộc từ nay:
 ## Cập nhật TASK-58 (24/12/2026 đêm) — WAITING_REVIEW
 - Nghiệm thu live TASK-28 bản test đúng kích thước: Shell tool/target bị từ chối đích danh không đổi hình, Boolean Cut solid-solid tạo Boolean1 lỗ xuyên tường, undo/redo/autosave/reload giữ, đồng bộ chọn viewport/cây đúng tên, desktop1280/phone390 sáng/tối không tràn/chồng badge-Command, test 136/136. Không lỗi thật nên không sửa code/deploy; evidence `docs/tasks/TASK-58-evidence/`.
 - Panel Subtract phone390 chồng chữ + toast phone, điện thoại/Safari thật, bản vẽ thật CHƯA KIỂM. TASK-28/58 WAITING_REVIEW chờ kiểm chéo, không tự mở giai đoạn 1.
+
+## Cập nhật TASK-58 DONE + giao TASK-59 (24/12/2026 đêm)
+- TASK-58 kiểm chéo đạt đóng DONE (Boolean Cut/chọn viewport-cây nghiệm thu live bản test, test tự chạy lại 136/136); TASK-17/18/28/46/47 giữ WAITING_REVIEW.
+- TASK-59 sửa hẹp panel Subtract phone390 chồng chữ, duyệt [TASK59-APPROVE-20261224-2330], dừng CHỜ REVIEW; không tự mở giai đoạn 1.

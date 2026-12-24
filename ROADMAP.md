@@ -142,3 +142,7 @@ packages/web ──> packages/builder ──> packages/app ───────
 ## Cập nhật TASK-58 (24/12/2026 đêm) — WAITING_REVIEW
 - Nghiệm thu live TASK-28 bản test: push `beed3c02` origin/dev EXIT 0, health 200 version `9b0106e2`. Tường 3000x1200x370 + dao 600x800 + Shell hở: tool/target Shell bị từ chối đích danh, cut solid tạo Boolean1 lỗ xuyên tường, undo/redo đúng, autosave serverVersion 4, reload giữ; wasm volume 1.332.000.000/faces6 -> 1.154.400.000/faces10; đồng bộ chọn viewport/cây đúng tên; desktop1280/phone390 sáng/tối overflowX=false overlap=false; test 136/136. Không lỗi thật TASK-28, không sửa code/deploy. Evidence `docs/tasks/TASK-58-evidence/`.
 - Ghi nhận panel Subtract phone390 chồng chữ, toast phone CHƯA KIỂM. CHƯA KIỂM điện thoại/Safari thật, chuột/tap thật, bản vẽ thật. TASK-28 + TASK-58 giữ WAITING_REVIEW chờ muse quản lý kiểm chéo.
+
+## Cập nhật TASK-58 DONE + giao TASK-59 (24/12/2026 đêm)
+- Kiểm chéo muse quản lý ĐẠT: diff docs/evidence không code, tự xem evidence cut lỗ xuyên/undo/chọn Dao/toast Shell/desktop+phone sáng, tự chạy lại test 136/136, live health/version 200 `9b0106e2`. Đóng TASK-58 DONE; TASK-28 giữ WAITING_REVIEW (Safari/chuột thật/bản thật/toast phone CHƯA KIỂM).
+- Giao TASK-59 sửa hẹp panel Subtract chồng chữ trên phone390 (evidence TASK-58), duyệt [TASK59-APPROVE-20261224-2330], CHỜ REVIEW.

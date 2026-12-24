@@ -1,6 +1,6 @@
 # TASK-58 — Nghiệm thu live TASK-28 trên bản vẽ test (Boolean Cut + đồng bộ chọn viewport/cây)
 
-Trạng thái: `[?] WAITING_REVIEW` — ai thợ đã nghiệm thu live bản test, ghi BÀN GIAO cuối phiếu, chờ muse quản lý kiểm chéo; không tự đóng DONE. TASK-57 DONE sau kiểm chéo muse quản lý 24/12/2026 đêm. Chọn TASK-28 trước TASK-45 large/phiếu cũ còn lại vì Boolean Cut là việc vẽ hằng ngày, dựng cảnh test được, không cần key AI như 24/29/31/33.
+Trạng thái: `[x] DONE` — muse quản lý kiểm chéo ĐẠT 24/12/2026 đêm, đóng TASK-58. TASK-28 giữ WAITING_REVIEW (điện thoại/Safari thật, chuột/tap thật, bản vẽ thật, toast phone CHƯA KIỂM). TASK-57 DONE sau kiểm chéo muse quản lý 24/12/2026 đêm. Chọn TASK-28 trước TASK-45 large/phiếu cũ còn lại vì Boolean Cut là việc vẽ hằng ngày, dựng cảnh test được, không cần key AI như 24/29/31/33.
 
 ## Việc làm
 1. Push commit đóng/giao của muse quản lý lên origin/dev trước, báo kết quả.
@@ -34,3 +34,10 @@ Trạng thái: `[?] WAITING_REVIEW` — ai thợ đã nghiệm thu live bản te
 - Test liên quan thật: rstest boolean command/bodys/tree/treeItem/nodeSelection/selection 6 file, 136/136 PASS, EXIT 0.
 - Lỗi thật phạm vi TASK-28: không phát hiện trên cảnh đúng kích thước -> không sửa code, không deploy. Commit docs/evidence là commit chứa BÀN GIAO này (SHA báo muse quản lý sau push); rollback docs về `beed3c02`, live giữ `9b0106e2`. Evidence `docs/tasks/TASK-58-evidence/` gồm before/select/Shell reject/target reject/cut preview/after-cut/undo/redo/reload/desktop light/phone390 sáng-tối/panel phone + live-log.txt/part3/part4/part5.
 - CHƯA KIỂM: điện thoại/Safari thật, chuột/tap thật máy An, bản vẽ thật, toast lỗi phone390. Không đụng bản vẽ/link MCP thật, không xoá Dự án 2/3, không sửa server Go, không lộ token/mật khẩu. TASK-28 + TASK-58 giữ WAITING_REVIEW, dừng CHỜ REVIEW.
+
+## KIỂM CHÉO muse quản lý 24/12/2026 đêm — ĐẠT, đóng TASK-58 DONE
+- Tự kiểm Mac: HEAD=origin/dev `05b3e6a3`, cây sạch; diff `05b3e6a3` chỉ ROADMAP/PLAN/TASK-28/58 + evidence 19 PNG/4 log, không code. Live health 200, version.json 200 codeShort `9b0106e2`.
+- Tự xem evidence: after-cut lỗ xuyên tường, cây còn TASK58-Shell + Boolean1; after-undo Tuong/Dao trở lại; select Dao viewport viền xanh + cây sáng dòng Dao + Properties TASK58-Dao; shell-tool-reject toast đích danh Shell; desktop-light + phone390-light lỗ rõ, badge không chồng Command. Live-log khớp volume 1.332.000.000/faces6 -> 1.154.400.000/faces10, autosave serverVersion 4, reload giữ Boolean1, overflow/overlap=false.
+- Tự chạy lại test liên quan 6 file: 136/136 PASS exit 0.
+- Panel Subtract phone390: tự xem ảnh xác nhận chồng chữ thật — nhãn `[Khối đặc & Khung dây]` bị panel đè, số `0`/`Đã chọn` chồng `Giữ lại công cụ`, chữ khó đọc dù nút ✓/✕ còn thấy. Giao TASK-59 sửa hẹp panel này trên phone.
+- CHƯA KIỂM: điện thoại/Safari thật, chuột/tap thật, bản vẽ thật, toast lỗi phone390, scrollTop cây riêng. TASK-28 giữ WAITING_REVIEW.
