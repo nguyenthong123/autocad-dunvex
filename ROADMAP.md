@@ -150,3 +150,7 @@ packages/web ──> packages/builder ──> packages/app ───────
 ## Cập nhật TASK-59 (25/12/2026) — WAITING_REVIEW
 - Sửa panel Subtract phone390 chồng chữ: cap width theo trần 90%, media ≤640px wrap thanh đếm/✓/✕ xuống hàng riêng + panel tránh nhãn viewport. Commit `bbd983d8`+`aaad77e7` push origin/dev, deploy release `20261224_165247_aaad77e7` rollback `20261224_163321_bbd983d8`, health/version 200 `aaad77e7`. Phone390 sáng/tối panel 353x104 overflowX=false overlapPanelVp=false checkbox/✓/✕ bấm được; desktop1280 panel 501x63 như cũ; test 169/169, tsc/Biome format/diff-check exit 0. Evidence `docs/tasks/TASK-59-evidence/`.
 - CHƯA KIỂM toast phone Shell, điện thoại/Safari thật, bản vẽ thật. TASK-59 + TASK-28 giữ WAITING_REVIEW chờ muse quản lý kiểm chéo.
+
+## Cập nhật TASK-59 DONE + giao TASK-60 (25/12/2026 đêm)
+- Kiểm chéo TASK-59 ĐẠT, đóng DONE: diff đúng 3 file panel, tự xem evidence phone390 sáng/tối không chồng chữ + desktop như cũ, live-log khớp panel 353x104/501x63 overlap=false, tự chạy lại commandContext 33/33, live health 200 version `aaad77e7`. TASK-28 giữ WAITING_REVIEW (toast phone Shell/Safari/chuột thật/bản thật CHƯA KIỂM); TASK-17/18/46/47 giữ WAITING_REVIEW.
+- Giao TASK-60 nghiệm thu live Array tạo mảng thật (nợ TASK-17 + TASK-34 plan/apply array) trên bản vẽ test: mảng 50 bằng lệnh Array thật, đếm node/bbox, undo đúng 1 bước/redo, autosave/reload, fps, desktop/phone sáng/tối; chạy lại arrayTools test plan tràn biên. Không cần key AI như 24/29/31/33, duyệt [TASK60-APPROVE-20261225-0015], dừng CHỜ REVIEW; không tự mở giai đoạn 1.

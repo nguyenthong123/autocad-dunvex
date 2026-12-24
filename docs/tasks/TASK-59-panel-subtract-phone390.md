@@ -1,6 +1,6 @@
 # TASK-59 — Sửa hẹp panel Cắt khối (Subtract) chồng chữ trên phone 390
 
-Trạng thái: ĐÃ GIAO — chờ ai thợ xác nhận nhận thi công. TASK-58 DONE sau kiểm chéo muse quản lý 24/12/2026 đêm; lỗi panel này muse quản lý tự xem evidence TASK-58 xác nhận chồng chữ thật.
+Trạng thái: DONE sau kiểm chéo muse quản lý 25/12/2026. TASK-58 DONE sau kiểm chéo muse quản lý 24/12/2026 đêm; lỗi panel này muse quản lý tự xem evidence TASK-58 xác nhận chồng chữ thật.
 
 ## Bằng chứng lỗi
 - Evidence `docs/tasks/TASK-58-evidence/task58-phone390-subtract-panel.png`: ở 390px panel Subtract đè nhãn `[Khối đặc & Khung dây]`, số `0` và chữ `Đã chọn` chồng lên `Giữ lại công cụ`, chữ khó đọc. Nút ✓/✕ còn thấy nhưng bố cục vỡ. Desktop 1280 panel bình thường (evidence shell-tool-reject).
@@ -27,3 +27,10 @@ Trạng thái: ĐÃ GIAO — chờ ai thợ xác nhận nhận thi công. TASK-5
 - Deploy release `20261224_165247_aaad77e7`, rollback `20261224_163321_bbd983d8`; health 200, version `aaad77e7`.
 - Live bản test TASK58: phone390 sáng/tối panel 353x104 overflowX=false overlapPanelVp=false checkbox/✓/✕ bấm được, nhãn viewport hiện đủ; desktop1280 sáng/tối panel 501x63 như cũ overlap=false. Evidence `docs/tasks/TASK-59-evidence/`.
 - CHƯA KIỂM toast phone Shell (đã thử chọn, không ra toast đích danh), điện thoại/Safari thật, bản vẽ thật. TASK-59/28 WAITING_REVIEW, dừng CHỜ REVIEW.
+
+## Kiểm chéo muse quản lý 25/12/2026 — ĐẠT, đóng DONE
+- Mac HEAD=origin/dev `fa485b72`, cây sạch trước đóng; diff code `bbd983d8`+`aaad77e7` đúng 3 file panel (`commandContext.module.css` media ≤640px wrap + tránh nhãn viewport, `commandContext.ts` cap width trần 90%, `commandContext.test.ts`), không đổi logic Boolean; docs `fa485b72` chỉ ROADMAP/PLAN/phiếu/evidence.
+- Tự xem evidence phone390 sáng/tối: panel không chồng chữ, nhãn `[Khối đặc & Khung dây]` hiện đủ phía trên panel, `Giữ lại công cụ` + checkbox rõ, hàng riêng `0 Đã chọn` + ✓/✕, badge không chồng Command; desktop sáng panel 501x63 như cũ, cây TASK58-Shell/Boolean1 nguyên.
+- Live-log khớp phone390 panel 353x104 x19 y181 overflowX=false overlapPanelVp=false overlapKeepCount/Sel=false, checkbox/confirm/cancel bấm được; desktop overlap=false.
+- Tự chạy lại rstest `commandContext.test.ts` 33/33 PASS (gồm ca phone-width panel không vượt trần 90%); test 169/169 là số ai thợ báo. Live health HTTP 200, version.json codeShort `aaad77e7` khớp deploy.
+- Đóng TASK-59 DONE. TASK-28 giữ WAITING_REVIEW: toast phone Shell, điện thoại/Safari thật, chuột/tap thật, bản vẽ thật CHƯA KIỂM.
