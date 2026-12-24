@@ -90,6 +90,7 @@ Nguyên tắc bắt buộc từ nay:
 ## Cập nhật TASK-50 (24/12/2026)
 - Giai đoạn 0 mục 1 xong; mục 2 đã rà đóng một phần như trên. Việc kế theo thứ tự: TASK-51 nghiệm thu UI tự áp agent-op của TASK-46 trên bản vẽ test, rồi nghiệm thu nhóm WAITING_REVIEW cũ 17, 18, 24, 28, 29, 31, 32, 33, 34, 40 và các nợ TASK-45 large/TASK-46/TASK-47 bằng phiếu hẹp; không tự mở giai đoạn 1 trước khi quản lý giao.
 
-## Cập nhật TASK-51 (24/12/2026) — CHỜ REVIEW
+## Cập nhật TASK-51 (24/12/2026) — DONE sau kiểm chéo muse quản lý
 - UI tự áp agent-op của TASK-46 đã nghiệm thu live trên bản vẽ test `TASK51-agent-op-test`: add seq=6 nodeCount 1→3, update seq=7, delete seq=8 nodeCount 3→2, reload sau từng op không trùng, cursor cuối 8, pull cuối 0; desktop/390 sáng/tối overflowX=false; link test thu hồi UI 2 bước, link cũ 401. Evidence `docs/tasks/TASK-51-evidence/`.
 - TASK-46 vẫn WAITING_REVIEW: còn OTP đúng mã hộp thư thật + điện thoại/Safari thật. Việc kế chờ quản lý giao phiếu hẹp (nhóm WAITING_REVIEW cũ 17, 18, 24, 28, 29, 31, 32, 33, 34, 40 và nợ TASK-45 large/TASK-47); không tự mở giai đoạn 1.
+- Đóng TASK-51 DONE 24/12/2026 sau audit độc lập (diff docs/evidence, evidence khớp số, test chạy lại 9/9 + 6/6 + tsc 0). Badge đồng bộ chồng Command/khó đọc theme tối xác nhận trên evidence, giao TASK-52 sửa hẹp ngay; sau TASK-52 mới tới nhóm WAITING_REVIEW cũ/nợ TASK-45 large/TASK-47.

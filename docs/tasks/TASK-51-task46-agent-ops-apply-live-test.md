@@ -1,6 +1,6 @@
 # TASK-51 — Nghiệm thu TASK-46: UI tự áp agent-op trên bản vẽ test + reload không trùng
 
-Trạng thái: CHỜ REVIEW — ai thợ đã nghiệm thu live 24/12/2026, BÀN GIAO cuối phiếu; chưa tự đóng DONE.
+Trạng thái: DONE — muse quản lý kiểm chéo đạt và đóng 24/12/2026 (xem mục ĐÓNG cuối phiếu).
 Người giao: muse quản lý. Người thi công: ai thợ. Dự án: autocad-dunvex.
 
 ## Bối cảnh
@@ -44,3 +44,10 @@ Người giao: muse quản lý. Người thi công: ai thợ. Dự án: autocad-
 - Test cuối: rstest agentOps+entityTools+themeSelector 9/9 PASS; node agentOps+profileMcp 6/6 PASS; `npx tsc --noEmit` exit 0. Không sửa code, không deploy (không phát hiện lỗi áp op/trùng/cursor).
 - Bản vẽ test giữ lại trong tài khoản test (`TASK51-agent-op-test`, docId trên, nodeCount cuối 2) để quản lý kiểm chéo; chưa dọn, quản lý chốt dọn sau review.
 - CHƯA KIỂM: điện thoại/Safari thật; OTP đúng mã qua hộp thư thật (ngoài phạm vi, TASK-46 vẫn WAITING_REVIEW vì nợ này + điện thoại/Safari thật). Phần UI tự áp agent-op + reload không trùng + trong bản vẽ desktop/390 sáng/tối của TASK-46 đã đạt theo số trên.
+
+## ĐÓNG TASK-51 (24/12/2026) — muse quản lý kiểm chéo đạt, DONE
+- Tự kiểm trên Mac: HEAD=origin/dev c387ba57 lúc audit, cây sạch; diff c387ba57 chỉ 13 file docs/evidence (ROADMAP, PLAN, TASK-46, phiếu TASK-51, 6 ảnh + 3 log evidence), không sửa code/deploy; git diff --check sạch.
+- Evidence có thật và khớp số bàn giao: accept-log seq6 add node1→3, seq7 update, seq8 delete node3→2, cursor cuối 8 pull 0, thu hồi link POST/GET 401; theme-log desktop/390 sáng rgb(238,238,238)/tối rgb(24,24,24) overflowX=false cả 4.
+- Tự chạy lại trên Mac: rstest agentOps+entityTools+themeSelector 9/9 PASS, node agentOps+profileMcp 6/6 PASS, npx tsc --noEmit exit 0.
+- Tự xem evidence ảnh desktop-dark + phone-dark: bản vẽ test TASK51-agent-op-test/TASK51-rect hiện đúng; badge đồng bộ chồng nhẹ dòng Command, theme tối khó đọc là lỗi giao diện thật nhưng không chặn nghiệm thu agent-op của phiếu này — mở TASK-52 sửa badge hẹp riêng ngay sau.
+- Phần live add/update/delete/reload/thu hồi là bằng chứng ai thợ ghi trong log/ảnh, muse quản lý không tự lặp lại thao tác live. CHƯA KIỂM: điện thoại/Safari thật, OTP đúng mã hộp thư thật (TASK-46 vẫn WAITING_REVIEW vì hai nợ này).
