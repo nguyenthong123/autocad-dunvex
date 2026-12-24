@@ -69,3 +69,13 @@ Trạng thái: CHỜ REVIEW. Không tự đóng TASK-69, không mở giai đoạ
 - Điện thoại/Safari/tap thật, node vẽ tay, bản vẽ/link thật.
 - Profile/máy khác mở trước flush (giới hạn cơ chế TASK-68), đóng cả trình duyệt/tắt máy giữa serialize, nhiều hơn 2 bản dirty cùng lúc, hàng conflict park sẵn từ trước bản sửa tự giải phóng không cần bấm ghi đè.
 - Dừng CHỜ REVIEW, chờ muse quản lý kiểm chéo; không tự đóng TASK-69, không mở giai đoạn 1.
+
+## KIỂM CHÉO MUSE QUẢN LÝ — TASK-69 DONE (25/12/2026 06:19 ICT)
+
+- Tự kiểm Mac: HEAD=origin/dev=`ef6d7c23`, cây sạch trước commit đóng/giao; diff `5d81e754..ef6d7c23` đúng phạm vi ROADMAP/PLAN/phiếu/evidence + 3 file code (`application.ts`, `document.ts`, `apiCloudStorage.ts`) + 3 file test, không Go/bản vẽ/link thật.
+- Tự đọc code: `saveAllDirtyDocuments()` snapshot dirty rồi `Promise.all(document.save(true))`, lỗi từng bản không chặn bản khác; closing save bỏ thumbnail/recents sau khi document+outbox bền; `_selfEarnedVersions` chỉ nâng stale `baseVersion` bằng version chính session kiếm được, conflict máy/tab khác vẫn 409.
+- Tự đối chiếu log: trước sửa 2 bản 160 hộp gzip A 68.414/B 68.688, burst 962ms đóng 0ms mất A Prime+Final/B Final. After3 chu kỳ 5 burst 1011ms đóng 0ms A169/B168 outbox0 server A22→25/B19→20; chu kỳ 6 burst 766ms đóng 0ms A171/B170 outbox0 server A25→27/B20→21, fetch đủ Prime+Final, revoke 200/POST 401, `TASK69_LIVE_AFTER3_DONE` exit 0.
+- Tự xem 4 ảnh after3 desktop1280/phone390 sáng/tối: 160 hộp seed + cây B rõ, badge không chồng COMMAND, phone nút Cây dưới gizmo; nợ cũ chữ "Quản lý" che một phần tab A desktop ghi nhận ngoài phạm vi.
+- Tự chạy lại application+documentAutosave+apiCloudStorage+outbox+outboxOwnerIsolation **107/107 PASS**, `tsc --noEmit` exit 0. Tự fetch live `/health` ok, `/version.json` codeShort `2da8d6a0` khớp deploy.
+- Kết luận: **TASK-69 DONE**. CHƯA KIỂM điện thoại/Safari/tap thật, vẽ tay, bản vẽ/link thật, profile/máy khác trước flush, đóng cả trình duyệt/tắt máy giữa serialize, >2 bản dirty, conflict park sẵn từ trước bản sửa tự giải phóng.
+- Phiếu kế TASK-70 refactor lát đầu `commandGuide.ts` theo chốt Thong 05:25 ICT 25/12 (file nguồn viết tay >1000 dòng phải tách module).
