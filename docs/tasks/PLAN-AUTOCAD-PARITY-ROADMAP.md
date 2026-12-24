@@ -146,3 +146,8 @@ Nguyên tắc bắt buộc từ nay:
 ## Cập nhật TASK-56 (24/12/2026 đêm) — WAITING_REVIEW
 - Nghiệm thu live TASK-17 trên tài khoản/bản vẽ test: Home A/B/A đúng, cây Cha/Con + 1 click mắt ẩn/hiện 3 Lam + ISOLATE/SHOWALL + gom *_copy, BOM scope/tổng 8/9.00m/4.25m²/đơn giá 600.000đ/CSV UTF-8/copy/TK/ribbon đạt. Lỗi phone390 dialog BOM min-width:760px sửa hẹp commit 9b0106e2 test 6/6 deploy release 20261224_145244_9b0106e2 rollback 20261224_140002_804a620b health 200 version khớp, phone390 sáng/tối kiểm lại đạt. Evidence docs/tasks/TASK-56-evidence/.
 - CHƯA KIỂM: Array tạo mảng thật, kéo-thả cây, cây phone display:none, điện thoại/Safari thật. TASK-17 giữ WAITING_REVIEW chờ kiểm chéo; TASK-46 vẫn WAITING_REVIEW.
+
+## Cập nhật TASK-56 DONE + giao TASK-57 (24/12/2026 đêm)
+- Muse quản lý kiểm chéo TASK-56 ĐẠT: diff 9b0106e2 đúng BOM CSS+test, chạy lại rstest bom 6/6, dist version 9b0106e2, tự xem evidence Home/cây/BOM desktop + phone390 sáng/tối khớp live-log (BOM 8/9.00m/4.25m², phone hộp trong màn overflowX=false overlap=false). Đóng TASK-56 DONE.
+- TASK-17 giữ WAITING_REVIEW: Array thật/kéo-thả cây/cây panel phone/Safari thật CHƯA KIỂM. TASK-46 vẫn WAITING_REVIEW.
+- Giao TASK-57 nghiệm thu live TASK-18 trên bản vẽ test (click chi tiết nhỏ đồng phẳng trên mặt tường lớn, z-fighting bằng mắt, cây không nhảy khi chọn, hover không lag đo được), duyệt [TASK57-APPROVE-20261224-2215], dừng CHỜ REVIEW; không cần key/bản vẽ thật, không tự mở giai đoạn 1.

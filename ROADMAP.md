@@ -126,3 +126,7 @@ packages/web ──> packages/builder ──> packages/app ───────
      - **Danh sách chi tiết từng file đã sửa / thêm mới** (kèm tên hàm/class và mô tả rõ đã sửa logic gì để sau này truy vết lỗi nhanh chóng).
      - **Danh sách các bài Unit Test đã thêm/cập nhật** và kết quả chạy `npm run test` + `npm run build`.
      - **Trạng thái Deploy lên VPS** (`http://136.66.95.155`).
+
+## Cập nhật TASK-56 DONE + giao TASK-57 (24/12/2026 đêm)
+- Kiểm chéo TASK-56 ĐẠT, đóng DONE (chi tiết cuối phiếu TASK-56). TASK-17 giữ WAITING_REVIEW nợ Array thật/kéo cây/cây phone/Safari.
+- Giao TASK-57 nghiệm thu live TASK-18 bản vẽ test, duyệt [TASK57-APPROVE-20261224-2215], CHỜ REVIEW.
