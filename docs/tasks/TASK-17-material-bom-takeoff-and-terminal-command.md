@@ -201,3 +201,8 @@
 - Full suite lần 1: rstest 624 file pass / 1 file FAIL `mcp-server/test/server.test.mjs` (No tests found — rstest nhặt file node:test), 10.417 test pass / 1 skipped. File MCP chạy đúng runner `node --test` pass 13/13. Đã sửa tối thiểu: `rstest.config.ts` exclude thêm `mcp-server/**` (như `server/**`) và `package.json` thêm file MCP vào lệnh `node --test` của `npm test` để không mất coverage. Chạy lại full sau sửa: rstest 624 file pass / 1 skipped, 10.417 test pass / 1 skipped; node --test server+MCP 48/48 pass; `npm run test` exit 0.
 - Biome check (không --write) trên ai/app-commands/ui-project/three/server: exit 0, 224 warnings + 893 infos có sẵn, không tự sửa hàng loạt.
 - Trạng thái giữ `[?] WAITING_REVIEW`, không chuyển DONE, chưa commit/push/deploy trong lượt này.
+
+## Nghiệm thu live TASK-56 (24/12/2026 đêm) — CHỜ REVIEW, giữ WAITING_REVIEW
+- Trên tài khoản/bản vẽ test riêng, live `804a620b` rồi sửa/deploy `9b0106e2`: Home mở đúng A/B/A lần 2; cây Cha/Con đúng indent; 1 click mắt ẩn/hiện cả 3 Lam; ISOLATE ẩn 7/SHOWALL hiện 8; gom `*_copy` thành `Mảng TASK56-Array (3)`; BOM Đang chọn SL3 3.00m 1.50m², Toàn bộ 3 dòng tổng 8/9.00m/4.25m², đơn giá 200000 thành tiền 600.000đ, CSV UTF-8 BOM `efbbbf` không mojibake, copy báo giá đúng, alias TK + ribbon đúng. Chi tiết/evidence `docs/tasks/TASK-56-evidence/`.
+- Lỗi thật phone390 dialog BOM tràn do `min-width:760px` đã sửa hẹp + test 6/6 + deploy release `20261224_145244_9b0106e2` rollback `20261224_140002_804a620b`, kiểm lại phone390 sáng/tối trong màn overflowX=false overlap=false.
+- CHƯA KIỂM: lệnh Array tạo mảng thật, kéo-thả cây, cây panel phone390 display:none, điện thoại/Safari thật. Không tự đóng DONE.

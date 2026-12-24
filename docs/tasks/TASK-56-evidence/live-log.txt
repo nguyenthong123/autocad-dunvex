@@ -1,0 +1,19 @@
+TASK-56 live log 2026-12-24 (Chrome headless CDP, profile rieng, tai khoan/ban ve test rieng)
+Push dau: 085a7e5c -> origin/dev EXIT 0. Live luc nghiem thu: 804a620b (TASK-55 deploy sau cbad4407 ghi trong phieu), health 200.
+Doc test: A TASK56-home-A-bom-cay 6Ua3EiSnW-uq3piglpiID; B TASK56-home-B ohjaJEDWEmS7n9mrKmRCT. A: Cha>Con>Lam-1/2/3 1000x500 Lam, Tuong 2000x500 Tam nano, Nano 1000x250 Lam, Array/Array_copy/Array_copy2 1000x500 Lam. Tong 8 khoi la.
+HOME: click A mo dung A; Home click B mo dung B (co TASK56-B-rect, khong Lam-3); Home click A lan 2 khi da mo mo lai dung A. DAT.
+CAY desktop1280: root x50 Cha x66 Con x82 Lam x78 Tuong/Nano x62 Array x46, dung thu tu phan cap.
+AN/HIEN: chon Lam-1 + Ctrl+click Lam-2/3, 1 click mat Lam-1 an ca 3 (eye-slash ca 3, 5 khoi con lai hien), click mat lai hien ca 3. DAT.
+ISOLATE chon Tuong: an 7 con Tuong hien. SHOWALL: hien lai 8. DAT.
+BOM lenh BOM chon folder Con: scope Dang chon (1 doi tuong) 1 dong Lam 1000x500 SL3 3.00m 1.50m2. Toan bo (8 doi tuong): 3 dong Lam 1000x500 SL6 6.00m 3.00m2; Lam 1000x250 SL1 1.00m 0.25m2; Tam nano 2000x500 SL1 2.00m 1.00m2; tong 8 chi tiet 9.00m 4.25m2 khop doi chieu tay. DAT.
+Don gia dong1=200000 (DVT m2, DT3.00) thanh tien 600.000d tong 600.000d. DAT.
+CSV BOM_TASK56-home-A-bom-cay_2026-12-24.csv 368 bytes, 3 byte dau efbbbf UTF-8 BOM, 3 dong dung, tieng Viet khong mojibake, don gia 200000 thanh tien 600000. DAT.
+Copy bao gia: clipboard doc lai dung, tong 8 chi tiet 4.25m2 600.000d. DAT.
+Alias TK: chon Nano 1 dong 1000x250 SL1 1.00m 0.25m2. Ribbon Thong ke vat tu (BOM) mo dung. DAT.
+Auto-organize context menu gom *_copy tren TASK56-Array: tao Mang TASK56-Array (3), 3 node Array vao trong. Day la gom copy, khong phai lenh Array tao mang that.
+VIEWPORT desktop1280 sang+toi: overflowX=false, BOM Con dung so, badge sang bg rgb(255,255,255) chu rgb(51,51,51), toi bg rgb(31,31,31) chu rgb(255,255,255), badge top831-864 command top876-900 overlap=false.
+PHONE390 truoc sua: BOM dialog min-width:760px cat scope/tong/nut, cuon ngang ca dialog (bang 1010px wrap 758px). LOI THAT.
+Sua hep: bom.module.css min-width:0 max-width:min(950px,calc(100vw - 32px)) + @media 640px flex-wrap scope/summary/actions, bang cuon trong tableWrap. Test bom.test.ts them ca 390px, rstest 6/6 PASS. Commit 9b0106e2 push origin/dev.
+Deploy FORCE_BUILD=1 scripts/deploy-vps.sh EXIT0 release 20261224_145244_9b0106e2 rollback 20261224_140002_804a620b, version/deploy-version khop full SHA 9b0106e200e824972d8799ac578bb0884bd4e5e3. deploy-mcp health race lan dau MCP_EXIT:1 (Caddy chua len), kiem lai health 200 {status:ok} version codeShort 9b0106e2.
+PHONE390 sau sua sang+toi: BOM 3 dong tong 8/9.00m/4.25m2, wrapClientWidth 322 tableScrollWidth 914 (bang cuon trong tableWrap), overflowX=false scrollWidth390, badge top775-808 command top820-844 overlap=false, anh tu xem dialog/scope/tong/nut trong man, chu ro. DAT.
+CHUA KIEM: lenh Array tao mang that; keo-tha cay; cay panel phone390 display:none (ghi nhan, chua ket luan loi TASK-17); dien thoai/Safari that.
