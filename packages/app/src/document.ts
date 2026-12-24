@@ -31,14 +31,17 @@ import {
 import { Picker } from "./picker";
 import { SelectionManager } from "./selectionManager";
 
-// TASK-66: autosave must land well inside the window where a user/agent can
-// reload or close the tab. Poll the history revision cheaply, then debounce
-// a short quiet period (coalescing bursts) with a hard max-wait so continuous
-// editing still saves. The old fixed 60s interval lost nodes created and
-// reloaded within seconds, and the async pagehide save could not finish.
-const AUTOSAVE_POLL_MS = 200;
-const AUTOSAVE_DEBOUNCE_MS = 600;
-const AUTOSAVE_MAX_WAIT_MS = 4000;
+// TASK-66/67: autosave must start before a user/agent can reload or close
+// the tab. Poll the history revision cheaply and save on the leading edge:
+// the first dirty change writes immediately (storage.put lands in IndexedDB
+// and the outbox before the server upload, so the change is durable locally
+// even if the tab dies mid-upload). Further changes during a burst are
+// coalesced into one trailing save, at most one autosave start per
+// AUTOSAVE_MIN_INTERVAL_MS, so continuous editing cannot save-storm.
+// TASK-66's 200ms poll + 600ms debounce still lost a node reloaded 121ms
+// after creation because the save had not even started.
+const AUTOSAVE_POLL_MS = 50;
+const AUTOSAVE_MIN_INTERVAL_MS = 1000;
 
 let persistenceRequested = false;
 async function requestStoragePersistence(): Promise<void> {
@@ -90,8 +93,8 @@ export class Document extends Observable implements IDocument {
         isClosing: boolean;
     }> = [];
     private _autoSaveTimer?: ReturnType<typeof setInterval>;
-    private _autoSaveDebounceTimer?: ReturnType<typeof setTimeout>;
-    private _autoSaveFirstDirtyAt?: number;
+    private _autoSaveTrailingTimer?: ReturnType<typeof setTimeout>;
+    private _lastAutoSaveStartedAt?: number;
     private _lastSeenHistoryRevision = 0;
 
     get isClosingInProgress(): boolean {
@@ -174,38 +177,52 @@ export class Document extends Observable implements IDocument {
     }
 
     private scheduleAutoSave(): void {
+        // A trailing save is already queued for this burst; it will snapshot
+        // the latest state when it fires, so later edits need no new timer.
+        if (this._autoSaveTrailingTimer) return;
         const now = Date.now();
-        if (this._autoSaveFirstDirtyAt === undefined) {
-            this._autoSaveFirstDirtyAt = now;
+        const earliest =
+            this._lastAutoSaveStartedAt === undefined
+                ? now
+                : this._lastAutoSaveStartedAt + AUTOSAVE_MIN_INTERVAL_MS;
+        const delay = Math.max(0, earliest - now);
+        if (delay === 0) {
+            // Leading edge: first dirty change after a clean/quiet period
+            // saves right away, inside the reload/close-tab window.
+            void this.flushAutoSave();
+            return;
         }
-        if (this._autoSaveDebounceTimer) {
-            clearTimeout(this._autoSaveDebounceTimer);
-        }
-        const maxWaitRemaining = this._autoSaveFirstDirtyAt + AUTOSAVE_MAX_WAIT_MS - now;
-        const delay = Math.max(0, Math.min(AUTOSAVE_DEBOUNCE_MS, maxWaitRemaining));
-        this._autoSaveDebounceTimer = setTimeout(() => {
-            this._autoSaveDebounceTimer = undefined;
-            this._autoSaveFirstDirtyAt = undefined;
+        this._autoSaveTrailingTimer = setTimeout(() => {
+            this._autoSaveTrailingTimer = undefined;
             void this.flushAutoSave();
         }, delay);
     }
 
     private cancelScheduledAutoSave(): void {
-        if (this._autoSaveDebounceTimer) {
-            clearTimeout(this._autoSaveDebounceTimer);
-            this._autoSaveDebounceTimer = undefined;
+        if (this._autoSaveTrailingTimer) {
+            clearTimeout(this._autoSaveTrailingTimer);
+            this._autoSaveTrailingTimer = undefined;
         }
-        this._autoSaveFirstDirtyAt = undefined;
     }
 
     private async flushAutoSave(): Promise<void> {
         if (this.isDisposed || !this.isDirty()) return;
+        this._lastAutoSaveStartedAt = Date.now();
         try {
             await this.save();
             Logger.info(`Auto-saved document: ${this.name}`);
         } catch (e) {
+            // Stay dirty and surface the failure; the next edit or the
+            // pagehide/visibility flush retries. No silent retry loop here,
+            // which would spam the error toast every interval.
             Logger.warn("Auto-save failed", e);
             PubSub.default.pub("displayError", I18n.translate("toast.document.saveFailed{0}", errorText(e)));
+            return;
+        }
+        // Edits that landed while this save was in flight still need their
+        // trailing save (throttled by the min interval).
+        if (!this.isDisposed && this.isDirty()) {
+            this.scheduleAutoSave();
         }
     }
 

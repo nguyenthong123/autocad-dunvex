@@ -168,6 +168,25 @@ describe("ApiCloudStorage", () => {
             expect(locallyStored).toEqual(docData);
         });
 
+        test("TASK-67: small PUT uses keepalive so it can finish after pagehide, large PUT does not", async () => {
+            const fetchSpy = rs.fn(
+                async (_input: string | URL | Request, _init?: RequestInit) =>
+                    new Response(JSON.stringify({ ok: true, version: 1 }), { status: 200 }),
+            );
+            rs.stubGlobal("fetch", fetchSpy);
+            const storage = new ApiCloudStorage({ baseUrl: "/api/storage" });
+            await storage.createDBIfNeeded(DB, [TABLE]);
+
+            await storage.put(DB, TABLE, ID, { id: ID, name: "Small" });
+            expect(fetchSpy.mock.calls[0][1]?.keepalive).toBe(true);
+
+            // Over the 60KB keepalive guard (browser cap is 64KB): the
+            // upload must not claim keepalive or Chrome rejects it.
+            await storage.put(DB, TABLE, ID, { id: ID, name: "Large", blob: "x".repeat(61_000) });
+            const lastInit = fetchSpy.mock.calls[fetchSpy.mock.calls.length - 1][1];
+            expect(lastInit?.keepalive).toBe(false);
+        });
+
         test("should return true when API fails but fallback succeeds", async () => {
             const docData = { id: ID, name: "Offline Plan" };
             const fetchSpy = rs.fn(async (_input: string | URL | Request, _init?: RequestInit) => {

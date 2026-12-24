@@ -254,7 +254,17 @@ export class ApiCloudStorage implements IStorage {
                     body = json;
                 }
             }
-            const response = await fetch(url, { method: "PUT", headers, body });
+            // TASK-67: keepalive lets a small upload finish after pagehide/
+            // tab close. Browsers cap keepalive bodies at 64KB, so larger
+            // drawings skip it and rely on the IndexedDB copy + outbox row
+            // already persisted before this upload started.
+            const bodyBytes = body instanceof ArrayBuffer ? body.byteLength : new Blob([json]).size;
+            const response = await fetch(url, {
+                method: "PUT",
+                headers,
+                body,
+                keepalive: bodyBytes <= 60_000,
+            });
             if (response.ok) {
                 const resData = await response.json().catch(() => ({}));
                 // Upload used the frozen token; only refresh the live session's version map if unchanged.

@@ -423,17 +423,72 @@ describe("Document Autosave & Revision Tracking", () => {
         expect(savedDocs.length).toBe(0);
     });
 
-    test("TASK-66: burst of edits coalesces into one autosave", async () => {
+    test("TASK-66/67: burst of edits coalesces, no save storm", async () => {
         const dummy = { val: 0 };
         for (let i = 1; i <= 3; i++) {
             dummy.val = i;
             Transaction.add(document, new PropertyHistoryRecord(dummy, "val", i - 1, i));
             await new Promise((r) => setTimeout(r, 300));
         }
-        expect(await waitFor(() => savedDocs.length >= 1)).toBe(true);
+        expect(await waitFor(() => !document.isDirty())).toBe(true);
         await new Promise((r) => setTimeout(r, 1200));
-        expect(savedDocs.length).toBe(1);
+        // Leading-edge save for the first edit + one trailing save for the
+        // rest of the burst; never one save per edit.
+        expect(savedDocs.length).toBe(2);
         expect(document.isDirty()).toBe(false);
+    });
+
+    // TASK-67: reload/close-tab within <300ms of the last change lost it
+    // because poll (200ms) + debounce (600ms) had not started the save yet.
+    test("TASK-67: dirty edit autosaves within 300ms, inside the reload window", async () => {
+        const dummy = { val: 0 };
+        const t0 = Date.now();
+        dummy.val = 1;
+        Transaction.add(document, new PropertyHistoryRecord(dummy, "val", 0, 1));
+        expect(document.isDirty()).toBe(true);
+        expect(await waitFor(() => savedDocs.length === 1, 300)).toBe(true);
+        expect(Date.now() - t0).toBeLessThan(300);
+        expect(document.isDirty()).toBe(false);
+    });
+
+    test("TASK-67: continuous burst saves at most about once per second", async () => {
+        const dummy = { val: 0 };
+        for (let i = 1; i <= 10; i++) {
+            dummy.val = i;
+            Transaction.add(document, new PropertyHistoryRecord(dummy, "val", i - 1, i));
+            await new Promise((r) => setTimeout(r, 100));
+        }
+        expect(await waitFor(() => !document.isDirty())).toBe(true);
+        // 10 edits over ~1s: leading save + trailing save(s) throttled to
+        // one start per second, not 10 saves.
+        expect(savedDocs.length).toBeLessThanOrEqual(3);
+        expect(savedDocs.length).toBeGreaterThanOrEqual(1);
+    });
+
+    test("TASK-67: edit during in-flight autosave gets a trailing save", async () => {
+        let releasePut: (() => void) | undefined;
+        let putCount = 0;
+        mockApp.storage.put = async (_db, table, _id, data) => {
+            if (table === Constants.DocumentTable) {
+                putCount++;
+                savedDocs.push(data);
+                if (putCount === 1) {
+                    await new Promise<void>((resolve) => {
+                        releasePut = resolve;
+                    });
+                }
+            }
+            return true;
+        };
+        const dummy = { val: 0 };
+        dummy.val = 1;
+        Transaction.add(document, new PropertyHistoryRecord(dummy, "val", 0, 1));
+        expect(await waitFor(() => putCount === 1, 300)).toBe(true);
+        dummy.val = 2;
+        Transaction.add(document, new PropertyHistoryRecord(dummy, "val", 1, 2));
+        releasePut?.();
+        expect(await waitFor(() => !document.isDirty())).toBe(true);
+        expect(putCount).toBe(2);
     });
 
     test("TASK-66: autosave failure is surfaced, document stays dirty", async () => {
