@@ -6,6 +6,7 @@ import {
     lodVisible,
     MAX_PATTERN_INSTANCES,
     patternCountAllowed,
+    rebasePositions,
 } from "../src/largeDrawing";
 
 describe("largeDrawing guards", () => {
@@ -24,5 +25,10 @@ describe("largeDrawing guards", () => {
         expect(patternCountAllowed(MAX_PATTERN_INSTANCES)).toBe(true);
         expect(patternCountAllowed(MAX_PATTERN_INSTANCES + 1)).toBe(false);
         expect(patternCountAllowed(2.5)).toBe(false);
+    });
+    test("origin rebase restores float32 precision", () => {
+        const out = rebasePositions([1000000.1, 2000000.2, 0], { x: 1000000, y: 2000000, z: 0 });
+        expect(Math.abs(out[0] - 0.1)).toBeLessThan(0.001);
+        expect(Math.abs(out[1] - 0.2)).toBeLessThan(0.001);
     });
 });
