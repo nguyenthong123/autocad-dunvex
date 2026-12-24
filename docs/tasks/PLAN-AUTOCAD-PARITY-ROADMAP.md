@@ -35,7 +35,7 @@ Chủ dự án chốt hướng: anh Thong
 
 ### Giai đoạn 0 — Nền tảng agent và đóng tồn đọng
 1. TASK-49: link MCP lưu/copy lại sau reload, tab tự nối không cần `?bridge=remote`, presence khai báo rõ account/document/sync, tool `check_connection`. **DONE tại TASK-50 (24/12/2026): thu hồi link test, copy/agent HTTP 401, presence Dự án 3→Dự án 1; còn desktop sáng/điện thoại/Safari.**
-2. Đóng/kiểm chéo TASK-45–48, cập nhật ROADMAP đúng trạng thái, sửa hết lỗi typecheck để build không phải bỏ qua kiểm tra kiểu. **TASK-50 đã rà: TASK-45 profile + TASK-48 DONE; TASK-45 large-drawing, TASK-46, TASK-47 giữ WAITING_REVIEW vì nghiệm thu thật còn nợ ghi trong phiếu; typecheck đã sửa ở `5a86d6ac`, TASK-50 tsc exit 0. TASK-50 bàn giao CHỜ REVIEW.**
+2. Đóng/kiểm chéo TASK-45–48, cập nhật ROADMAP đúng trạng thái, sửa hết lỗi typecheck để build không phải bỏ qua kiểm tra kiểu. **TASK-50 đã rà: TASK-45 profile + TASK-48 DONE; TASK-45 large-drawing, TASK-46, TASK-47 giữ WAITING_REVIEW vì nghiệm thu thật còn nợ ghi trong phiếu; typecheck đã sửa ở `5a86d6ac`, TASK-50 tsc exit 0. TASK-50 DONE sau kiểm chéo muse quản lý 24/12/2026.**
 3. Nghiệm thu thật các phiếu cũ còn WAITING_REVIEW theo nhóm: 17, 18, 24, 28, 29, 31, 32, 33, 34, 40; đạt thì đóng, chưa đạt tách phiếu sửa hẹp.
 4. Chốt/đóng hoặc làm tiếp TASK-20, 21, 22, 23, 25, 26, 39 theo hướng hiện tại: agent ngoài qua MCP là chính, AI Assistant trong bản vẽ đã ẩn.
 
@@ -74,4 +74,4 @@ Chủ dự án chốt hướng: anh Thong
 - TASK-49 đã có phiếu riêng và đang thực hiện; các giai đoạn sau chưa giao đồng loạt, chỉ giao từng phiếu hẹp theo thứ tự trên.
 
 ## Cập nhật TASK-50 (24/12/2026)
-- Giai đoạn 0 mục 1 xong; mục 2 đã rà đóng một phần như trên. Việc kế theo thứ tự: muse quản lý kiểm chéo TASK-50, rồi nghiệm thu nhóm WAITING_REVIEW cũ 17, 18, 24, 28, 29, 31, 32, 33, 34, 40 và các nợ TASK-45 large/TASK-46/TASK-47 bằng phiếu hẹp; không tự mở giai đoạn 1 trước khi quản lý giao.
+- Giai đoạn 0 mục 1 xong; mục 2 đã rà đóng một phần như trên. Việc kế theo thứ tự: TASK-51 nghiệm thu UI tự áp agent-op của TASK-46 trên bản vẽ test, rồi nghiệm thu nhóm WAITING_REVIEW cũ 17, 18, 24, 28, 29, 31, 32, 33, 34, 40 và các nợ TASK-45 large/TASK-46/TASK-47 bằng phiếu hẹp; không tự mở giai đoạn 1 trước khi quản lý giao.

@@ -1,6 +1,6 @@
 # TASK-50 — Đóng nốt TASK-49 + rà đóng TASK-45–48/ROADMAP
 
-Trạng thái: WAITING_REVIEW — đã thi công/bàn giao 24/12/2026, dừng CHỜ REVIEW; không tự đóng DONE.
+Trạng thái: DONE — muse quản lý kiểm chéo và đóng 24/12/2026.
 Ngày giao: 24/12/2026. Người giao: muse quản lý. Người thi công: ai thợ.
 
 ## Bối cảnh đã kiểm
@@ -72,3 +72,8 @@ Ngày giao: 24/12/2026. Người giao: muse quản lý. Người thi công: ai t
 - Rà đóng: TASK-45 profile/MCP/logo/home DONE phạm vi đã giao; TASK-45 large-drawing giữ WAITING_REVIEW (nợ fps/RAM/OCC thật, BVH/LOD wiring, worker, rebase wiring, B-rep, plugin manifest/thật, hai máy/conflict/offline, điện thoại/Safari); TASK-46 giữ WAITING_REVIEW (nợ OTP đúng mã hộp thư thật, UI áp op/reload document thật, sáng/tối trong bản vẽ, điện thoại/Safari); TASK-47 giữ WAITING_REVIEW (nợ 390px/bản vẽ thật màn nhỏ sáng/tối, điện thoại/Safari); TASK-48 DONE; TASK-49 DONE. Đã cập nhật từng phiếu, `ROADMAP.md`, PLAN.
 - CHƯA KIỂM/tồn đọng: desktop sáng, điện thoại/Safari thật cho TASK-49/50; các nợ TASK-45 large/46/47 ghi trên; `Dự án 2`/`Dự án 3` vẫn giữ nguyên chờ An chốt dọn; không sửa bản vẽ thật.
 - Dừng CHỜ REVIEW, chờ muse quản lý kiểm chéo/đóng TASK-50 và giao phiếu kế.
+
+## KIỂM CHÉO muse quản lý 24/12/2026 — ĐÓNG DONE
+- Tự kiểm trên Mac: HEAD=origin/dev 877185f9, cây sạch; diff 2f391456 chỉ profileDialog.ts + phiếu, f901a55d chỉ phiếu, 877185f9 chỉ 9 file docs/ROADMAP/PLAN; diff-check sạch; ROADMAP/PLAN trạng thái 45 profile DONE, 45 large/46/47 WAITING_REVIEW, 48/49 DONE khớp bàn giao; dist/version.json codeShort f901a55d khớp deploy.
+- Tự chạy lại trên Mac: node profile/MCP 20/20 PASS, tsc exit 0, Biome profileDialog.ts exit 0. Ai thợ báo live: health ok, thu hồi link test + agent 401 + presence Dự án 3→Dự án 1 (muse quản lý chưa tự lặp lại thao tác live này).
+- CHƯA KIỂM: desktop sáng, điện thoại/Safari thật; Dự án 2/3 giữ nguyên.

@@ -91,7 +91,7 @@ packages/web ──> packages/builder ──> packages/app ───────
 | **TASK-47** | Thanh công cụ dưới trượt ngang màn nhỏ; fixture CSS live đạt, còn điện thoại/Safari/bản vẽ thật màn nhỏ | `[?] WAITING_REVIEW` | [docs/tasks/TASK-47-bottom-toolbar-scroll-small-screen.md](./docs/tasks/TASK-47-bottom-toolbar-scroll-small-screen.md) |
 | **TASK-48** | Khôi phục Bản vẽ gần đây ở Home sau lưu; live tài khoản thật lưu/Home/mở lại/reload đạt | `[x] DONE` | [docs/tasks/TASK-48-home-recent-documents-empty.md](./docs/tasks/TASK-48-home-recent-documents-empty.md) |
 | **TASK-49** | MCP link copy lại sau reload + tab tự nối agent + presence/check_connection; thu hồi/copy/agent/presence kiểm thật tại TASK-50 | `[x] DONE` | [docs/tasks/TASK-49-mcp-link-copy-auto-bridge-presence.md](./docs/tasks/TASK-49-mcp-link-copy-auto-bridge-presence.md) |
-| **TASK-50** | Đóng nốt TASK-49 (confirm thu hồi 2 bước, deploy, thu hồi link test, copy/agent chặn, presence đổi document) + rà đóng TASK-45–48/ROADMAP/PLAN | `[?] WAITING_REVIEW` | [docs/tasks/TASK-50-close-task49-and-review-task45-48.md](./docs/tasks/TASK-50-close-task49-and-review-task45-48.md) |
+| **TASK-50** | Đóng nốt TASK-49 (confirm thu hồi 2 bước, deploy, thu hồi link test, copy/agent chặn, presence đổi document) + rà đóng TASK-45–48/ROADMAP/PLAN | `[x] DONE` | [docs/tasks/TASK-50-close-task49-and-review-task45-48.md](./docs/tasks/TASK-50-close-task49-and-review-task45-48.md) |
 
 ---
 
