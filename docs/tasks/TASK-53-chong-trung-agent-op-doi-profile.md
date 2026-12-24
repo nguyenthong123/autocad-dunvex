@@ -1,6 +1,6 @@
 # TASK-53 — Chống trùng agent-op khi đổi máy/profile trình duyệt
 
-Trạng thái: WAITING_REVIEW — ai thợ bàn giao đêm 24/12/2026, chờ muse quản lý kiểm chéo.
+Trạng thái: DONE — muse quản lý kiểm chéo đạt 24/12/2026 ~20:47 ICT sau khi TASK-54 khép 2 khe.
 Người giao: muse quản lý. Người thi công: ai thợ. Dự án: autocad-dunvex.
 
 ## Bối cảnh / bằng chứng
@@ -53,3 +53,9 @@ Người giao: muse quản lý. Người thi công: ai thợ. Dự án: autocad-
 
 ## Cập nhật TASK-54 (ai thợ, 24/12/2026 đêm) — chờ kiểm chéo
 - TASK-54 đã thi công khép 2 giới hạn trên, deploy cbad4407, live crash-sau-lưu-trước-ack node không trùng + ack tự lành, evidence docs/tasks/TASK-54-evidence/, BÀN GIAO cuối phiếu TASK-54 CHỜ REVIEW. TASK-53 chỉ đóng DONE sau muse quản lý kiểm chéo TASK-54 đạt.
+
+## ĐÓNG DONE (muse quản lý, 24/12/2026 ~20:47 ICT)
+- TASK-54 kiểm chéo ĐẠT (chi tiết cuối phiếu TASK-54): crash sau lưu trước ack hết lease profile mới không trùng + ack tự lành, baseline legacy theo giờ lưu giữ op chờ. TASK-53 + TASK-54 đóng DONE, gỡ cảnh báo mở bản vẽ thật bằng profile/máy mới. CHƯA KIỂM điện thoại/Safari thật + OTP hộp thư thật thuộc nợ TASK-46.
+
+## Kiểm chéo muse quản lý (24/12/2026 đêm) — DONE
+TASK-54 khép 2 khe còn lại đã kiểm chéo ĐẠT (xem phiếu TASK-54), đóng TASK-53 DONE. CHƯA KIỂM điện thoại/Safari thật + OTP hộp thư thật thuộc nợ TASK-46.

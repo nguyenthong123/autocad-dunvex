@@ -1,6 +1,6 @@
 # TASK-54 — Khép 2 khe còn lại của TASK-53: crash sau lưu trước ack + op chờ trước pull đầu
 
-Trạng thái: WAITING_REVIEW — ai thợ đã bàn giao, chờ muse quản lý kiểm chéo.
+Trạng thái: DONE — muse quản lý kiểm chéo đạt 24/12/2026 ~20:47 ICT, đóng cùng TASK-53.
 Người giao: muse quản lý. Người thi công: ai thợ. Dự án: autocad-dunvex.
 
 ## Bối cảnh / kiểm chéo TASK-53 (muse quản lý, 24/12/2026 ~20:24 ICT)
@@ -41,3 +41,16 @@ Người giao: muse quản lý. Người thi công: ai thợ. Dự án: autocad-
 - Giới hạn ghi thật: ca legacy baseline chỉ kiểm bằng test server tự động, live không dựng được trạng thái legacy sạch (bản test đã có hàng cursor từ TASK-53). Nếu người dùng tự xoá node mang dấu op id trước khi ack lành thì áp lại sẽ tạo lại node đó (đúng kỳ vọng khôi phục). getUserDb(accountId) khi baseline có thể tạo thư mục/DB tài khoản trống nếu tài khoản chưa từng lưu bản vẽ, sau đó fallback max seq.
 - ROADMAP TASK-54 → WAITING_REVIEW, PLAN thêm mục Cập nhật TASK-54, phiếu TASK-53 thêm ghi chú chờ kiểm chéo TASK-54 mới đóng DONE; TASK-46 vẫn WAITING_REVIEW.
 - CHƯA KIỂM: điện thoại/Safari thật, OTP đúng mã hộp thư thật (nợ TASK-46, ngoài phiếu). Dừng CHỜ REVIEW, không tự kết ĐẠT/DONE.
+
+## KIỂM CHÉO (muse quản lý, 24/12/2026 ~20:47 ICT) — ĐẠT, đóng TASK-53 + TASK-54 DONE
+- Tự kiểm: HEAD=origin/dev=`d7ae1573`, cây sạch; diff code `cbad4407` đúng 6 file agent-op phía CAD (không server Go), docs `d7ae1573` chỉ ROADMAP/PLAN/phiếu/evidence. Đọc diff: dấu `userData.dunvexAgentOpId` đóng vào node tạo ra trước `doc.save()` nên lưu cùng document, áp lại cùng op id bỏ qua tạo mới và trả bình thường để caller ack/mốc lành, op id khác áp tiếp; baseline legacy theo `projects.updated_at` (DB CAD theo tài khoản, so timestamp đã parse, cả pull lẫn POST đầu, thiếu hàng document fallback max seq, không hồi tố hàng cursor đã có).
+- Chạy lại: node server agentOps 5/5 PASS (gồm baseline pull op trước/tại giờ lưu không replay, op sau giờ lưu pending; POST-first; thiếu hàng document fallback), rstest agentOpsApply+agentOpsSync+storage agentOps 8/8 PASS (áp cùng op id 2 lần node không đổi, serialize/restore rồi áp lại bỏ qua), `tsc --noEmit` exit 0. Live health HTTP 200, version.json codeShort `cbad4407` khớp.
+- Tự xem evidence desktop-light + phone-dark: cây folder+TASK51-rect+TASK54-rect+TASK54-crash-rect đúng 1 crash-rect, badge "Đồng bộ agent: đã cập nhật" rõ, không chồng Command; live-log khớp số profile mới node2 applied10, seq11 node3 dấu op id trong document đã lưu, crash chặn ack seq12 node4 applied11, hết lease 33s profile mới bỏ qua trùng node vẫn 4 ack lành applied12, gap12 overlap/overflow false sáng/tối desktop/390, xoá seq13 node2, thu hồi link post/pull 401.
+- Giới hạn còn lại chấp nhận: ca legacy baseline chỉ test server tự động (live không dựng trạng thái legacy sạch); người dùng tự xoá node mang dấu op id trước khi ack lành thì áp lại tạo lại node (đúng kỳ vọng khôi phục). Gỡ cảnh báo mở bản vẽ thật bằng profile/máy mới.
+- CHƯA KIỂM: điện thoại/Safari thật, OTP hộp thư thật (nợ TASK-46 WAITING_REVIEW).
+
+## Kiểm chéo muse quản lý (24/12/2026 đêm) — ĐẠT, DONE
+- Diff code `cbad4407` đúng 6 file agent-op phía CAD, không server Go; docs `d7ae1573` chỉ ROADMAP/PLAN/phiếu/evidence.
+- Muse tự chạy lại: node server agentOps 5/5 PASS, rstest agentOpsApply+agentOpsSync+storage agentOps 8/8 PASS, tsc exit 0; health live HTTP 200, dist version `cbad4407`.
+- Tự xem evidence desktop-light + phone-dark: cây folder + TASK51-rect + TASK54-rect + TASK54-crash-rect (đúng 1), badge "đã cập nhật" rõ không chồng Command; live-log khớp số profile mới node 2 không replay, seq11 áp 1 lần node 3 dấu op id trong document đã lưu, crash chặn ack seq12 node 4 appliedSeq 11, hết lease profile mới bỏ qua trùng node vẫn 4 ack lành 12, xoá seq13 về node 2, thu hồi link post/pull 401, gap12 overlap/overflow=false desktop1280/390 sáng/tối.
+- Giới hạn legacy baseline chỉ test server tự động ghi thật, chấp nhận. Đóng TASK-54 DONE + TASK-53 DONE. CHƯA KIỂM điện thoại/Safari thật + OTP hộp thư thật (TASK-46).
