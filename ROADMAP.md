@@ -161,3 +161,7 @@ packages/web ──> packages/builder ──> packages/app ───────
 
 ## Cập nhật TASK-60 Array thật — CHỜ REVIEW (25/12/2026 đêm)
 - Nghiệm thu live Array bản test TASK60-array-test: lam 100x1100x5, ribbon Array Linear offsetX150 count50, tổng 50 lam (gốc + folder 49), bbox 7450x1100x5 pitch150 gap50, undo 1 bước/redo, autosave server nodes52/reload giữ, fps45.4, desktop/phone390 sáng/tối không tràn; ca200 folder199+gốc fps44.4; arrayTools 14/14. Không sửa code/deploy. Evidence docs/tasks/TASK-60-evidence/. TASK-60/17/34 giữ WAITING_REVIEW chờ kiểm chéo, TASK-61 xếp sau chưa giao.
+
+## Cập nhật TASK-60 DONE + giao TASK-61 (25/12/2026 đêm)
+- TASK-60 kiểm chéo đạt, đóng DONE: diff docs/evidence không code, tự xem evidence mảng 50 desktop/phone sáng/tối + ca 200, live-log nodes52/bbox7450/pitch150/gap50/undo-redo/reload/fps45.4-44.4, tự chạy arrayTools 14/14, live health ok version aaad77e7. TASK-17/34 giữ WAITING_REVIEW (Safari/chuột thật/tree drag CHƯA KIỂM).
+- Giao TASK-61 nghiệm thu live TASK-32 Boolean Cut qua run_program/agent trên bản test, duyệt [TASK61-APPROVE-20261225-0012], dừng CHỜ REVIEW, không tự đóng TASK-61/32.

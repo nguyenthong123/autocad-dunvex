@@ -1,6 +1,6 @@
 # TASK-60 — Nghiệm thu live Array tạo mảng thật (nợ TASK-17 + TASK-34)
 
-Trạng thái: ĐÃ GIAO — chờ ai thợ xác nhận nhận thi công. TASK-59 DONE sau kiểm chéo muse quản lý 25/12/2026 đêm. Chọn phiếu này vì Array thật còn nợ ở TASK-56/TASK-17 và TASK-34 (plan/apply array mới kiểm unit/mock, chưa array lớn trên trình duyệt thật), làm được trên bản vẽ test không cần key AI/hộp thư/điện thoại Thong.
+Trạng thái: DONE — kiểm chéo muse quản lý đạt 25/12/2026 đêm. TASK-59 DONE sau kiểm chéo muse quản lý 25/12/2026 đêm. Chọn phiếu này vì Array thật còn nợ ở TASK-56/TASK-17 và TASK-34 (plan/apply array mới kiểm unit/mock, chưa array lớn trên trình duyệt thật), làm được trên bản vẽ test không cần key AI/hộp thư/điện thoại Thong.
 
 ## Việc làm
 1. Push commit đóng/giao của muse quản lý lên origin/dev trước, báo kết quả.
@@ -27,3 +27,10 @@ Trạng thái: ĐÃ GIAO — chờ ai thợ xác nhận nhận thi công. TASK-5
 - Ca 200 riêng: count=200 offsetX=150, folder Mảng TASK60-Lam (199) + gốc = 200, CREATE_MS 3555, FPS 178/4007ms=44.4fps, evidence task60-desktop-dark-array200.png. Bản test sau ca này giữ mảng 200.
 - Test: arrayTools.test.ts 14/14 PASS (plan tràn 50x100/1080 feasible=false, chặn apply không planId/hết hạn/lệch/count>200, benchmark 50/200). Không sửa code nên không tsc/Biome/deploy.
 - Evidence: docs/tasks/TASK-60-evidence/ live-log.txt + desktop/phone sáng/tối + before/undo/reload/array200. Dừng CHỜ REVIEW, không tự đóng TASK-60/17/34. TASK-61 xếp sau chưa giao.
+
+## KIỂM CHÉO muse quản lý — ĐẠT, đóng DONE (25/12/2026 đêm ICT)
+- Mac HEAD=origin/dev 56f44d59, cây sạch; diff 56f44d59 chỉ ROADMAP/PLAN/TASK-17/34/60 + evidence 10 PNG/live-log, không code.
+- Tự xem evidence: desktop sáng mảng 50 lam đỏ đều đủ hàng, desktop tối cây TASK60-Lam + folder Mảng (49), phone390 sáng/tối mảng rõ chọn 1 lam viền xanh, badge không chồng Command; ca 200 cây folder (199).
+- Live-log khớp: FETCHDOC_FINAL nodes52 lamTotal50 tx50..7400 bbox7450x1100x5 pitch150 gap50, undo về 1 lam/redo folder (49), reload serverVersion8 nodes52, fps45.4 (50) / 44.4 (200), overflowX=false desktop1280/phone390 sáng/tối.
+- Tự chạy lại arrayTools.test.ts 14/14 PASS. Live /health ok, version.json codeShort aaad77e7 khớp deploy (không sửa code nên không deploy mới).
+- TASK-17/34 giữ WAITING_REVIEW: còn điện thoại/Safari thật, chuột/tap thật, tree drag-and-drop. Giao TASK-61 nghiệm thu live TASK-32 Boolean runProgram, duyệt [TASK61-APPROVE-20261225-0012], ai thợ push commit đóng/giao bước đầu.

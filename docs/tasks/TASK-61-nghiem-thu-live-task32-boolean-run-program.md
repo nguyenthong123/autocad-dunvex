@@ -1,6 +1,6 @@
 # TASK-61 — Nghiệm thu live TASK-32 Boolean Cut qua run_program/agent
 
-Trạng thái: XẾP SAU TASK-60 Array thật — chưa giao, chỉ giao khi TASK-60 bàn giao + kiểm chéo xong. TASK-59 DONE sau kiểm chéo muse quản lý 25/12/2026. TASK-32 giữ WAITING_REVIEW: phần test tự động đã kiểm lại 103/103 (capabilityEngine 77 + app boolean 26) nhưng chưa nghiệm thu live đường agent/run_program trên bản vẽ test.
+Trạng thái: ĐÃ GIAO — TASK-60 DONE sau kiểm chéo muse quản lý 25/12/2026 đêm, chờ ai thợ xác nhận nhận thi công. TASK-59 DONE sau kiểm chéo muse quản lý 25/12/2026. TASK-32 giữ WAITING_REVIEW: phần test tự động đã kiểm lại 103/103 (capabilityEngine 77 + app boolean 26) nhưng chưa nghiệm thu live đường agent/run_program trên bản vẽ test.
 
 ## Việc làm
 1. Push commit đóng/giao của muse quản lý lên origin/dev trước, báo kết quả.
