@@ -1,0 +1,24 @@
+# TASK-45: Tối ưu bản vẽ lớn, plugin, agent ngoài vẽ
+
+Trạng thái: KẾ HOẠCH — báo muse quản lý duyệt trước khi làm thật. Sau trang cá nhân/logo DV/xoá video chili3d.
+
+## Mục tiêu
+Agent ngoài vẽ/ghi nét lên VPS trước, app đồng bộ về máy, RAM máy hiển thị; bản vẽ nhiều chi tiết không lệch, không nặng.
+
+## Hiện trạng đã kiểm trong code
+- Luồng hiện tại: agent MCP -> relay VPS -> WebSocket tab bridge (?bridge=remote) đang đăng nhập -> vẽ trực tiếp trong RAM tab -> autosave serialize toàn bộ document (packages/app/src/document.ts) -> ApiCloudStorage.put ghi IndexedDB local + outbox -> PUT full document lên storage VPS, version/conflict 409, backoff retry (packages/storage/src/apiCloudStorage.ts, outbox.ts). Chưa có đường agent ghi thẳng VPS rồi app pull delta về hiển thị; tab phải mở.
+- Sync full PUT, trần khoảng 10MB; bản vẽ lớn retry nguyên cục, tốn RAM/băng thông, dễ conflict.
+- Plugin: 3 plugin mặc định macro/visual-programming/component-library build riêng (scripts/build-plugins.mjs), nạp tuần tự lúc boot qua plugins.json + loadFromUrl (packages/builder/src/appBuilder.ts); plugin lỗi/chậm chặn Application build completed. URL plugin sai khi trang có query (?evidence=...plugins/) đã thấy trong evidence TASK-45.
+- Hiển thị: three.js + WASM OCC + parametric garlic nạp hết lúc boot; chưa LOD/BVH picking/worker meshing/delta render. Ghi nhận trước: 1-5k chi tiết ổn, 10k nặng, 50k không dùng được (cần benchmark lại bằng số).
+
+## Đề xuất theo đợt (duyệt từng đợt)
+1. Đo trước: benchmark browser thật 1k/10k/50k chi tiết — fps, RAM tab, thời gian mở/serialize/PUT, kích thước JSON/gzip; bản vẽ mẫu cố định, không sửa code khi chưa có số.
+2. Sync nhẹ: gzip upload, dừng retry khi 413, tách chats/thumbnail khỏi document, autosave debounce + chỉ lưu khi dirty thật; giữ outbox/owner/conflict hiện có.
+3. Agent -> VPS -> local: thêm API ghi operation/delta theo account (dùng link MCP TASK-45 verify scope/account), VPS lưu operation log + version; app pull delta theo cursor, áp vào RAM + IndexedDB, báo trạng thái đồng bộ; tab đóng vẫn nhận khi mở lại. Không ghi đè full document.
+4. Hiển thị lớn: instancing cho pattern/array (chặn count vô hạn), BVH picking, cap DPR theo thiết bị, LOD/ẩn chi tiết nhỏ theo zoom, dirty-batch render thay rebuild mỗi frame.
+5. Nặng hình học: worker cho meshing/Boolean, origin rebase tránh lệch toạ độ lớn, đo B-rep trước khi tối ưu kernel.
+6. Plugin an toàn: nạp lazy/song song có timeout, plugin lỗi không chặn boot, sửa URL plugins khi có query, manifest có version/quyền; plugin ngoài chỉ nạp từ nguồn duyệt.
+7. Delta sync hoàn chỉnh + nén + chia lô; nghiệm thu agent vẽ qua MCP link khi tab đóng/mở, hai máy cùng tài khoản, conflict rõ ràng, không mất dữ liệu.
+
+## Nghiệm thu
+Benchmark browser thật 1k/10k/50k fps/RAM/sync trước-sau; bản vẽ mẫu không lệch toạ độ/số lượng; agent qua MCP link đúng tài khoản/scope; offline mở lại pull đủ delta; plugin lỗi không treo app.
