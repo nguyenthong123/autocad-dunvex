@@ -29,7 +29,7 @@ Trạng thái: WAITING_REVIEW / CHỜ REVIEW. Không tự đóng TASK-63/28, kh�
 - Desktop1280 sáng + tối đối chiếu (tự xem ảnh): toast rect (320,270) 640×76, panel (570,155) 501×63, Command (8,876), badge (12,831); overlap đều false (nút Cây display:none desktop), overflowX=false scrollW=1280.
 - Toast tự hết hạn: sau Enter toast còn hiện, poll 1 giây sau đã mất ở cả 8 ca; Escape xong chạy tiếp ca SU kế tiếp được (8 ca liên tiếp trong một lượt live).
 - Lỗi thật: không phát hiện lỗi toast/panel nên không sửa code, không deploy, không rollback. Test liên quan thật: boolean command 26/26 + commandContext 33/33 PASS. Quét evidence không token (grep eyJ/Bearer/auth_token sạch).
-- Evidence: `docs/tasks/TASK-63-evidence/` 28 PNG (initial/target-stage/toast/after-enter × 4 view-theme-ca) + `live-log.txt` + `git-push-start.txt`.
+- Evidence: `docs/tasks/TASK-63-evidence/` 28 PNG (initial/target-stage/toast/after-enter × 4 view-theme-ca) + `live-log.txt` (lượt cuối đủ 8 ca) + `live-log-main.txt` (lượt song song) + `git-push-start.txt`.
 
 ### CHƯA KIỂM
 - Điện thoại/Safari thật, tap/chuột thật trên máy An, bản vẽ thật — CHƯA KIỂM. Nghiệm thu bằng Chrome headless CDP emulation phone390/desktop1280, click viewport thật.
