@@ -114,3 +114,5 @@ Các điểm trên xác nhận luồng AI thiếu một số bảo vệ/kiểm c
 - Transform dịch +1000Y trên node agent tự tạo: cut verified (boolean áp worldTransform). Node có sẵn protected bị governance chặn, xoay CHƯA KIỂM, bản vẽ thật/chat AI/điện thoại thật CHƯA KIỂM. Test 108/108. Evidence `docs/tasks/TASK-61-evidence/`. Giữ `[?] WAITING_REVIEW`.
 
 - TASK-64 (25/12/2026 đêm, CHỜ REVIEW): xoay transform live qua run_program/agent đã kiểm trên bản test TASK64 — dao xoay -30° quanh trục Z mới giao/cắt xuyên tường, throughVerified probed 15, vol khớp kỳ vọng 990.215.937,15 faces 12, ca âm trước xoay/xoay lệch does-not-intersect tường nguyên, reload giữ, link test thu hồi 401. Evidence `docs/tasks/TASK-64-evidence/`. Còn CHƯA KIỂM: điện thoại/Safari/chuột-tap thật, bản vẽ thật, chat AI/key thật, xoay target, undo/redo. Giữ `[?] WAITING_REVIEW`.
+
+- 25/12/2026 đêm ICT: TASK-64 nghiệm thu live xoay transform Boolean Cut (xoay tool -30°) kiểm chéo đạt, đóng DONE; TASK-32 giữ WAITING_REVIEW — điện thoại/Safari/tap thật, bản vẽ thật, xoay target, undo/redo, chat AI/key thật CHƯA KIỂM.

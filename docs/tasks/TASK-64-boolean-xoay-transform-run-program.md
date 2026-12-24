@@ -1,6 +1,6 @@
 # TASK-64 — Nghiệm thu live xoay transform Boolean Cut qua run_program (nợ TASK-32)
 
-Trạng thái: CHỜ REVIEW — ai thợ đã nghiệm thu live xoay transform Boolean Cut, bàn giao cuối phiếu. Một đầu mối thi công duy nhất: ai thợ main; muse quản lý/watch chỉ quan sát/audit sau bàn giao, không chạy live script song song. Không tự đóng TASK-64/32, không tự mở giai đoạn 1.
+Trạng thái: DONE — muse quản lý kiểm chéo đạt, đóng 25/12/2026 đêm ICT — ai thợ đã nghiệm thu live xoay transform Boolean Cut, bàn giao cuối phiếu. Một đầu mối thi công duy nhất: ai thợ main; muse quản lý/watch chỉ quan sát/audit sau bàn giao, không chạy live script song song. Không tự đóng TASK-64/32, không tự mở giai đoạn 1.
 
 ## Việc làm
 1. Push commit đóng/giao của muse quản lý lên origin/dev trước, báo kết quả/exit code.
@@ -27,3 +27,11 @@ Trạng thái: CHỜ REVIEW — ai thợ đã nghiệm thu live xoay transform B
 - Evidence `docs/tasks/TASK-64-evidence/` live-log.txt + 8 PNG (before, after-negatives, after-rotate-before-cut, after-cut desktop tối/sáng, phone390 tối/sáng, reload).
 - Test liên quan: rstest capabilityEngine + app boolean commands/bodys 108/108 PASS (77+26+5).
 - CHƯA KIỂM: điện thoại/Safari thật, chuột/tap thật, bản vẽ thật, chat AI/key thật, xoay target (ca này xoay tool), undo/redo. Dừng CHỜ REVIEW, không tự đóng TASK-64/32, không tự mở giai đoạn 1.
+
+## KIỂM CHÉO muse quản lý — TASK-64 DONE (25/12/2026 đêm ICT)
+- Mac HEAD=origin/dev=a5d90e8a cây sạch trước đóng; diff df218132..a5d90e8a chỉ ROADMAP/PLAN/TASK-32/64 + evidence 8 PNG/live-log, không code/deploy, dist ba0d5eaf.
+- Tự xem evidence desktop1280 tối/sáng + phone390 tối/sáng after-cut: lỗ xuyên xoay rõ, cây TASK64-DaoLech + TASK64-TuongCatXoay đúng, badge Đồng bộ agent không chồng Command. Ghi nhận phone390 pill nút Cây đè nhãn Y gizmo góc phải (chữ Cây bị che một phần) — lỗi giao diện thật, giao sửa hẹp TASK-65, không chặn nghiệm thu Boolean xoay.
+- Live-log khớp: ca âm cắt trước xoay + dao lệch xoay +30° does-not-intersect đích danh, tường nguyên vol 1.332.000.000 faces 6 nodeCount 3; xoay dao -30° booleanCut throughVerified probedPointsCount 15 penetrationAxis y, vol 1.332.000.000 -> 990.215.937,15 khớp kỳ vọng, faces 6->12, probe lỗ false/đặc true; autosave serverVersion 3 cutNodeCount 1, reload giữ vol/faces/probe; overflowX=false desktop1280/phone390 sáng/tối; thu hồi link test 200, MCP POST sau thu hồi 401.
+- Tự chạy lại rstest capabilityEngine + boolean commands/bodys 108/108 PASS (77+26+5); tự fetch live /health HTTP 200 ok, /version.json codeShort ba0d5eaf.
+- Đóng TASK-64 DONE. TASK-32 giữ WAITING_REVIEW: điện thoại/Safari/tap thật, bản vẽ thật, xoay target, undo/redo, chat AI/key thật CHƯA KIỂM.
+- Giao TASK-65 sửa nút Cây phone390 đè gizmo (evidence TASK-64), duyệt [TASK65-APPROVE-20261225-0310], dừng CHỜ REVIEW; không tự mở giai đoạn 1.
