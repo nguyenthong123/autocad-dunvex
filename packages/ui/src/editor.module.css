@@ -156,7 +156,7 @@
         & .mobileTreeToggle {
             display: block;
             position: absolute;
-            top: 8px;
+            top: 64px;
             right: 8px;
             z-index: 30;
             min-height: 36px;
