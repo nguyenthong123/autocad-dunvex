@@ -2,7 +2,7 @@
 // See LICENSE file in the project root for full license information.
 
 import { describe, expect, test } from "@rstest/core";
-import { COMMAND_GUIDE_CARDS, commandGuide, findCommandGuide, SkillStore, searchCommandGuides } from "../src";
+import { COMMAND_GUIDE_CARDS, findCommandGuide, SkillStore, searchCommandGuides } from "../src";
 
 describe("commandGuide skill & knowledge base", () => {
     test("registers command-guide skill in SkillStore", () => {
@@ -108,5 +108,31 @@ describe("commandGuide skill & knowledge base", () => {
 
         const revol = findCommandGuide("create.revol");
         expect(revol?.geometryConstraints.some((g) => g.includes("trục xoay"))).toBe(true);
+    });
+    test("locks 97 cards, unique keys, category counts and module boundaries", () => {
+        expect(COMMAND_GUIDE_CARDS.length).toBe(97);
+        expect(new Set(COMMAND_GUIDE_CARDS.map((c) => c.commandKey)).size).toBe(97);
+        const counts = Object.fromEntries(
+            [...new Set(COMMAND_GUIDE_CARDS.map((c) => c.category))].map((category) => [
+                category,
+                COMMAND_GUIDE_CARDS.filter((c) => c.category === category).length,
+            ]),
+        );
+        expect(counts).toEqual({
+            create: 16,
+            modify: 16,
+            boolean: 3,
+            convert: 4,
+            measure: 4,
+            annotate: 3,
+            sketch: 17,
+            parametric: 23,
+            pro: 11,
+        });
+        const keys = COMMAND_GUIDE_CARDS.map((c) => c.commandKey);
+        expect([keys[0], keys[15]]).toEqual(["create.line", "create.folder"]);
+        expect([keys[16], keys[38]]).toEqual(["modify.move", "convert.toSolid"]);
+        expect([keys[39], keys[62]]).toEqual(["measure.length", "dimension.distance"]);
+        expect([keys[63], keys[96]]).toEqual(["feature.extrude", "edit.removeFeature"]);
     });
 });
