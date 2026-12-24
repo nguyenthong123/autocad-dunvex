@@ -1,6 +1,6 @@
 # TASK-55 — Nghiệm thu TASK-47 toolbar màn nhỏ trong bản vẽ test live 390px
 
-Trạng thái: WAITING_REVIEW — ai thợ đã thi công, push/live/sửa hẹp/deploy/evidence xong, BÀN GIAO cuối phiếu CHỜ muse quản lý kiểm chéo. TASK-56 chưa làm.
+Trạng thái: DONE — muse quản lý kiểm chéo đạt 24/12/2026 đêm, đóng TASK-55, giao TASK-56. TASK-47 giữ WAITING_REVIEW (điện thoại/Safari thật + acts có dữ liệu live CHƯA KIỂM).
 Người giao: muse quản lý. Người thi công: ai thợ. Dự án: autocad-dunvex.
 
 ## Bối cảnh
@@ -37,3 +37,9 @@ Người giao: muse quản lý. Người thi công: ai thợ. Dự án: autocad-
 - Kiểm lại live sau deploy: phone390 sáng/tối giữ số đo/bấm như trên; desktop1280 sáng/tối statusbar 1280/1280 overflowX=false, nút lỗi 1163-1201 + AI bridge 1213-1272 trong viewport, badge gap12 overlap=false chữ rõ. Evidence docs/tasks/TASK-55-evidence/ (phone/desktop sáng/tối + phone end + live-log.txt), tự xem phone-light/desktop-light khớp số đo.
 - Cập nhật ROADMAP/PLAN/TASK-47/TASK-55. TASK-47 giữ WAITING_REVIEW, chỉ đóng DONE sau muse quản lý kiểm chéo.
 - CHƯA KIỂM: điện thoại/Safari thật; acts có dữ liệu live. Không đụng bản vẽ/link thật, không xoá Dự án 2/3, không server Go, không làm TASK-56. Dừng CHỜ REVIEW.
+
+## KIỂM CHÉO muse quản lý (24/12/2026 đêm) — ĐẠT, đóng TASK-55 DONE
+- Tự kiểm Mac HEAD=origin/dev eeaa8375 cây sạch; diff code 804a620b đúng 1 file statusbar.module.css 2 dòng min-width:0 (.left/.tip, tip đã có nowrap/ellipsis sẵn), docs eeaa8375 chỉ ROADMAP/PLAN/TASK-47/55/evidence.
+- Chạy lại rstest statusbar/snapConfig/viewport/themeSelector 37/37 PASS; live health HTTP 200, version.json live codeShort 804a620b khớp deploy.
+- Tự xem evidence phone-light (Command/badge rõ, không chồng), phone-dark-end (cuộn cuối Lỗi: 0 + AI bridge hiện đủ), desktop-light/dark (statusbar đủ nút, Lỗi/AI bridge trong khung, tip ellipsis, badge rõ). Live-log khớp số phone 1440/390 cuộn 0→1050→0, desktop sau sửa 1280/1280.
+- TASK-47 giữ WAITING_REVIEW: điện thoại/Safari thật + acts có dữ liệu live CHƯA KIỂM. Giao TASK-56 nghiệm thu live TASK-17, duyệt [TASK56-APPROVE-20261224-2052].

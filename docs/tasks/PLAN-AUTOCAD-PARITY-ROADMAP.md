@@ -137,3 +137,8 @@ Nguyên tắc bắt buộc từ nay:
 ## Cập nhật TASK-55 (24/12/2026 đêm) — WAITING_REVIEW
 - Push 5af07557 origin/dev EXIT 0. Live bản vẽ test TASK51-agent-op-test phone390 sáng/tối: statusbar 1440/390 overflow-x auto cuộn 0→1050→0, nút lỗi cuối/AI bridge tới được, snap-tracking bấm/khôi phục, Command focus, overflowX=false, badge gap12 overlap=false chữ rõ. Acts bản test rỗng nên CHƯA KIỂM acts có dữ liệu live.
 - Lỗi thật desktop1280: statusbar 1432/1280 nút lỗi/AI bridge ngoài viewport. Sửa hẹp min-width:0 .left/.left.tip commit 804a620b, test liên quan 37/37 + tsc/Biome/diff-check 0, deploy release 20261224_140002_804a620b rollback 20261224_133243_cbad4407 health/version khớp; live lại desktop1280/1280 nút lỗi 1163-1201 AI bridge 1213-1272, phone390 giữ đạt. Evidence docs/tasks/TASK-55-evidence/. TASK-47 giữ WAITING_REVIEW chờ muse quản lý kiểm chéo; CHƯA KIỂM điện thoại/Safari thật. Không làm TASK-56.
+
+## Cập nhật TASK-55 DONE + giao TASK-56 (24/12/2026 đêm)
+- Muse quản lý kiểm chéo TASK-55 ĐẠT: diff 804a620b 1 file CSS 2 dòng, test chạy lại 37/37, live health 200 version 804a620b, tự xem evidence phone/desktop sáng/tối khớp live-log. Đóng TASK-55 DONE.
+- TASK-47 giữ WAITING_REVIEW: điện thoại/Safari thật + acts có dữ liệu live CHƯA KIỂM.
+- Giao TASK-56 nghiệm thu live TASK-17 Home/cây/BOM trên bản vẽ test, duyệt [TASK56-APPROVE-20261224-2052], dừng CHỜ REVIEW; không tự mở giai đoạn 1.
