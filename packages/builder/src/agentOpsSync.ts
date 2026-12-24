@@ -81,7 +81,7 @@ export function startAgentOpsSync(app: IApplication): void {
             await storage.applyAgentOpsSequentially(
                 ops,
                 async (op) => {
-                    message = await ai.applyAgentOp(doc, op.op as never);
+                    message = await ai.applyAgentOp(doc, op.op as never, op.id);
                     await doc.save();
                 },
                 async (next) => {

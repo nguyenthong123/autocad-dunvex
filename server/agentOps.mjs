@@ -73,10 +73,45 @@ function maxOpSeq(authDb, accountId, docId) {
 }
 
 /**
+ * TASK-54 legacy baseline: a document saved before the watermark existed
+ * may still have ops written after its last save (agent wrote while the
+ * tab was closed) that were never applied. Baseline at the newest op
+ * created at or before the document's own `projects.updated_at`, so
+ * those later ops stay pending and apply exactly once, while history
+ * already in the saved document never replays. Without a document row
+ * or a parseable timestamp, fall back to the TASK-53 baseline (max seq).
+ * Timestamps are compared parsed, not as strings, in case formats differ.
+ */
+function legacyBaselineSeq(authDb, accountId, docId, getUserDb) {
+    const maxSeq = maxOpSeq(authDb, accountId, docId);
+    if (typeof getUserDb !== "function") return maxSeq;
+    let updatedAt;
+    try {
+        updatedAt = getUserDb(accountId)
+            ?.prepare("SELECT updated_at FROM projects WHERE id = ?")
+            .get(docId)?.updated_at;
+    } catch {
+        return maxSeq;
+    }
+    const savedMs = Date.parse(updatedAt ?? "");
+    if (!Number.isFinite(savedMs)) return maxSeq;
+    const rows = authDb
+        .prepare("SELECT seq, created_at FROM agent_ops WHERE account_id = ? AND doc_id = ? ORDER BY seq ASC")
+        .all(accountId, docId);
+    let baseline = 0;
+    for (const row of rows) {
+        const createdMs = Date.parse(row.created_at ?? "");
+        if (Number.isFinite(createdMs) && createdMs <= savedMs) baseline = Number(row.seq);
+    }
+    return baseline;
+}
+
+/**
  * Return the cursor row, creating it at `initAppliedSeq` when missing.
- * Callers pass the current max seq for legacy documents: history already
- * saved in the document must never replay. A fresh op POST passes the max
- * seq from before its own insert, so that new op stays pending.
+ * Callers pass the legacy baseline for documents without a watermark:
+ * history already saved in the document must never replay, ops written
+ * after its last save stay pending. A fresh op POST computes the
+ * baseline before its own insert, so that new op stays pending too.
  */
 function ensureCursorRow(authDb, accountId, docId, initAppliedSeq) {
     authDb
@@ -192,10 +227,10 @@ export async function handleAgentOps(req, res, pathname, ctx) {
             sendJson(res, 413, { error: `op exceeds ${MAX_ENTITIES_PER_OP} entities; split into batches` });
             return true;
         }
-        // Legacy document without a watermark: everything written before
-        // this op is treated as already in the saved document, this new
-        // op stays pending and will be applied exactly once.
-        ensureCursorRow(authDb, accountId, docId, maxOpSeq(authDb, accountId, docId));
+        // Legacy document without a watermark: baseline by the document's
+        // last save time (TASK-54), computed before inserting this op so
+        // the new op — and any op written after that save — stays pending.
+        ensureCursorRow(authDb, accountId, docId, legacyBaselineSeq(authDb, accountId, docId, ctx.getUserDb));
         const id = String(body.id ?? "").trim() || randomUUID();
         const existing = authDb
             .prepare("SELECT seq FROM agent_ops WHERE account_id = ? AND id = ?")
@@ -224,9 +259,15 @@ export async function handleAgentOps(req, res, pathname, ctx) {
             return true;
         }
         const clientId = String(url.searchParams.get("clientId") ?? "").slice(0, 128);
-        // Legacy document: initialise the watermark at the newest existing
-        // op so saved history never replays on a fresh profile.
-        const row = ensureCursorRow(authDb, accountId, docId, maxOpSeq(authDb, accountId, docId));
+        // Legacy document: baseline by the document's last save time
+        // (TASK-54) so saved history never replays on a fresh profile but
+        // ops written after that save still apply exactly once.
+        const row = ensureCursorRow(
+            authDb,
+            accountId,
+            docId,
+            legacyBaselineSeq(authDb, accountId, docId, ctx.getUserDb),
+        );
         const appliedSeq = Number(row.applied_seq);
         const effective = Math.max(cursor, appliedSeq);
         const now = new Date();

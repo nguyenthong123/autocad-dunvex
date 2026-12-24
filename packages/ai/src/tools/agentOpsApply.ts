@@ -10,11 +10,32 @@ export interface AgentOpPayload {
     text?: string;
 }
 
-export async function applyAgentOp(doc: IDocument, op: AgentOpPayload): Promise<string> {
+/** TASK-54: node userData key stamping which agent op created the node. */
+export const AGENT_OP_ID_USER_DATA_KEY = "dunvexAgentOpId";
+
+export async function applyAgentOp(doc: IDocument, op: AgentOpPayload, opId?: string): Promise<string> {
     if (op.type === "add_entities") {
         const entities = op.entities ?? [];
         if (!entities.length) return "Agent: không có entity mới";
+        // TASK-54 crash-after-save-before-ack: the saved document already
+        // carries nodes stamped with this op id, so reapplying after the
+        // claim lease expires must not create duplicates. Returning
+        // normally lets the caller ack and heal the watermark.
+        if (
+            opId &&
+            doc.modelManager.findNodes((node) => node.userData.get(AGENT_OP_ID_USER_DATA_KEY) === opId).length
+        ) {
+            return "Agent: thao tác đã áp trước đó, bỏ qua trùng";
+        }
         const { created } = await applyAgentEntities(doc, entities);
+        if (opId && created.length) {
+            Transaction.execute(doc, "Agent stamp op id", () => {
+                for (const item of created) {
+                    const node = findNode(doc, item.nodeId);
+                    if (node) node.userData = node.userData.with(AGENT_OP_ID_USER_DATA_KEY, opId);
+                }
+            });
+        }
         doc.visual.update();
         return `Agent: đã thêm ${created.length} chi tiết`;
     }

@@ -22,13 +22,14 @@ function makeDb() {
     ).run("l2", "user-1", "r", "read", hash("dvx_mcp_read1"), exp, exp);
     return db;
 }
-async function call(db, method, url, { userId = null, bearer, body } = {}) {
+async function call(db, method, url, { userId = null, bearer, body, getUserDb } = {}) {
     const req = { method, url, headers: bearer ? { authorization: `Bearer ${bearer}` } : {} };
     let status, payload;
     await handleAgentOps(req, {}, new URL(url, "http://localhost").pathname, {
         authDb: db,
         goUrl: "",
         userId,
+        getUserDb,
         sendJson: (_r, s, p) => {
             status = s;
             payload = p;
@@ -163,4 +164,83 @@ test("TASK-53: legacy doc without watermark does not replay history, next op sti
         pullRest.payload.ops.map((o) => o.seq),
         [created2.payload.seq],
     );
+});
+
+test("TASK-54: legacy baseline by document save time keeps later ops pending", async () => {
+    const db = makeDb();
+    const userDb = new DatabaseSync(":memory:");
+    userDb.exec("CREATE TABLE projects (id TEXT PRIMARY KEY, updated_at TEXT NOT NULL)");
+    const savedAt = "2026-12-24T10:00:00.000Z";
+    userDb.prepare("INSERT INTO projects (id, updated_at) VALUES (?, ?)").run("doc-54", savedAt);
+    userDb.prepare("INSERT INTO projects (id, updated_at) VALUES (?, ?)").run("doc-54-post", savedAt);
+    const getUserDb = () => userDb;
+    const insertOp = (id, docId, createdAt) =>
+        db
+            .prepare(
+                "INSERT INTO agent_ops (id, account_id, doc_id, op_json, created_at) VALUES (?, ?, ?, ?, ?)",
+            )
+            .run(id, "user-1", docId, JSON.stringify({ type: "note", text: id }), createdAt).lastInsertRowid;
+    // History at/before last save: already in the document, never replay.
+    insertOp("old-1", "doc-54", "2026-12-24T09:00:00.000Z");
+    const atSave = insertOp("old-2", "doc-54", savedAt);
+    // Written after last save, never applied: must stay pending.
+    const waiting = insertOp("waiting-1", "doc-54", "2026-12-24T11:00:00.000Z");
+    const pull = await call(db, "GET", "/api/agent-ops?docId=doc-54&cursor=0&clientId=tab-a", {
+        userId: "user-1",
+        getUserDb,
+    });
+    assert.equal(pull.payload.appliedSeq, Number(atSave));
+    assert.deepEqual(
+        pull.payload.ops.map((o) => o.seq),
+        [Number(waiting)],
+    );
+    // Ack it; a fresh profile must not replay anything.
+    await call(db, "POST", "/api/agent-ops/ack", {
+        userId: "user-1",
+        getUserDb,
+        body: { docId: "doc-54", seq: Number(waiting), clientId: "tab-a" },
+    });
+    const pullFresh = await call(db, "GET", "/api/agent-ops?docId=doc-54&cursor=0&clientId=tab-new", {
+        userId: "user-1",
+        getUserDb,
+    });
+    assert.equal(pullFresh.payload.ops.length, 0);
+    // POST-first path: waiting op plus the new POST op both stay pending.
+    insertOp("post-old", "doc-54-post", "2026-12-24T09:30:00.000Z");
+    const postWaiting = insertOp("post-waiting", "doc-54-post", "2026-12-24T11:30:00.000Z");
+    const created = await call(db, "POST", "/api/agent-ops", {
+        bearer: "dvx_mcp_write1",
+        getUserDb,
+        body: { id: "post-new", docId: "doc-54-post", op: { type: "note", text: "new" } },
+    });
+    assert.equal(created.status, 201);
+    const pullPost = await call(db, "GET", "/api/agent-ops?docId=doc-54-post&cursor=0&clientId=tab-b", {
+        userId: "user-1",
+        getUserDb,
+    });
+    assert.deepEqual(
+        pullPost.payload.ops.map((o) => o.seq),
+        [Number(postWaiting), created.payload.seq],
+    );
+});
+
+test("TASK-54: missing document row falls back to max-seq baseline", async () => {
+    const db = makeDb();
+    const userDb = new DatabaseSync(":memory:");
+    userDb.exec("CREATE TABLE projects (id TEXT PRIMARY KEY, updated_at TEXT NOT NULL)");
+    db.prepare(
+        "INSERT INTO agent_ops (id, account_id, doc_id, op_json, created_at) VALUES (?, ?, ?, ?, ?)",
+    ).run(
+        "orphan-1",
+        "user-1",
+        "doc-orphan",
+        JSON.stringify({ type: "note", text: "x" }),
+        new Date().toISOString(),
+    );
+    const pull = await call(db, "GET", "/api/agent-ops?docId=doc-orphan&cursor=0&clientId=tab-a", {
+        userId: "user-1",
+        getUserDb: () => userDb,
+    });
+    assert.equal(pull.payload.ops.length, 0);
+    assert.ok(pull.payload.appliedSeq > 0);
 });

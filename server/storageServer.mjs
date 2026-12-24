@@ -620,6 +620,9 @@ export const server = createServer(async (req, res) => {
                 userId: extractStrictAuthUserId(req),
                 sendJson,
                 readBody,
+                // TASK-54: legacy baseline reads projects.updated_at from
+                // the account's own CAD database (never the Go server).
+                getUserDb,
             })
         ) {
             return;
