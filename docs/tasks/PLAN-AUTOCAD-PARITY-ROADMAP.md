@@ -31,6 +31,20 @@ Chủ dự án chốt hướng: anh Thong
 - Phần chưa kiểm thật phải ghi CHƯA KIỂM, không gọi là xong.
 - File dùng lại được giữ có tổ chức; file test/dùng một lần xoá sau khi xong; không lộ token/mật khẩu/secret trong phiếu, log hay báo cáo.
 
+## Kiến trúc lưu trữ — chốt của anh Thong 24/12/2026
+
+Anh Thong chốt 19:25 ICT 24/12/2026: bản vẽ CAD lưu ở VPS chứa web CAD, không dồn dữ liệu vào server Go; không dồn dữ liệu/tải của 2–3 dự án vào một chỗ, sau này server Go chịu không nổi. Hai AI không làm ngược chốt này.
+
+Hiện trạng đã kiểm chứng trên code 24/12/2026 (đúng chốt, giữ nguyên):
+- Nội dung bản vẽ (projects.document_json, thumbnail, cad_entities, project_snapshots, recents) nằm ở server Node CAD `server/storageServer.mjs`, SQLite riêng từng tài khoản `DATA_DIR/users/<account>/dunvex_cad.sqlite` trong volume `chili3d-data` của compose CAD. Agent-ops (`agent_ops`) và link MCP phía CAD (`mcp_links`, `mcp_link_secrets` mã hoá) nằm trong `DATA_DIR/auth.sqlite` của cùng server CAD.
+- Server Go `sever_vps` chỉ giữ phần nhẹ của CAD trong `master.db`: `cad_accounts`, `cad_sessions`, `cad_connections`, `cad_otp`, `cad_mcp_links` (hash token) — tài khoản/xác thực/OTP/profile/đổi mật khẩu/quản trị. Go không giữ nội dung bản vẽ, thumbnail hay agent-op; CAD gọi Go qua HTTPS `CAD_GO_AUTH_URL` để xác thực.
+- Tách tiến trình/DB giữa các dự án: CAD (container web + storage-api Node, DB SQLite riêng), web app v2 + Go, app cũ dunvex.com (SQLite riêng). App cũ và web v2 đang chung một VPS vật lý nhưng khác tiến trình/DB; chưa xác nhận CAD có chung máy vật lý với Go/web hay không (host deploy nằm trong cấu hình triển khai).
+
+Nguyên tắc bắt buộc từ nay:
+- Không chuyển/lưu nội dung bản vẽ, thumbnail, agent-op, snapshot CAD vào server Go hay DB web app. Tính năng CAD mới cần lưu dữ liệu nặng thì lưu phía CAD.
+- Go chỉ nhận phần nhẹ: tài khoản, xác thực, OTP, phiên, link MCP (hash), quản trị. Muốn thêm dữ liệu CAD vào Go phải có chốt mới của anh Thong.
+- Khi tải/dữ liệu lớn dần: tách máy/volume cho CAD trước, không dồn thêm dự án vào server Go; đo tải thật trước khi kết luận cần tách máy vật lý.
+
 ## Thứ tự thực hiện
 
 ### Giai đoạn 0 — Nền tảng agent và đóng tồn đọng
