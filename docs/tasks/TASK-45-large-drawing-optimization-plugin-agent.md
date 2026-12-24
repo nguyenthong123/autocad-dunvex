@@ -38,3 +38,20 @@ Benchmark browser thật 1k/10k/50k fps/RAM/sync trước-sau; bản vẽ mẫu 
 - Test agentOps+gzip 3/3 (ghi qua link, duplicate, read cấm, pull cursor, cách ly account, anon 401). Commit 2e9fafe2 push, deploy release 20261224_080238_2e9fafe2, relay health kiểm lại 200.
 - Live tài khoản test task45opsmy1a992g: agent POST khi tab đóng 201 seq 1, duplicate 200, read POST 403, app pull 1 op cursor 1, pull tiếp 0, thu hồi link xong POST 401.
 - CHƯA KIỂM: app tự áp op vào document đang mở/IndexedDB + báo trạng thái đồng bộ trên UI (helper pull đã có, wiring áp op để đợt 7 nghiệm thu), hai máy cùng tài khoản.
+
+### Đợt 4 — Hiển thị lớn (24/12/2026)
+- Instancing InstancedMesh (bodyInstanceBatch) + dirty-render _needsUpdate đã có sẵn, không làm lại. Cap DPR tối đa 2 trong initRenderer: điện thoại 390x844 DPR3 2.962.440px -> DPR2 1.316.640px, giảm 55,6% pixel. largeDrawing.ts: lodVisible (<2px ẩn), patternCountAllowed cap 50.000. Test 3/3. Commit 4ed48505.
+- CHƯA KIỂM: BVH picking chưa làm; LOD/pattern helper chưa wiring annotation/array; fps/RAM browser thật chưa đo.
+
+### Đợt 5 — Nặng hình học (24/12/2026)
+- Benchmark Float32 sai 0,0016mm@1e5, 0,025mm@1e6, 0,1mm@1e7; rebase 50.000 điểm 6,6ms. rebasePositions() + scripts/benchmark-origin-rebase.mjs. Test 4/4. Commit c030279e.
+- CHƯA KIỂM/chưa làm: worker meshing/Boolean, rebase wiring mesh pipeline, benchmark B-rep thật. Cần phiếu riêng cho worker OCC.
+
+### Đợt 6 — Plugin an toàn (24/12/2026)
+- pluginsFolderUrl bỏ query/hash, load song song allSettled + timeout 5s/10s, plugin lỗi không chặn boot, chỉ file .js tương đối cùng thư mục. Test 3/3. Commit 0b4f3c01.
+- CHƯA KIỂM: manifest version/quyền, plugin thật live.
+
+### Đợt 7 — Delta hoàn chỉnh + nghiệm thu (24/12/2026)
+- pullAllAgentOps theo cursor từng lô, splitEntityBatches cap 5000, agentOps test vào npm test. Test storage 2/2 + server 3/3. Commit 634dd129. Deploy gộp đợt 4-7 release 20261224_081837_634dd129 DEPLOY_EXIT 0, relay health kiểm lại 200 version 634dd129 (MCP_EXIT 1 do health race trong script như các lần trước). Rollback: bash scripts/deploy-vps.sh --rollback rồi bash scripts/deploy-mcp.sh (về release đợt 3 20261224_080238_2e9fafe2).
+- Live tài khoản test task45d7my1ana31456: link write 201, agent POST tab đóng 3 op 201 seq 2-4, oversize 5001 entities 413, pull limit=1 đủ 3 op/4 trang cursor 4, tài khoản khác 0 op, thu hồi 200.
+- CHƯA KIỂM: app UI tự áp op vào document đang mở/IndexedDB + trạng thái đồng bộ, hai máy thật, conflict UI, tab bridge browser thật, điện thoại/Safari thật. Không nghiệm thu giả các mục này.
