@@ -192,3 +192,7 @@ Nguyên tắc bắt buộc từ nay:
 ## Cập nhật TASK-61 DONE + giao TASK-62 (25/12/2026 đêm)
 - TASK-61 kiểm chéo đạt, đóng DONE: diff docs/evidence không code, tự xem evidence lỗ xuyên desktop/phone + ca âm nguyên trạng, live-log throughVerified probed15 vol 1.332→1.1544 tỷ faces 6→10/autosave-reload/link thu hồi 401, transform +1000Y chứng minh worldTransform, tự chạy test 108/108, live health 200 version aaad77e7. TASK-32 giữ WAITING_REVIEW (chat key/xoay transform/Safari/chuột/bản thật CHƯA KIỂM).
 - Giao TASK-62 nghiệm thu live kéo-thả cây + panel cây phone390 (nợ TASK-17) trên bản test, duyệt [TASK62-APPROVE-20261225-0105], dừng CHỜ REVIEW; không tự mở giai đoạn 1.
+
+## Cập nhật TASK-62 kéo-thả cây + panel phone390 — CHỜ REVIEW (25/12/2026 đêm)
+- Bản test TASK62 10 node: kéo Lam-1 Con→Dich đúng, Cha→Con/Cha→Cha bị chặn, Lam-2→root, undo/redo/autosave/reload giữ server version 15 nodeCount 10. Panel phone390 display:none sửa drawer + nút Cây ca1cb92b test 45/45 deploy 01:32; nút bị gizmo che hạ top 64px ba0d5eaf deploy 01:54 rollback ca1cb92b; health/version 200 ba0d5eaf, Caddy/MCP khôi phục deploy-mcp sau deploy frontend.
+- Phone390 sáng/tối nút Cây (326,215) mở drawer 320×324 đủ 10 node, chọn Lam-1 Properties đúng, đóng được; desktop1280 sáng/tối đủ node; overflowX=false badge-Command gap12 overlap=false. Evidence TASK-62-evidence. CHƯA KIỂM điện thoại/Safari/tap thật, touch drag phone, bản vẽ thật. TASK-62/17 WAITING_REVIEW, không tự đóng, không tự mở giai đoạn 1.
