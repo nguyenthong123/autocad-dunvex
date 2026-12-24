@@ -34,3 +34,10 @@ Trạng thái: WAITING_REVIEW / CHỜ REVIEW. Không tự đóng TASK-63/28, kh�
 ### CHƯA KIỂM
 - Điện thoại/Safari thật, tap/chuột thật trên máy An, bản vẽ thật — CHƯA KIỂM. Nghiệm thu bằng Chrome headless CDP emulation phone390/desktop1280, click viewport thật.
 - TASK-28 giữ WAITING_REVIEW chờ muse quản lý kiểm chéo TASK-63.
+
+## Kiểm chéo muse quản lý 25/12/2026 đêm — TASK-63 DONE
+- Tự kiểm Mac HEAD=origin/dev=`ffe477ff`, cây sạch; diff `ceccd521..ffe477ff` chỉ ROADMAP/PLAN/TASK-28/63 + evidence 28 PNG/3 log, không code/deploy, dist version `ba0d5eaf`, health/version 200 trong live-log.
+- Tự xem evidence target-stage phone390 sáng/tối + desktop1280 tối: toast `error: Target "TASK63-Shell" is a Shell, not a solid body. Boolean cut requires solid bodies.` đủ chữ, không chồng panel Subtract/nút Cây/badge/Command; ảnh tên *-toast chụp sau khi drawer mở nên toast không còn trong khung, đối chiếu DOM live-log lượt cuối đủ 8 ca tool/target phone390/desktop1280 sáng/tối: phone toast tool 195x136/target 195x156 tại (98,253), desktop 640x76, overlap panel/Command/badge/nút Cây false, overflowX=false, scrollW=clientW.
+- Live-log khớp node nguyên trạng 4 node brepLen Tuong 780/Dao 764/Shell 519 trước/sau, serverVersion 4 trong lượt cuối (phiếu ghi 3 là lượt trước, không đổi trong từng ca), toast tự hết hạn, 8 CASE_DONE. Tự chạy lại boolean command 26/26 + commandContext 33/33 = 59/59 PASS.
+- Đóng TASK-63 DONE. TASK-28 giữ WAITING_REVIEW: điện thoại/Safari thật, tap/chuột thật, bản vẽ thật CHƯA KIỂM.
+- Giao TASK-64 nghiệm thu live xoay transform Boolean Cut qua run_program/agent (nợ TASK-32) trên bản test, duyệt [TASK64-APPROVE-20261225-0245], dừng CHỜ REVIEW; không tự mở giai đoạn 1.

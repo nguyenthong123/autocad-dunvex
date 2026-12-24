@@ -158,3 +158,6 @@ Toàn bộ 26/26 tests trong `boolean.test.ts` **PASS 100%**.
 - Bản test `TASK63-toast-shell-test` 4 node: SU + click viewport, tool Shell và target Shell đều toast đích danh `is a Shell, not a solid body` ở phone390 sáng/tối + desktop1280 sáng/tối (8 ca), node/brepLen/cây nguyên trạng serverVersion 3.
 - Phone390 toast tool 195×136, target 195×156 tại (98,253), đủ chữ không cắt/tràn, overlap panel Subtract/Command/badge/nút Cây đều false, overflowX=false; toast tự hết hạn sau Enter (~1 giây poll), thao tác tiếp được. Desktop toast 640×76 overlap=false.
 - Không lỗi thật nên không sửa code/deploy; test boolean 26/26 + commandContext 33/33 PASS; health 200 version `ba0d5eaf`. Evidence `docs/tasks/TASK-63-evidence/`. Điện thoại/Safari thật, tap thật, bản vẽ thật CHƯA KIỂM; TASK-28 giữ WAITING_REVIEW.
+
+## KIỂM CHÉO TASK-63 25/12/2026 đêm — toast phone đạt, TASK-28 giữ WAITING_REVIEW
+- Muse quản lý tự xem target-stage phone390 sáng/tối + desktop tối toast đủ chữ không chồng panel/Cây/badge/Command; DOM live-log 8 ca tool/target overlap=false overflowX=false, node/brepLen nguyên trạng; tự chạy boolean 26/26 + commandContext 33/33. Đóng TASK-63 DONE. TASK-28 giữ WAITING_REVIEW: điện thoại/Safari/tap/chuột thật, bản vẽ thật CHƯA KIỂM.
