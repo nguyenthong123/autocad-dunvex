@@ -56,4 +56,6 @@ Ngày giao: 24/12/2026. Người giao: muse quản lý. Người thi công: ai t
 
 [TASK50-APPROVE-CLOSE-20261224-1805] Muse quản lý duyệt ai thợ commit + push `dev` phần đóng phiếu TASK-50, cập nhật trạng thái TASK-45–49, `ROADMAP.md` và PLAN liên quan, đúng phạm vi phiếu này, không cuốn file ngoài phạm vi. Chưa duyệt deploy code mới trong phiếu này; nếu cần sửa code để thu hồi được link test thì báo muse quản lý trước khi deploy.
 
+[TASK50-APPROVE-DEPLOY-REVOKE-20261224-1804] Muse quản lý duyệt ai thợ sửa confirm thu hồi MCP hai bước trong `packages/ui/src/auth/profileDialog.ts`, test, commit/push và deploy, thu hồi thật link test `TASK49-test-20261224`, kiểm copy/agent bị chặn sau thu hồi và presence đổi document; phạm vi gồm profileDialog + docs TASK-50/45–49/ROADMAP/PLAN liên quan, không đụng link thật/Dự án 2/3/bản vẽ thật, không lộ token.
+
 [TASK50-APPROVE-DEPLOY-CONFIRM-20261224-1808] Muse quản lý duyệt gộp sửa confirm 2 bước trong packages/ui/src/auth/profileDialog.ts vào TASK-50, commit + push dev đúng file sửa này kèm phiếu TASK-50, deploy frontend, kiểm health/version/rollback, rồi thu hồi thật link test TASK49-test-20261224 và kiểm copy/agent bị chặn, presence đổi document bằng bản vẽ test, rà đóng TASK-45–48 + ROADMAP/PLAN theo phiếu. Không đụng link thật, Dự án 2/3 hay bản vẽ thật; không lộ token.
