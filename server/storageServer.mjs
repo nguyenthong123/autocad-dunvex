@@ -93,6 +93,40 @@ function verifyPassword(password, stored) {
     return timingSafeEqual(calcBuf, hashBuf);
 }
 
+// --- Go server CAD auth adapter (opt-in via CAD_GO_AUTH_URL) ---
+// When set (e.g. https://admin.example.com), register/login are handled by
+// the Go server (/api/v1/cad/auth/*). On success we upsert a local shadow
+// user with the Go account id and mint the usual CAD JWT, so per-user
+// drawing storage namespaces keep working unchanged.
+const CAD_GO_AUTH_URL = (process.env.CAD_GO_AUTH_URL || "").replace(/\/$/, "");
+async function goCadAuth(action, body) {
+    const r = await fetch(`${CAD_GO_AUTH_URL}/api/v1/cad/auth/${action}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.user?.id) return { status: r.status, error: data.error || "Go auth failed" };
+    authDb
+        .prepare(`INSERT INTO users (id, username, password_hash, store_name) VALUES (?, ?, ?, ?)
+        ON CONFLICT(id) DO UPDATE SET username=excluded.username, store_name=excluded.store_name`)
+        .run(data.user.id, data.user.username, "go-managed", data.user.storeName || data.user.username);
+    getUserDb(data.user.id);
+    // Heartbeat so the Go admin CAD tab shows this connection (best effort).
+    fetch(`${CAD_GO_AUTH_URL}/api/v1/cad/connections/heartbeat`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${data.token}` },
+        body: JSON.stringify({ appVersion: "cad" }),
+    }).catch(() => {});
+    const token = signJwt({
+        sub: data.user.id,
+        username: data.user.username,
+        storeName: data.user.storeName,
+        exp: Math.floor(Date.now() / 1000) + 30 * 86400,
+    });
+    return { status: 200, token, user: data.user };
+}
+
 // --- Auth Database ---
 const authDbPath = path.join(DATA_DIR, "auth.sqlite");
 const authDb = new DatabaseSync(authDbPath);
@@ -376,6 +410,15 @@ export const server = createServer(async (req, res) => {
                 return;
             }
 
+            if (CAD_GO_AUTH_URL) {
+                const out = await goCadAuth("register", { username, password, storeName });
+                sendJson(
+                    res,
+                    out.status,
+                    out.error ? { error: out.error } : { token: out.token, user: out.user },
+                );
+                return;
+            }
             const existing = authDb.prepare("SELECT id FROM users WHERE username = ?").get(username);
             if (existing) {
                 sendJson(res, 409, { error: "Tên người dùng hoặc số điện thoại đã tồn tại" });
@@ -414,6 +457,15 @@ export const server = createServer(async (req, res) => {
             const username = typeof body.username === "string" ? body.username.trim() : "";
             const password = typeof body.password === "string" ? body.password : "";
 
+            if (CAD_GO_AUTH_URL) {
+                const out = await goCadAuth("login", { username, password });
+                sendJson(
+                    res,
+                    out.status,
+                    out.error ? { error: out.error } : { token: out.token, user: out.user },
+                );
+                return;
+            }
             const user = authDb
                 .prepare(`
                 SELECT id, username, password_hash, store_name FROM users WHERE username = ?
