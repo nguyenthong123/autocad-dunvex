@@ -176,6 +176,5 @@ Nguyên tắc bắt buộc từ nay:
 - Kiểm chéo TASK-59 ĐẠT, đóng DONE: diff đúng 3 file panel, tự xem evidence phone390 sáng/tối không chồng chữ + desktop như cũ, live-log khớp panel 353x104/501x63 overlap=false, tự chạy lại commandContext 33/33, live health 200 version `aaad77e7`. TASK-28 giữ WAITING_REVIEW (toast phone Shell/Safari/chuột thật/bản thật CHƯA KIỂM); TASK-17/18/46/47 giữ WAITING_REVIEW.
 - Giao TASK-60 nghiệm thu live Array tạo mảng thật (nợ TASK-17 + TASK-34 plan/apply array) trên bản vẽ test: mảng 50 bằng lệnh Array thật, đếm node/bbox, undo đúng 1 bước/redo, autosave/reload, fps, desktop/phone sáng/tối; chạy lại arrayTools test plan tràn biên. Không cần key AI như 24/29/31/33, duyệt [TASK60-APPROVE-20261225-0015], dừng CHỜ REVIEW; không tự mở giai đoạn 1.
 
-## Cập nhật TASK-59 DONE + giao TASK-60 (25/12/2026)
-- TASK-59 kiểm chéo đạt đóng DONE (panel Subtract phone390 hết chồng chữ, test tự chạy lại 33/33, evidence tự xem phone sáng/tối + desktop, live 200 `aaad77e7`); TASK-17/18/28/46/47 giữ WAITING_REVIEW.
-- Giao TASK-60 nghiệm thu live TASK-32 trên bản test, duyệt [TASK60-APPROVE-20261225-0012], dừng CHỜ REVIEW; không tự mở giai đoạn 1, không cần key AI/bản vẽ thật.
+## Cập nhật TASK-61 xếp sau TASK-60 (25/12/2026)
+- TASK-61 nghiệm thu live TASK-32 trên bản test xếp sau TASK-60 Array thật, duyệt [TASK61-APPROVE-20261225-0012], chưa giao; không tự mở giai đoạn 1, không cần key AI/bản vẽ thật.
