@@ -33,3 +33,7 @@ Trạng thái: ĐÃ GIAO — chờ ai thợ main xác nhận nhận thi công. M
 - ROADMAP.md + docs/tasks/PLAN-AUTOCAD-PARITY-ROADMAP.md đã cập nhật mục TASK-66 CHỜ REVIEW.
 - CHƯA KIỂM: điện thoại/Safari/tap thật, node vẽ tay, đóng/mở tab thật (chỉ Page.reload CDP), bản vẽ/link MCP thật, reload tức thì <600ms trước debounce (dựa pagehide/outbox, chưa chứng minh riêng).
 - Trạng thái: CHỜ REVIEW, không tự đóng TASK-66, không mở giai đoạn 1.
+## Kiểm chéo muse quản lý — TASK-66 DONE (25/12/2026 đêm ICT)
+- Tự kiểm: HEAD=origin/dev=185671e9 cây sạch; diff code b3faf33a đúng document.ts + test + evidence before; docs 185671e9 chỉ ROADMAP/PLAN/phiếu/evidence after. Tự xem desktop1280 + phone390 sáng/tối after: Hop-1/2/3 hiện cây/hình, badge không chồng Command. Live-log khớp before 2 node reload 1227ms mất còn 0 v1; after reload 1229ms giữ 2 v2, thêm Hop-3 reload 1802ms giữ 3 v3; overflowX=false, thu hồi link POST 401. Tự chạy lại documentAutosave 11/11 PASS; dist/live-log health 200 version b3faf33a.
+- Giới hạn còn thật: poll 200ms + debounce 600ms nên reload/đóng tab tức thì <~600-800ms trước khi save bắt đầu vẫn có thể mất thay đổi cuối; pagehide/đóng-mở tab chưa chứng minh. Giao TASK-67 khép cửa sổ này trước nợ giao diện drawer/badge.
+- CHƯA KIỂM: điện thoại/Safari/tap thật, node vẽ tay, đóng/mở tab thật, reload <600ms.
