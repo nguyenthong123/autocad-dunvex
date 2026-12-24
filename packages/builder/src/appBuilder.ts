@@ -17,6 +17,7 @@ import {
     Logger,
 } from "@chili3d/core";
 import { DefaultDataExchange } from "./defaultDataExchange";
+import { isAllowedPluginPath, pluginsFolderUrl, withTimeout } from "./pluginLoader";
 import {
     DefaultRibbon,
     mergeRibbonProfiles,
@@ -175,24 +176,20 @@ export class AppBuilder {
     }
 
     protected async loadDefaultPlugins(app: IApplication) {
-        const urlObj = new URL(window.location.href);
-        const pathParts = urlObj.pathname
-            .split("/")
-            .map((x) => x.trim())
-            .filter((x) => x.length > 0);
-        if (pathParts.at(-1)?.endsWith(".html")) pathParts.pop();
-        urlObj.pathname = `${pathParts.join("/")}/`;
-        const folderUrl = `${urlObj.href}plugins/`;
+        const folderUrl = pluginsFolderUrl(window.location.href);
         try {
-            const response = await fetch(`${folderUrl}plugins.json`);
-            if (!response.ok) {
-                return;
-            }
+            const response = await withTimeout(fetch(`${folderUrl}plugins.json`), 5000);
+            if (!response.ok) return;
             const config = await response.json();
-            const plugins = config.plugins as string[];
-            for (const plugin of plugins ?? []) {
-                await app.pluginManager.loadFromUrl(folderUrl + plugin);
-            }
+            const plugins = ((config.plugins as string[]) ?? []).filter(isAllowedPluginPath);
+            const results = await Promise.allSettled(
+                plugins.map((plugin) =>
+                    withTimeout(app.pluginManager.loadFromUrl(folderUrl + plugin), 10000),
+                ),
+            );
+            results.forEach((r, i) => {
+                if (r.status === "rejected") Logger.warn(`Plugin failed, boot continues: ${plugins[i]}`);
+            });
         } catch {
             Logger.warn(`Failed to load plugins from folder: ${folderUrl}`);
         }
