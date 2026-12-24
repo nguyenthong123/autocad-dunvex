@@ -27,3 +27,8 @@ Benchmark browser thật 1k/10k/50k fps/RAM/sync trước-sau; bản vẽ mẫu 
 ### Đợt 1 — Đo trước (24/12/2026)
 - Script cố định scripts/benchmark-large-drawing.mjs (node mẫu dạng serialized node, không sửa code app). Kết quả Mac An: 1k JSON 338.820B/gzip 21.040B serialize 1,2ms; 10k JSON 3.458.594B/gzip 208.074B serialize 16,1ms heap +23,9MB; 50k JSON 17.504.558B VƯỢT trần PUT 10MB, gzip 1.041.262B (ratio 0,059) serialize 79,8ms gzip 150,6ms gunzip+parse 133,4ms heap +112MB, nodes parse đủ 50.000.
 - Kết luận: gzip upload là đòn bẩy lớn nhất đợt 2 (50k từ quá trần xuống ~1MB). CHƯA KIỂM: fps/RAM tab browser thật + thời gian mở document thật 1k/10k/50k (benchmark node mẫu, chưa phải bản vẽ OCC thật).
+
+### Đợt 2 — Sync nhẹ (24/12/2026)
+- Client ApiCloudStorage gzip payload >64KB (CompressionStream, fallback JSON); server readBody giải nén gzip, trần wire 10MB + trần giải nén 64MB chống zip-bomb; outbox gặp 413 park như conflict (PAYLOAD_TOO_LARGE), không retry vòng lặp nguyên cục. Giữ nguyên outbox/owner/conflict 409. Chưa tách chats/thumbnail (thumbnail đã là record recents riêng, document không chứa chats theo grep đợt khảo sát), autosave debounce/dirty thật chưa đổi — ghi nợ rõ.
+- Test: gzipBody 2/2 + profileMcp 4/4, outbox rstest 4/4 (gồm 413 không retry). Commit 6935ea18 push, deploy release 20261224_075518_6935ea18 exit 0, relay chạy lại (health trong script race fail 443, kiểm lại 200), version 6935ea18.
+- Live tài khoản test task45gzipmy19vatp: PUT gzip document 20.000 node JSON 1.922.330B -> gzip 220.864B, PUT 200 version 1, GET 200 đủ 20.000 node, DELETE dọn 200.
