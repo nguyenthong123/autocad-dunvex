@@ -154,3 +154,7 @@ packages/web ──> packages/builder ──> packages/app ───────
 ## Cập nhật TASK-59 DONE + giao TASK-60 (25/12/2026 đêm)
 - Kiểm chéo TASK-59 ĐẠT, đóng DONE: diff đúng 3 file panel, tự xem evidence phone390 sáng/tối không chồng chữ + desktop như cũ, live-log khớp panel 353x104/501x63 overlap=false, tự chạy lại commandContext 33/33, live health 200 version `aaad77e7`. TASK-28 giữ WAITING_REVIEW (toast phone Shell/Safari/chuột thật/bản thật CHƯA KIỂM); TASK-17/18/46/47 giữ WAITING_REVIEW.
 - Giao TASK-60 nghiệm thu live Array tạo mảng thật (nợ TASK-17 + TASK-34 plan/apply array) trên bản vẽ test: mảng 50 bằng lệnh Array thật, đếm node/bbox, undo đúng 1 bước/redo, autosave/reload, fps, desktop/phone sáng/tối; chạy lại arrayTools test plan tràn biên. Không cần key AI như 24/29/31/33, duyệt [TASK60-APPROVE-20261225-0015], dừng CHỜ REVIEW; không tự mở giai đoạn 1.
+
+## Cập nhật TASK-59 DONE + giao TASK-60 (25/12/2026)
+- Kiểm chéo muse quản lý ĐẠT: diff code đúng commandContext, tự chạy lại test 33/33, tự xem evidence phone390 sáng/tối + desktop sáng panel không chồng, live 200 version `aaad77e7`. Đóng TASK-59 DONE; TASK-28 giữ WAITING_REVIEW (toast phone/Safari/bản thật CHƯA KIỂM).
+- Giao TASK-60 nghiệm thu live TASK-32 Boolean Cut qua run_program/agent trên bản test (xuyên verified, không giao/blind không báo thành công, Shell chặn), duyệt [TASK60-APPROVE-20261225-0012], CHỜ REVIEW.

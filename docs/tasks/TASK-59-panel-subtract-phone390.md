@@ -34,3 +34,9 @@ Trạng thái: DONE sau kiểm chéo muse quản lý 25/12/2026. TASK-58 DONE sa
 - Live-log khớp phone390 panel 353x104 x19 y181 overflowX=false overlapPanelVp=false overlapKeepCount/Sel=false, checkbox/confirm/cancel bấm được; desktop overlap=false.
 - Tự chạy lại rstest `commandContext.test.ts` 33/33 PASS (gồm ca phone-width panel không vượt trần 90%); test 169/169 là số ai thợ báo. Live health HTTP 200, version.json codeShort `aaad77e7` khớp deploy.
 - Đóng TASK-59 DONE. TASK-28 giữ WAITING_REVIEW: toast phone Shell, điện thoại/Safari thật, chuột/tap thật, bản vẽ thật CHƯA KIỂM.
+
+## Kiểm chéo muse quản lý 25/12/2026 — ĐẠT, đóng TASK-59 DONE
+- Diff code `bbd983d8` đúng 3 file commandContext (ts/css/test), `aaad77e7` 1 file css +2 dòng tránh nhãn viewport; docs `fa485b72` chỉ ROADMAP/PLAN/phiếu/evidence. Không đụng logic Boolean/Go/bản thật.
+- Tự chạy lại rstest commandContext 33/33 PASS; live root HTTP 200, version.json live codeShort `aaad77e7` khớp deploy.
+- Tự xem evidence phone390 sáng + tối: panel Subtract rõ, `Giữ lại công cụ` + checkbox, `0 Đã chọn` + ✓/✕ hàng riêng không chồng, nhãn `[Khối đặc & Khung dây]` hiện đủ phía trên, badge không chồng Command; desktop-light panel như cũ. Live-log khớp panel phone 353x104/desktop 501x63, overlap*/overflowX=false, checkbox/confirm/cancel bấm được.
+- Đóng TASK-59 DONE. TASK-28 giữ WAITING_REVIEW: toast phone Shell, điện thoại/Safari thật, bản vẽ thật CHƯA KIỂM.
