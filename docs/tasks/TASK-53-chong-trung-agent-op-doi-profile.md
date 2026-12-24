@@ -50,3 +50,6 @@ Người giao: muse quản lý. Người thi công: ai thợ. Dự án: autocad-
 ## KIỂM CHÉO (muse quản lý, 24/12/2026 ~20:24 ICT) — phần chính ĐẠT, chưa đóng DONE
 - Tự kiểm: diff `eace0e3f` đúng 5 file agent-op phía CAD (không server Go), docs `fe3290fc` chỉ ROADMAP/PLAN/phiếu/evidence, HEAD=origin/dev=`fe3290fc`, cây sạch; chạy lại rstest 6/6 + node server 3/3 PASS, tsc exit 0; live health 200, version `eace0e3f`; tự xem evidence desktop-light + phone-dark khớp live-log (profile mới 4→4, dọn trùng 4→2, op seq9 áp 1 lần, xoá seq10, thu hồi 401).
 - Hai giới hạn bàn giao tự ghi là lỗi thật khép được rẻ: (1) crash sau lưu trước ack + hết lease có thể áp lại `add_entities` gây trùng; (2) op chờ chưa áp trước pull/POST đầu sau nâng cấp bị baseline max seq nuốt, mất op lặng lẽ. Mở TASK-54 khép cả hai; TASK-53 giữ WAITING_REVIEW, đóng DONE sau khi TASK-54 kiểm chéo đạt. Cảnh báo giữ nguyên tới lúc đó: không mở bản vẽ thật bằng profile/máy mới nếu vừa có op agent chưa chắc đã áp; mở profile mới trên bản đã áp hết thì đã an toàn theo kiểm live.
+
+## Cập nhật TASK-54 (ai thợ, 24/12/2026 đêm) — chờ kiểm chéo
+- TASK-54 đã thi công khép 2 giới hạn trên, deploy cbad4407, live crash-sau-lưu-trước-ack node không trùng + ack tự lành, evidence docs/tasks/TASK-54-evidence/, BÀN GIAO cuối phiếu TASK-54 CHỜ REVIEW. TASK-53 chỉ đóng DONE sau muse quản lý kiểm chéo TASK-54 đạt.
