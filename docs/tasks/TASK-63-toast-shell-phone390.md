@@ -1,6 +1,6 @@
 # TASK-63 — Nghiệm thu live toast Shell reject phone390 (nợ TASK-28)
 
-Trạng thái: ĐÃ GIAO — chờ ai thợ xác nhận nhận thi công. TASK-28 giữ WAITING_REVIEW. Không tự đóng TASK-63/28, không tự mở giai đoạn 1.
+Trạng thái: WAITING_REVIEW / CHỜ REVIEW — ai thợ đã nghiệm thu live toast Shell phone390, ghi BÀN GIAO cuối phiếu. TASK-28 giữ WAITING_REVIEW. Không tự đóng TASK-63/28, không tự mở giai đoạn 1.
 
 ## Việc làm
 1. Push commit đóng/giao của muse quản lý lên origin/dev trước, báo kết quả.
@@ -14,3 +14,23 @@ Trạng thái: ĐÃ GIAO — chờ ai thợ xác nhận nhận thi công. TASK-2
 
 ## Duyệt commit/push/deploy
 [TASK63-APPROVE-20261225-0210] Muse quản lý duyệt ai thợ push commit đóng/giao, nghiệm thu live toast Shell reject phone390 trên bản test; lỗi thật thì sửa hẹp kèm test, commit/push dev, deploy frontend CAD, kiểm health/version/rollback + evidence live desktop/phone sáng/tối. Không đụng bản vẽ/link thật, Dự án 2/3, server Go; không lộ token.
+
+## BÀN GIAO (25/12/2026 đêm) — CHỜ REVIEW
+
+Trạng thái: WAITING_REVIEW / CHỜ REVIEW. Không tự đóng TASK-63/28, không tự mở giai đoạn 1.
+
+### Kết quả từng mục
+- Push đầu: branch dev, HEAD=origin/dev=`ceccd521ccfd041515b5ac74c10dee5803b0224a` trước push đã bằng nhau, `git push origin dev` Everything up-to-date PUSH_EXIT:0, ls-remote khớp (evidence `git-push-start.txt`). Live health 200 `{"status":"ok","version":"1.0.0"}`, version.json codeShort `ba0d5eaf`.
+- Bản vẽ TEST `TASK63-toast-shell-test` (tài khoản test TASK51, không bản vẽ/link thật, không Dự án 2/3): 4 node root/TASK63-Tuong/TASK63-Dao/TASK63-Shell, tường đặc 3000x1200x370 (thể tích hình học 1.332.000.000), dao 600x800, Shell hở OccWire. Kích hoạt SU (Subtract) + click viewport thật cả hai ca, 8 lượt desktop1280/phone390 × sáng/tối × tool/target:
+  - Tool reject nguyên văn: `error: Tool "TASK63-Shell" is a Shell, not a solid body. Boolean cut requires solid bodies.`
+  - Target reject nguyên văn: `error: Target "TASK63-Shell" is a Shell, not a solid body. Boolean cut requires solid bodies.`
+  - Trước/sau mỗi ca node/cây nguyên trạng: serverVersion 3, 4 node đúng tên, brepLen Tuong 780/Dao 764/Shell 519 không đổi, labels cây không đổi, không Boolean1 sinh ra.
+- Phone390 sáng + tối (tự xem ảnh tool + target-stage): toast đủ chữ, đọc rõ, không cắt/tràn. Tool toast rect (98,253) 195×136, target toast rect (98,253) 195×156, font 16.8px, scrollW=clientW 193, scrollH=clientH; panel Subtract (19,121) 353×104, Command (8,820) 348×24, badge (12,775) 184×33, nút Cây (326,215) 56×36; overlapPanel/Command/Badge/TreeBtn đều false, overflowX=false scrollW=390.
+- Desktop1280 sáng + tối đối chiếu (tự xem ảnh): toast rect (320,270) 640×76, panel (570,155) 501×63, Command (8,876), badge (12,831); overlap đều false (nút Cây display:none desktop), overflowX=false scrollW=1280.
+- Toast tự hết hạn: sau Enter toast còn hiện, poll 1 giây sau đã mất ở cả 8 ca; Escape xong chạy tiếp ca SU kế tiếp được (8 ca liên tiếp trong một lượt live).
+- Lỗi thật: không phát hiện lỗi toast/panel nên không sửa code, không deploy, không rollback. Test liên quan thật: boolean command 26/26 + commandContext 33/33 PASS. Quét evidence không token (grep eyJ/Bearer/auth_token sạch).
+- Evidence: `docs/tasks/TASK-63-evidence/` 28 PNG (initial/target-stage/toast/after-enter × 4 view-theme-ca) + `live-log.txt` + `git-push-start.txt`.
+
+### CHƯA KIỂM
+- Điện thoại/Safari thật, tap/chuột thật trên máy An, bản vẽ thật — CHƯA KIỂM. Nghiệm thu bằng Chrome headless CDP emulation phone390/desktop1280, click viewport thật.
+- TASK-28 giữ WAITING_REVIEW chờ muse quản lý kiểm chéo TASK-63.

@@ -153,3 +153,8 @@ Toàn bộ 26/26 tests trong `boolean.test.ts` **PASS 100%**.
 - Cut solid-solid click thật tạo `Boolean1`, lỗ xuyên tường, undo/redo đúng, autosave serverVersion 4, reload giữ Boolean1. Wasm cùng hình học volume 1.332.000.000/faces 6 -> 1.154.400.000/faces 10.
 - Đồng bộ chọn viewport/cây đúng tên Dao/Shell/Tuong/Boolean1; desktop1280/phone390 sáng/tối overflowX=false, badge/Command overlap=false. Panel Subtract phone390 chồng chữ và toast phone CHƯA KIỂM ghi ở TASK-58.
 - Test liên quan 136/136 PASS. Không lỗi thật phạm vi TASK-28 nên không sửa code/deploy. Evidence `docs/tasks/TASK-58-evidence/`. Trạng thái giữ `[?] WAITING_REVIEW`, không tự đóng DONE; điện thoại/Safari thật + bản vẽ thật CHƯA KIỂM.
+
+## BỔ SUNG TASK-63 25/12/2026 đêm — toast Shell reject phone390 (CHỜ REVIEW)
+- Bản test `TASK63-toast-shell-test` 4 node: SU + click viewport, tool Shell và target Shell đều toast đích danh `is a Shell, not a solid body` ở phone390 sáng/tối + desktop1280 sáng/tối (8 ca), node/brepLen/cây nguyên trạng serverVersion 3.
+- Phone390 toast tool 195×136, target 195×156 tại (98,253), đủ chữ không cắt/tràn, overlap panel Subtract/Command/badge/nút Cây đều false, overflowX=false; toast tự hết hạn sau Enter (~1 giây poll), thao tác tiếp được. Desktop toast 640×76 overlap=false.
+- Không lỗi thật nên không sửa code/deploy; test boolean 26/26 + commandContext 33/33 PASS; health 200 version `ba0d5eaf`. Evidence `docs/tasks/TASK-63-evidence/`. Điện thoại/Safari thật, tap thật, bản vẽ thật CHƯA KIỂM; TASK-28 giữ WAITING_REVIEW.
