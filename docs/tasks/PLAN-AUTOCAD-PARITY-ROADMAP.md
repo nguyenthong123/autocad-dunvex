@@ -188,3 +188,7 @@ Nguyên tắc bắt buộc từ nay:
 
 ## Cập nhật TASK-61 nghiệm thu live TASK-32 Boolean Cut qua run_program — CHỜ REVIEW (25/12/2026 đêm)
 - Push 82b36727 origin/dev EXIT:0, live health 200 version aaad77e7. Bản test TASK61 qua MCP link test riêng đã thu hồi: cut xuyên throughCut:true verified probed15 vol 1.332.000.000→1.154.400.000 faces 6→10, created/removed đúng, autosave/reload giữ; ca âm không giao/blind/Shell tool-target đều lỗi đích danh, node/volume nguyên; transform dịch +1000Y node agent tự tạo cut verified; desktop1280/phone390 sáng/tối lỗ xuyên rõ overflowX=false; test 108/108. Không sửa code/deploy. Evidence docs/tasks/TASK-61-evidence/. TASK-61/32 giữ WAITING_REVIEW chờ kiểm chéo; điện thoại/Safari/bản thật/chat AI/xoay transform CHƯA KIỂM.
+
+## Cập nhật TASK-61 DONE + giao TASK-62 (25/12/2026 đêm)
+- TASK-61 kiểm chéo đạt, đóng DONE: diff docs/evidence không code, tự xem evidence lỗ xuyên desktop/phone + ca âm nguyên trạng, live-log throughVerified probed15 vol 1.332→1.1544 tỷ faces 6→10/autosave-reload/link thu hồi 401, transform +1000Y chứng minh worldTransform, tự chạy test 108/108, live health 200 version aaad77e7. TASK-32 giữ WAITING_REVIEW (chat key/xoay transform/Safari/chuột/bản thật CHƯA KIỂM).
+- Giao TASK-62 nghiệm thu live kéo-thả cây + panel cây phone390 (nợ TASK-17) trên bản test, duyệt [TASK62-APPROVE-20261225-0105], dừng CHỜ REVIEW; không tự mở giai đoạn 1.

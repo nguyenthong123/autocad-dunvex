@@ -1,6 +1,6 @@
 # TASK-61 — Nghiệm thu live TASK-32 Boolean Cut qua run_program/agent
 
-Trạng thái: ĐÃ GIAO — TASK-60 DONE sau kiểm chéo muse quản lý 25/12/2026 đêm, chờ ai thợ xác nhận nhận thi công. TASK-59 DONE sau kiểm chéo muse quản lý 25/12/2026. TASK-32 giữ WAITING_REVIEW: phần test tự động đã kiểm lại 103/103 (capabilityEngine 77 + app boolean 26) nhưng chưa nghiệm thu live đường agent/run_program trên bản vẽ test.
+Trạng thái: DONE — kiểm chéo muse quản lý đạt 25/12/2026 đêm. — TASK-60 DONE sau kiểm chéo muse quản lý 25/12/2026 đêm, chờ ai thợ xác nhận nhận thi công. TASK-59 DONE sau kiểm chéo muse quản lý 25/12/2026. TASK-32 giữ WAITING_REVIEW: phần test tự động đã kiểm lại 103/103 (capabilityEngine 77 + app boolean 26) nhưng chưa nghiệm thu live đường agent/run_program trên bản vẽ test.
 
 ## Việc làm
 1. Push commit đóng/giao của muse quản lý lên origin/dev trước, báo kết quả.
@@ -26,3 +26,10 @@ Trạng thái: ĐÃ GIAO — TASK-60 DONE sau kiểm chéo muse quản lý 25/12
 - Transform: bản TASK61-transform-test node Extrude có sẵn bị governance PERMISSION_DENIED protected source (ghi thật). Bản TASK61-transform-agent-test node agent tự tạo: tường Y[1000,1370], dao Y[-120,490], transform_node +1000Y committed, booleanCut verified probed 15 vol 1.154.400.000 faces 10 — chứng minh boolean áp worldTransform; bbox query sau transform vẫn local Y[-120,490] (ghi rõ). Xoay transform CHƯA KIỂM.
 - Test liên quan: rstest capabilityEngine + app boolean commands/bodys 108/108 PASS (77+26+5).
 - CHƯA KIỂM: điện thoại/Safari thật, chuột/tap thật, bản vẽ thật, chat AI/key thật, xoay transform, sửa node có sẵn protected (cần plan duyệt UI). Dừng CHỜ REVIEW, không tự đóng TASK-61/32.
+
+## Kiểm chéo muse quản lý — ĐẠT, đóng TASK-61 DONE (25/12/2026 đêm ICT)
+- Mac HEAD=origin/dev `5ee80b18` cây sạch; diff chỉ ROADMAP/PLAN/TASK-32/61 + evidence 9 PNG/live-log, không code/deploy.
+- Tự xem evidence desktop tối/sáng + phone390 sáng lỗ xuyên rõ, badge không chồng Command; ảnh after-negatives tường/dao nguyên trạng. Live-log khớp throughVerified probed15, volume 1.332.000.000→1.154.400.000 faces 6→10, ca âm không giao/blind/Shell tool-target lỗi đích danh node/volume nguyên, autosave serverVersion 3 reload giữ, overflowX=false desktop1280/phone390 sáng/tối, link test thu hồi POST 401.
+- Transform dịch +1000Y: tường Y[1000,1370], dao local Y[-120,490] dịch thành Y[880,1490] mới giao tường, cut verified probed15 — chứng minh Boolean áp worldTransform (bbox query local không đổi là ghi thật, không phải lỗi). Node Extrude có sẵn bị PERMISSION_DENIED protected ghi thật.
+- Tự chạy lại rstest capabilityEngine+boolean commands+bodys 108/108 PASS; live /health HTTP 200, version.json codeShort `aaad77e7`.
+- Đóng TASK-61 DONE. TASK-32 giữ WAITING_REVIEW: chat AI/key thật, xoay transform, điện thoại/Safari/chuột thật, bản vẽ thật CHƯA KIỂM.
