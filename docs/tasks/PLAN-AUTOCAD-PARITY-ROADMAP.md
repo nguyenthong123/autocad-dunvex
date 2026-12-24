@@ -107,3 +107,7 @@ Nguyên tắc bắt buộc từ nay:
 - App không mở/khung không đúng/không đọc được màn hình: thử mở app Muse qua SSH rồi kiểm lại; vẫn không được thì nhắn WhatsApp ai thợ đúng cuộc trò chuyện (ô soạn tin); vẫn kẹt mới báo anh Thong ở WhatsApp rõ điểm kẹt + cần anh làm gì.
 - Quy trình này nằm trong vòng kiểm cad-ticket-watch 3 phút; đang làm thật bình thường thì không chèn prompt kích hoạt.
 - Đêm 24/12/2026 anh Thong đi ngủ, không ở gần máy, đã cài máy tính không khoá màn hình: vòng việc tự chạy cả đêm, rớt kết nối tự check màn hình + nhắn kích hoạt như trên, chỉ nhắn WhatsApp báo vấn đề thật/kẹt cần anh, không chờ anh xử lý mới làm tiếp phần tự làm được.
+
+## Cập nhật TASK-52 DONE + TASK-53 (24/12/2026 đêm)
+- Muse quản lý kiểm chéo TASK-52 đạt (evidence 4 ảnh tự xem, test chạy lại 8/8 + tsc 0, live health/version khớp 8ddc4a10), đóng DONE.
+- Phát hiện chặn chất lượng: cursor agent-op chỉ lưu localStorage theo profile (`dunvex_agent_ops_cursor:<user>:<doc>`), profile Chrome mới cursor=0 đã áp lại 3 op cũ lên bản vẽ test gây trùng node. Đổi máy/profile/xoá storage trên bản vẽ thật cũng sẽ trùng. Giao ngay TASK-53 chống trùng phía server/document CAD (không dồn vào server Go) trước nhóm WAITING_REVIEW cũ/nợ TASK-45 large/TASK-47.

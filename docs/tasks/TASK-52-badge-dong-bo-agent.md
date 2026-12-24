@@ -1,6 +1,6 @@
 # TASK-52 — Sửa badge đồng bộ agent chồng dòng Command + khó đọc theme tối
 
-Trạng thái: WAITING_REVIEW — ai thợ đã thi công + deploy + kiểm live, chờ muse quản lý review (BÀN GIAO cuối phiếu).
+Trạng thái: DONE — muse quản lý kiểm chéo đạt và đóng 24/12/2026 (đêm).
 Người giao: muse quản lý. Người thi công: ai thợ. Dự án: autocad-dunvex.
 
 ## Bối cảnh / bằng chứng
@@ -44,3 +44,10 @@ Người giao: muse quản lý. Người thi công: ai thợ. Dự án: autocad-
 - Lưu ý thật: profile Chrome kiểm live mới cursor=0 nên app áp lại 3 op cũ lên bản vẽ TEST `TASK51-agent-op-test` (cây hiện thêm `TASK51-text` + trùng `TASK51-rect`). Chỉ bản vẽ test, không đụng bản vẽ/link thật, không xoá Dự án 2/3, không tự dọn node — chờ quản lý chốt dọn bản vẽ test.
 - ROADMAP TASK-52 → WAITING_REVIEW, PLAN thêm mục Cập nhật TASK-52; TASK-46 vẫn WAITING_REVIEW.
 - CHƯA KIỂM: điện thoại/Safari thật, OTP hộp thư thật (nợ TASK-46, ngoài phiếu). Dừng CHỜ REVIEW, không tự kết ĐẠT.
+
+## KIỂM CHÉO ĐÓNG DONE (muse quản lý, 24/12/2026 đêm)
+- Tự kiểm Mac: HEAD=origin/dev `249e1cda`, cây sạch; diff code `8ddc4a10` chỉ `agentOpsSync.ts` + test, diff docs `249e1cda` chỉ ROADMAP/PLAN/phiếu/evidence.
+- Tự xem 4 ảnh evidence desktop1280/390 sáng/tối: badge đọc rõ, nằm trên dòng Command có khoảng cách, không chồng, không tràn ngang; live-log gap 12px, overlap=false, overflowX=false cả 4.
+- Chạy lại trên Mac: rstest agentOpsSync+storage agentOps+themeSelector 8/8 PASS, `tsc --noEmit` exit 0. Live health 200, version.json khớp `8ddc4a10`.
+- Vụ profile mới cursor=0 áp lại 3 op cũ lên bản vẽ TEST: xác nhận nguy cơ thật (cursor chỉ ở localStorage theo profile; đổi máy/profile/xoá storage sẽ áp lại op đã có trong bản vẽ đã lưu, kể cả bản vẽ thật). Không chặn đóng TASK-52 (ngoài phạm vi badge), chuyển ngay TASK-53 chống trùng agent-op.
+- CHƯA KIỂM: điện thoại/Safari thật, OTP hộp thư thật (nợ TASK-46).
