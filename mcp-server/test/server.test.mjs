@@ -22,6 +22,16 @@ describe("MCP server", () => {
 
     before(async () => {
         authServer = createServer((req, res) => {
+            if (req.url === "/api/mcp-links/verify") {
+                const linkToken = req.headers.authorization?.replace(/^Bearer /, "");
+                if (linkToken === "dvx_mcp_owner_link") {
+                    res.writeHead(200, { "Content-Type": "application/json" });
+                    res.end(JSON.stringify({ accountId: "owner-42", username: "owner", scope: "write" }));
+                } else {
+                    res.writeHead(401).end(JSON.stringify({ error: "invalid mcp token" }));
+                }
+                return;
+            }
             const usersByToken = new Map([
                 ["valid-browser-session-jwt", "owner-42"],
                 ["other-user-session-jwt", OTHER_USER_ID],
@@ -43,6 +53,7 @@ describe("MCP server", () => {
             MCP_API_KEY_WRITE: WRITE_KEY,
             MCP_ALLOWED_ORIGINS: "http://localhost:3000",
             MCP_AUTH_URL: authUrl,
+            MCP_LINK_VERIFY_URL: authUrl.replace("/api/auth/me", "/api/mcp-links/verify"),
             MCP_PORT: "0",
             MCP_HOST: "127.0.0.1",
             MCP_SESSION_TIMEOUT_MS: "1000",
@@ -154,6 +165,24 @@ describe("MCP server", () => {
         const client = await connectMcp(WRITE_KEY);
         const { tools } = await client.listTools();
         assert.ok(tools.some((tool) => tool.name === "get_active_tab"));
+    });
+
+    it("per-account MCP link only controls its own account tab; revoked link rejected", async () => {
+        await closeBrowserSockets();
+        await connectBrowser("other-user-session-jwt", "other", true);
+        const client = await connectMcp("dvx_mcp_owner_link");
+        const blocked = await client.callTool({ name: "get_active_tab", arguments: {} });
+        assert.equal(blocked.isError, true);
+        assert.equal(JSON.parse(blocked.content[0].text).code, "BROWSER_NOT_CONNECTED");
+        await connectBrowser("valid-browser-session-jwt", "owner", true);
+        const ok = await client.callTool({ name: "get_active_tab", arguments: {} });
+        assert.deepEqual(JSON.parse(ok.content[0].text).result, { tab: "owner" });
+        const revoked = await fetch(mcpUrl, {
+            method: "POST",
+            headers: { Authorization: "Bearer dvx_mcp_revoked", "Content-Type": "application/json" },
+            body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: {} }),
+        });
+        assert.equal(revoked.status, 401);
     });
 
     it("routes calls to the newest connected tab and falls back to the newest remaining tab", async () => {

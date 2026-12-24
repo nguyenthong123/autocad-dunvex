@@ -4,7 +4,7 @@ import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { WebSocket, WebSocketServer } from "ws";
-import { loadConfig, resolveApiKey } from "./auth.mjs";
+import { loadConfig, resolveMcpAuth } from "./auth.mjs";
 import { descriptorForMcp, toolsForScope, validateToolCall } from "./toolPolicy.mjs";
 
 const MCP_NAME = "dunvex-cad";
@@ -31,13 +31,13 @@ export function createMcpService(config, options = {}) {
         if (url.pathname !== "/mcp") return sendError(res, 404, "NOT_FOUND", "Route not found.");
         if (req.method !== "POST") return sendError(res, 405, "METHOD_NOT_ALLOWED", "Use POST /mcp.");
 
-        const scope = resolveApiKey(req.headers.authorization, config);
-        if (!scope) {
+        const auth = await resolveMcpAuth(req.headers.authorization, config, fetchImpl);
+        if (!auth) {
             res.setHeader("WWW-Authenticate", "Bearer");
             return sendError(res, 401, "UNAUTHORIZED", "A valid MCP API key is required.");
         }
 
-        const mcpServer = createProtocolServer(scope, bridge, config);
+        const mcpServer = createProtocolServer(auth, bridge, config);
         const transport = new StreamableHTTPServerTransport({
             sessionIdGenerator: undefined,
             enableJsonResponse: true,
@@ -92,21 +92,22 @@ export function createMcpService(config, options = {}) {
     };
 }
 
-function createProtocolServer(scope, bridge, config) {
+function createProtocolServer(auth, bridge, config) {
+    const { scope, accountId } = auth;
     const server = new Server({ name: MCP_NAME, version: config.version }, { capabilities: { tools: {} } });
 
     server.setRequestHandler(ListToolsRequestSchema, async () => ({
-        tools: toolsForScope(bridge.listTools(), scope).map(descriptorForMcp),
+        tools: toolsForScope(bridge.listTools(accountId), scope).map(descriptorForMcp),
     }));
 
     server.setRequestHandler(CallToolRequestSchema, async (request) => {
         const { name, arguments: args = {} } = request.params;
-        if (!bridge.hasConnectedBrowser()) {
+        if (!bridge.hasConnectedBrowser(accountId)) {
             return toolError("BROWSER_NOT_CONNECTED", "Open the app with ?bridge=remote and sign in first.", {
                 tool: name,
             });
         }
-        const tool = bridge.getTool(name);
+        const tool = bridge.getTool(name, accountId);
         if (!tool) {
             return toolError("UNKNOWN_TOOL", "Tool is not available.", { tool: name });
         }
@@ -115,7 +116,7 @@ function createProtocolServer(scope, bridge, config) {
         if (policyError) return toolError(policyError.code, policyError.message, policyError.details);
 
         try {
-            const result = await bridge.call(name, prepareToolArgs(name, args, scope));
+            const result = await bridge.call(name, prepareToolArgs(name, args, scope), accountId);
             const toolErrorResult = parseToolError(result);
             if (toolErrorResult) {
                 return toolError(toolErrorResult.code, toolErrorResult.message, toolErrorResult.details);
@@ -181,7 +182,7 @@ function createBrowserBridge(config, fetchImpl, log) {
     }
 
     async function authenticate(token) {
-        if (typeof token !== "string" || token.length < 20) return false;
+        if (typeof token !== "string" || token.length < 20) return undefined;
         let response;
         try {
             response = await fetchImpl(config.authUrl, {
@@ -189,38 +190,43 @@ function createBrowserBridge(config, fetchImpl, log) {
                 signal: AbortSignal.timeout(5000),
             });
         } catch {
-            return false;
+            return undefined;
         }
-        if (!response.ok) {
-            return false;
-        }
+        if (!response.ok) return undefined;
         const data = await response.json().catch(() => undefined);
-        return Boolean(data?.user?.id);
+        return data?.user?.id ? String(data.user.id) : undefined;
     }
 
-    function latestOpenSession() {
-        return [...sessions].reverse().find((session) => session.socket.readyState === WebSocket.OPEN);
+    function latestOpenSession(accountId) {
+        return [...sessions]
+            .reverse()
+            .find(
+                (session) =>
+                    session.socket.readyState === WebSocket.OPEN &&
+                    (!accountId || session.accountId === accountId),
+            );
     }
 
-    function currentSession() {
+    function currentSession(accountId) {
+        if (accountId) return latestOpenSession(accountId);
         if (!active || active.socket.readyState !== WebSocket.OPEN || !sessions.has(active)) {
             active = latestOpenSession();
         }
         return active;
     }
 
-    async function authenticatedCurrentSession() {
+    async function authenticatedCurrentSession(accountId) {
         for (let attempt = 0; attempt < 3; attempt++) {
-            const session = currentSession();
+            const session = currentSession(accountId);
             if (!session) {
                 throw Object.assign(new Error("Open the app with ?bridge=remote and sign in first."), {
                     code: "BROWSER_NOT_CONNECTED",
                 });
             }
 
-            const authenticated = await authenticate(session.token);
-            if (currentSession() !== session) continue;
-            if (!authenticated) {
+            const authenticatedId = await authenticate(session.token);
+            if (currentSession(accountId) !== session) continue;
+            if (!authenticatedId || (accountId && authenticatedId !== accountId)) {
                 closeSession(session, 4003, "Browser authentication expired");
                 continue;
             }
@@ -258,7 +264,13 @@ function createBrowserBridge(config, fetchImpl, log) {
     }
 
     function accept(socket) {
-        const session = { socket, token: undefined, tools: new Map(), authenticated: false };
+        const session = {
+            socket,
+            token: undefined,
+            accountId: undefined,
+            tools: new Map(),
+            authenticated: false,
+        };
         let receivedHello = false;
         socket.on("message", async (raw) => {
             if (raw.length > MAX_BROWSER_MESSAGE_BYTES)
@@ -275,8 +287,8 @@ function createBrowserBridge(config, fetchImpl, log) {
                 if (message?.type !== "hello" || message.protocol !== 1) {
                     return closeSession(session, 4003, "Unsupported bridge protocol");
                 }
-                const isAuthenticated = await authenticate(message.authToken);
-                if (!isAuthenticated || socket.readyState !== WebSocket.OPEN) {
+                const accountId = await authenticate(message.authToken);
+                if (!accountId || socket.readyState !== WebSocket.OPEN) {
                     return closeSession(session, 4003, "A valid signed-in browser session is required");
                 }
                 if (!Array.isArray(message.tools) || message.tools.length > MAX_BROWSER_TOOLS) {
@@ -284,6 +296,7 @@ function createBrowserBridge(config, fetchImpl, log) {
                 }
                 const tools = message.tools.filter(validToolDescriptor);
                 session.token = message.authToken;
+                session.accountId = accountId;
                 session.tools = new Map(tools.map((tool) => [tool.name, tool]));
                 session.authenticated = true;
                 sessions.add(session);
@@ -309,20 +322,20 @@ function createBrowserBridge(config, fetchImpl, log) {
 
     return {
         accept,
-        hasConnectedBrowser() {
-            const session = currentSession();
+        hasConnectedBrowser(accountId) {
+            const session = currentSession(accountId);
             return Boolean(session?.authenticated);
         },
-        listTools() {
-            const session = currentSession();
+        listTools(accountId) {
+            const session = currentSession(accountId);
             return session?.authenticated ? [...session.tools.values()] : [];
         },
-        getTool(name) {
-            const session = currentSession();
+        getTool(name, accountId) {
+            const session = currentSession(accountId);
             return session?.authenticated ? session.tools.get(name) : undefined;
         },
-        async call(name, args) {
-            const session = await authenticatedCurrentSession();
+        async call(name, args, accountId) {
+            const session = await authenticatedCurrentSession(accountId);
 
             const id = randomUUID();
             return new Promise((resolve, reject) => {

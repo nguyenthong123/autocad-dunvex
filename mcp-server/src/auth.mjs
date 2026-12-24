@@ -31,6 +31,11 @@ export function loadConfig(env = process.env) {
     }
 
     const authUrl = env.MCP_AUTH_URL ?? "http://storage-api:3000/api/auth/me";
+    const linkVerifyUrl = env.MCP_LINK_VERIFY_URL ?? "http://storage-api:3000/api/mcp-links/verify";
+    const parsedVerifyUrl = new URL(linkVerifyUrl);
+    if (parsedVerifyUrl.protocol !== "http:" && parsedVerifyUrl.protocol !== "https:") {
+        throw new Error("MCP_LINK_VERIFY_URL must use HTTP or HTTPS");
+    }
     const parsedAuthUrl = new URL(authUrl);
     if (parsedAuthUrl.protocol !== "http:" && parsedAuthUrl.protocol !== "https:") {
         throw new Error("MCP_AUTH_URL must use HTTP or HTTPS");
@@ -52,6 +57,7 @@ export function loadConfig(env = process.env) {
         writeKey,
         allowedOrigins: new Set(allowedOrigins),
         authUrl,
+        linkVerifyUrl,
         browserPath,
         sessionTimeoutMs,
         version: env.MCP_VERSION ?? "1.0.0",
@@ -65,6 +71,32 @@ export function resolveApiKey(header, config) {
     if (secureEqual(match[1], config.writeKey)) return "write";
     if (secureEqual(match[1], config.readKey)) return "read";
     return undefined;
+}
+
+/**
+ * Resolve an MCP caller: legacy global keys (any signed-in tab) or a
+ * per-account dvx_mcp_ link verified against Go/storage on every request,
+ * so revocation takes effect immediately. Never logs the token.
+ */
+export async function resolveMcpAuth(header, config, fetchImpl = fetch) {
+    const scope = resolveApiKey(header, config);
+    if (scope) return { scope, accountId: undefined };
+    if (typeof header !== "string") return undefined;
+    const match = /^Bearer ([^\s]+)$/i.exec(header);
+    if (!match?.[1].startsWith("dvx_mcp_")) return undefined;
+    let response;
+    try {
+        response = await fetchImpl(config.linkVerifyUrl, {
+            headers: { Authorization: `Bearer ${match[1]}` },
+            signal: AbortSignal.timeout(5000),
+        });
+    } catch {
+        return undefined;
+    }
+    if (!response.ok) return undefined;
+    const data = await response.json().catch(() => undefined);
+    if (!data?.accountId || (data.scope !== "read" && data.scope !== "write")) return undefined;
+    return { scope: data.scope, accountId: String(data.accountId) };
 }
 
 export function secureEqual(left, right) {

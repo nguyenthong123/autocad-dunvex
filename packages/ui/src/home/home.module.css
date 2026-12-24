@@ -32,12 +32,19 @@
             gap: 10px;
             padding: 4px 8px 28px;
 
-            & svg {
-                width: 32px;
-                height: 32px;
-                flex-shrink: 0;
-                color: var(--foreground-color);
-                fill: currentColor;
+            & .logoMark {
+                width: 36px;
+                height: 36px;
+                flex: 0 0 36px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 9px;
+                background: #f97316;
+                color: #fff;
+                font-size: 15px;
+                font-weight: 800;
+                letter-spacing: 0.5px;
             }
 
             & .logoText {
@@ -93,6 +100,8 @@
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 8px;
                 padding: 8px 12px;
                 border-radius: 8px;
                 background-color: var(--panel-background-color);
@@ -116,6 +125,18 @@
                         font-size: 11px;
                         color: var(--foreground-muted-color, #888);
                     }
+                }
+
+                & .profileBtn {
+                    background: var(--primary-color);
+                    border: 1px solid var(--primary-color);
+                    border-radius: 4px;
+                    padding: 4px 8px;
+                    font-size: 11px;
+                    font-weight: 600;
+                    color: #fff;
+                    cursor: pointer;
+                    white-space: nowrap;
                 }
 
                 & .logoutBtn {

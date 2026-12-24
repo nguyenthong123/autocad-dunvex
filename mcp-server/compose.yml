@@ -8,6 +8,7 @@ services:
       MCP_HOST: 0.0.0.0
       MCP_PORT: 17374
       MCP_AUTH_URL: http://storage-api:3000/api/auth/me
+      MCP_LINK_VERIFY_URL: http://storage-api:3000/api/mcp-links/verify
     expose:
       - "17374"
     networks:

@@ -16,6 +16,7 @@ import { createServer } from "node:http";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { handleLlmProxy } from "./llmProxy.mjs";
+import { handleProfileMcp, initProfileMcp, saveGoSession } from "./profileMcp.mjs";
 
 const PORT = Number(process.env.PORT ?? 3000);
 const DATA_DIR = path.resolve(process.env.DATA_DIR ?? "./data/storage");
@@ -111,6 +112,7 @@ async function goCadAuth(action, body) {
         .prepare(`INSERT INTO users (id, username, password_hash, store_name) VALUES (?, ?, ?, ?)
         ON CONFLICT(id) DO UPDATE SET username=excluded.username, store_name=excluded.store_name`)
         .run(data.user.id, data.user.username, "go-managed", data.user.storeName || data.user.username);
+    saveGoSession(authDb, data.user.id, data.token, JWT_SECRET);
     getUserDb(data.user.id);
     // Heartbeat so the Go admin CAD tab shows this connection (best effort).
     fetch(`${CAD_GO_AUTH_URL}/api/v1/cad/connections/heartbeat`, {
@@ -141,6 +143,7 @@ authDb.exec(`
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     );
 `);
+initProfileMcp(authDb);
 
 // --- Per-User SQLite Database Manager ---
 const userDbs = new Map();
@@ -518,6 +521,20 @@ export const server = createServer(async (req, res) => {
             sendJson(res, 200, {
                 user: { id: user.id, username: user.username, storeName: user.store_name },
             });
+            return;
+        }
+
+        // ================= PROFILE & MCP LINKS (TASK-45) =================
+        if (
+            await handleProfileMcp(req, res, pathname, {
+                authDb,
+                goUrl: CAD_GO_AUTH_URL,
+                secret: JWT_SECRET,
+                userId: extractStrictAuthUserId(req),
+                sendJson,
+                hashPassword,
+            })
+        ) {
             return;
         }
 

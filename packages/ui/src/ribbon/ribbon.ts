@@ -101,8 +101,8 @@ export class RibbonUI extends HTMLElement {
             { className: style.left },
             div(
                 { className: style.appIcon, onclick: () => PubSub.default.pub("displayHome", true) },
-                svg({ className: style.icon, icon: "icon-chili" }),
-                span({ id: "appName", textContent: `Chili3D - v${__APP_VERSION__}` }),
+                span({ className: style.logoMark, textContent: "DV" }),
+                span({ id: "appName", textContent: `Dunvex CAD - v${__APP_VERSION__}` }),
             ),
             div(
                 { className: style.ribbonTitlePanel },

@@ -1,18 +1,8 @@
 // Part of the Chili3d Project, under the AGPL-3.0 License.
 // See LICENSE file in the project root for full license information.
 
-import {
-    CAMERA_FLY_DURATION,
-    Constants,
-    I18n,
-    type I18nKeys,
-    type IApplication,
-    Localize,
-    ObservableCollection,
-    PubSub,
-    type RecentDocumentDTO,
-} from "@chili3d/core";
-import { a, button, collection, div, img, label, span, svg } from "@chili3d/element";
+import { type I18nKeys, type IApplication, Localize, ObservableCollection, PubSub } from "@chili3d/core";
+import { a, button, collection, div, label, span, svg } from "@chili3d/element";
 import {
     ensureAuthSession,
     getAuthUser,
@@ -20,6 +10,7 @@ import {
     showAuthDialog,
     wireAuthSessionInvalidHandler,
 } from "../auth/authDialog";
+import { showProfileDialog } from "../auth/profileDialog";
 import style from "./home.module.css";
 import { LanguageSelector } from "./languageSelector";
 import { Navigation3DSelector } from "./navigation3DSelector";
@@ -31,25 +22,6 @@ interface ApplicationCommand {
     icon: string;
     onclick: () => void;
 }
-
-interface VideoItem {
-    title: string;
-    thumbnail: string;
-    url: string;
-    date: string;
-}
-
-interface VideoSectionData {
-    items: VideoItem[];
-    moreUrl?: string;
-}
-
-interface VideoData {
-    recent: VideoSectionData;
-    cases: VideoSectionData;
-}
-
-let videoDataCache: VideoData | null = null;
 
 const applicationCommands = new ObservableCollection<ApplicationCommand>(
     {
@@ -70,54 +42,10 @@ export class Home extends HTMLElement {
         this.className = style.root;
     }
 
-    private hasOpen(documentId: string) {
-        for (const document of this.app.documents) {
-            if (document.id === documentId) return true;
-        }
-        return false;
-    }
-
-    private async getVideoData(): Promise<VideoData> {
-        if (videoDataCache) return videoDataCache;
-        try {
-            const response = await fetch("/videos.json");
-            videoDataCache = (await response.json()) as VideoData;
-            return videoDataCache;
-        } catch {
-            return { recent: { items: [] }, cases: { items: [] } };
-        }
-    }
-
-    private _documents?: ObservableCollection<RecentDocumentDTO>;
-
-    private async getDocuments() {
-        this._documents = new ObservableCollection(
-            ...(await this.app.storage.page(Constants.DBName, Constants.RecentTable, 0)),
-        );
-        return this._documents;
-    }
-
-    private async refreshDocuments() {
-        if (!this._documents) return;
-        try {
-            const newDocs = (await this.app.storage.page(
-                Constants.DBName,
-                Constants.RecentTable,
-                0,
-            )) as RecentDocumentDTO[];
-            this._documents.clear();
-            this._documents.push(...newDocs);
-        } catch (e) {
-            console.warn("Failed to refresh documents", e);
-        }
-    }
-
     async render() {
         wireAuthSessionInvalidHandler();
         await ensureAuthSession();
-        const documents = await this.getDocuments();
-        const videoData = await this.getVideoData();
-        this.append(this.leftSection(), this.rightSection(documents, videoData));
+        this.append(this.leftSection(), this.rightSection());
         this.app.mainWindow?.appendChild(this);
     }
 
@@ -142,6 +70,13 @@ export class Home extends HTMLElement {
                     ),
                     button(
                         {
+                            className: style.profileBtn ?? "profileBtn",
+                            onclick: () => showProfileDialog(),
+                        },
+                        span({ textContent: "Trang cá nhân" }),
+                    ),
+                    button(
+                        {
                             className: style.logoutBtn ?? "logoutBtn",
                             onclick: () => logout(),
                         },
@@ -153,7 +88,7 @@ export class Home extends HTMLElement {
                 const loginBtn = button(
                     {
                         className: style.authButton ?? "authButton",
-                        onclick: () => showAuthDialog(() => this.refreshDocuments()),
+                        onclick: () => showAuthDialog(),
                     },
                     span({ textContent: "👤 Đăng nhập / Đăng ký" }),
                 );
@@ -162,10 +97,7 @@ export class Home extends HTMLElement {
         };
 
         update();
-        PubSub.default.sub("authChanged", () => {
-            update();
-            this.refreshDocuments();
-        });
+        PubSub.default.sub("authChanged", () => update());
         return container;
     }
 
@@ -188,7 +120,7 @@ export class Home extends HTMLElement {
     private logoSection() {
         return div(
             { className: style.logo },
-            svg({ icon: "icon-chili" }),
+            span({ className: style.logoMark, textContent: "DV" }),
             div(
                 { className: style.logoText },
                 span({ className: style.wordmark, textContent: "DUNVEX CAD" }),
@@ -294,7 +226,7 @@ export class Home extends HTMLElement {
         );
     }
 
-    private rightSection(documents: ObservableCollection<RecentDocumentDTO>, videoData: VideoData) {
+    private rightSection() {
         return div(
             { className: style.right },
             div(
@@ -304,201 +236,7 @@ export class Home extends HTMLElement {
                     div({ className: style.welcome, textContent: new Localize("home.welcome") }),
                     div({ className: style.subtitle, textContent: new Localize("home.welcome.subtitle") }),
                 ),
-                div(
-                    { className: style.contentRow },
-                    div(
-                        { className: style.recentColumn },
-                        div({ className: style.sectionTitle, textContent: new Localize("home.recent") }),
-                        this.documentCollection(documents),
-                    ),
-                    this.videoColumn(videoData),
-                ),
             ),
-        );
-    }
-
-    private videoColumn(videoData: VideoData) {
-        const sections = (
-            [
-                ["home.videos.recent", videoData.recent],
-                ["home.videos.cases", videoData.cases],
-            ] as [I18nKeys, VideoSectionData][]
-        ).filter(([, data]) => data.items.length > 0);
-        if (sections.length === 0) return "";
-
-        return div(
-            { className: style.videoColumn },
-            div({ className: style.sectionTitle, textContent: new Localize("home.videos") }),
-            div(
-                { className: style.videoScroll },
-                ...sections.map(([key, data]) => this.videoSection(key, data)),
-            ),
-        );
-    }
-
-    private videoSectionHeader(titleKey: I18nKeys, data: VideoSectionData) {
-        return div(
-            { className: style.videoSectionHeader },
-            div({ className: style.sectionVideo, textContent: new Localize(titleKey) }),
-            data.moreUrl
-                ? a({
-                      className: style.moreLink,
-                      href: data.moreUrl,
-                      target: "_blank",
-                      rel: "noopener noreferrer",
-                      textContent: new Localize("home.videos.more"),
-                  })
-                : "",
-        );
-    }
-
-    private videoSection(titleKey: I18nKeys, data: VideoSectionData) {
-        return div(
-            { className: style.videoSection },
-            this.videoSectionHeader(titleKey, data),
-            div({ className: style.videos }, ...data.items.map((video) => this.videoCard(video))),
-        );
-    }
-
-    private createThumbnail(src: string, alt: string): HTMLImageElement {
-        const thumbnail = document.createElement("img");
-        thumbnail.className = style.videoImg;
-        thumbnail.alt = alt;
-        thumbnail.setAttribute("referrerpolicy", "no-referrer");
-        thumbnail.src = src;
-        return thumbnail;
-    }
-
-    private videoCard(video: VideoItem) {
-        return a(
-            {
-                className: style.video,
-                href: video.url,
-                target: "_blank",
-                rel: "noopener noreferrer",
-            },
-            div(
-                { className: style.videoThumbnail },
-                this.createThumbnail(video.thumbnail, video.title),
-                div({ className: style.playOverlay }),
-                div({ className: style.playIcon }),
-            ),
-            div(
-                { className: style.videoMeta },
-                span({ className: style.videoItemTitle, textContent: video.title }),
-                span({ className: style.videoDate, textContent: video.date }),
-            ),
-        );
-    }
-
-    private documentCollection(documents: ObservableCollection<RecentDocumentDTO>) {
-        if (documents.length === 0) {
-            return div({
-                className: style.empty,
-                textContent: new Localize("home.recent.empty"),
-            });
-        }
-        return collection({
-            className: style.documents,
-            sources: documents,
-            template: (item) => this.recentDocument(item, documents),
-        });
-    }
-
-    private recentDocument(item: RecentDocumentDTO, documents: ObservableCollection<RecentDocumentDTO>) {
-        return div(
-            {
-                className: style.document,
-                onclick: () => this.handleDocumentClick(item),
-            },
-            img({ className: style.img, src: item.image }),
-            this.documentDescription(item),
-            this.deleteIcon(item, documents),
-        );
-    }
-
-    private documentDescription(item: RecentDocumentDTO) {
-        return div(
-            { className: style.description },
-            span({ className: style.title, textContent: item.name }),
-            span({
-                className: style.date,
-                textContent: new Date(item.date).toLocaleDateString(),
-            }),
-        );
-    }
-
-    private deleteIcon(item: RecentDocumentDTO, documents: ObservableCollection<RecentDocumentDTO>) {
-        return svg({
-            className: style.delete,
-            icon: "icon-times",
-            onclick: async (e) => {
-                e.stopPropagation();
-                if (window.confirm(I18n.translate("prompt.deleteDocument{0}", item.name))) {
-                    await Promise.all([
-                        this.app.storage.delete(Constants.DBName, Constants.DocumentTable, item.id),
-                        this.app.storage.delete(Constants.DBName, Constants.RecentTable, item.id),
-                    ]);
-                    documents.remove(item);
-                }
-            },
-        });
-    }
-
-    private handleDocumentClick(item: RecentDocumentDTO) {
-        if (this.hasOpen(item.id)) {
-            const openDoc = Array.from(this.app.documents).find((d) => d.id === item.id);
-            const targetView = this.app.views.find(
-                (v) => v.document.id === item.id || v.document === openDoc,
-            );
-            if (targetView) {
-                this.app.activeView = targetView;
-                PubSub.default.pub("displayHome", false);
-                const doSync = () => {
-                    if (targetView.width > 1 && targetView.height > 1) {
-                        targetView.resize(targetView.width, targetView.height);
-                    }
-                    targetView.cameraController?.fitContent?.({ scope: "all", duration: 0 });
-                    targetView.update?.();
-                };
-                if (typeof requestAnimationFrame === "function") {
-                    requestAnimationFrame(doSync);
-                } else {
-                    doSync();
-                }
-                return;
-            }
-            if (openDoc) {
-                this.app.documents.delete(openDoc);
-            }
-        }
-
-        PubSub.default.pub(
-            "showPermanent",
-            async () => {
-                const document = await this.app.openDocument(item.id);
-                PubSub.default.pub("displayHome", false);
-                const activeView = document?.application.activeView;
-                if (activeView) {
-                    const doFit = () => {
-                        if (activeView.width > 1 && activeView.height > 1) {
-                            activeView.resize(activeView.width, activeView.height);
-                        }
-                        activeView.cameraController?.fitContent?.({
-                            scope: "all",
-                            duration: CAMERA_FLY_DURATION,
-                        });
-                        activeView.update?.();
-                    };
-                    if (typeof requestAnimationFrame === "function") {
-                        requestAnimationFrame(doFit);
-                    } else {
-                        doFit();
-                    }
-                }
-            },
-            "toast.excuting{0}",
-            I18n.translate("command.doc.open"),
         );
     }
 }
