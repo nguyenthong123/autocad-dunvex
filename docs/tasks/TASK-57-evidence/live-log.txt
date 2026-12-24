@@ -1,0 +1,18 @@
+TASK-57 live acceptance TASK-18 — 24/12/2026 dem
+Push dau: HEAD 6eedb1a6 origin/dev c277c429 cay sach -> git push origin dev EXIT:0 (c277c429..6eedb1a6), ls-remote origin/dev = 6eedb1a62098882f7b204790173b2113aff289b7.
+Live: health https://136.66.95.155.sslip.io/health 200, version.json codeShort 9b0106e2 (TASK-56), appVersion 0.8.0.
+Ban ve test rieng TASK57-tuong-lam-dong-phang (tai khoan test TASK51, Chrome headless CDP profile rieng, khong ghi token): tuong xam #dedede 3000x1200x370 length -370, 5 lam do #b60707 210x1100x5 length -5 mat truoc Y=0 trung mat tuong, 54 filler sau tuong, tong 61 node, Lam-1..5 cuoi cay (Lam-5 node cuoi). PUT doc/recent 200, recents co TASK57 dau danh sach.
+Click viewport that (CDP mouse, tam lam do do bang PIL tren screenshot: Lam5 713,515 Lam4 791,472 Lam3 857,435 Lam2 913,404 Lam1 962,377; tuong trong 752,445), ten node doc tu Properties input:
+- Lam-5 selected TASK57-Lam-5 scrollTop 0 -> 1204 (scrollHeight 1472 clientHeight 265, lam5Y 446 trong treeRect 199-468)
+- Lam-3 selected TASK57-Lam-3 scroll 1204 -> 1204
+- Lam-1 selected TASK57-Lam-1 scroll 1204 -> 1204
+- wall-empty selected TASK57-Tuong scroll 1204 -> 28
+- tree row Filler-03 (66,285) selected TASK57-Filler-03 scroll 28 -> 28 (khong nhay)
+- Lam-4 selected TASK57-Lam-4 scroll 28 -> 1180
+- desktop-light Lam-3 selected TASK57-Lam-3 scroll 0 -> 1156; wall-empty light selected TASK57-Tuong scroll 1156 -> 28
+Z-fighting: zoom wheel 6x tai tam Lam-3, crop 400x400 sang/toi tu xem anh: mat lam do dac, khong soc caro lan mau tuong (task57-zfight-crop-dark/light.png, zoom-dark/light.png).
+Hover: re chuot 280 buoc qua lai tuong/lam (duong 15 diem x5 buoc x4 vong, sleep 16ms/buoc), wall 9465ms, rAF 569 frame/9466ms = 60.1fps, maxGap 17ms; anh hover Lam-3 vien xanh bam dung lam, selected giu Lam-4, scrollTop giu 1180. Cach do: CDP Input.dispatchMouseEvent mouseMoved + requestAnimationFrame counter trong trang; cam giac chuot that tren may An CHUA KIEM.
+Desktop 1280x813 sang/toi: overflowX=false, badge "Dong bo agent: da cap nhat" rect top744 bottom777 left12 right196, command top789 bottom813, overlap=false, bg toi rgb(24,24,24) sang rgb(238,238,238), chu ro.
+Phone 390x844 sang/toi: labels 61, overflowX=false scrollWidth 390, badge top775 bottom808, command top820 bottom844, overlap=false, bg sang rgb(238,238,238) toi rgb(24,24,24); anh tuong/lam ro, khong soc caro. Phone khong chuot: click/hover chi desktop; dien thoai/Safari that CHUA KIEM.
+Loi that: khong phat hien -> khong sua code, khong deploy. Khong dung ban ve/link that, khong xoa Du an 2/3, khong server Go, khong lo token/mat khau.
+Chi tiet: live-log-part2.txt (click ten node), live-log-phone.txt + live-log-phone-light.txt (phone; lan phone-light dau theme chua ap do app khoi phuc doc truc tiep, da lam lai qua Home dat theme sang dung).

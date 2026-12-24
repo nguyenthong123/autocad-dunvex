@@ -1,0 +1,9 @@
+after reload labels 0 themeAttr dark
+home text has recents true hasDoc true
+screenshot docs/tasks/TASK-57-evidence/task57-phone390-home.png
+theme set light attr light bodyBg rgb(238, 238, 238)
+clickDoc 1
+labels 61 themeAttr light
+LAYOUT phone390-light {"innerWidth":390,"innerHeight":844,"overflowX":false,"scrollWidth":390,"bodyBg":"rgb(238, 238, 238)","badge":{"text":"Đồng bộ agent: đã cập nhật","rect":{"top":775,"bottom":808,"left":12,"right":196,"width":184}},"commandRect":{"top":820,"bottom":844,"left":8,"right":356,"width":348},"overlap":false}
+screenshot docs/tasks/TASK-57-evidence/task57-phone390-light.png
+TASK57_PHONE_LIGHT_DONE

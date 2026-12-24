@@ -1,0 +1,23 @@
+desktop-dark themeSelect dark
+desktop-dark themeAttr dark state {"labels":61,"scrollTop":0,"scrollHeight":1472,"clientHeight":265,"selectedName":null}
+LAYOUT desktop-dark {"innerWidth":1280,"innerHeight":813,"overflowX":false,"bodyBg":"rgb(24, 24, 24)","badge":{"text":"Đồng bộ agent: đã cập nhật","rect":{"top":744,"bottom":777,"left":12,"right":196,"width":184}},"commandRect":{"top":789,"bottom":813,"left":8,"right":356,"width":348},"overlap":false}
+CLICK desktop-dark viewport Lam-5 713 515 selected TASK57-Lam-5 scroll 0 -> 1204
+CLICK desktop-dark viewport Lam-3 857 435 selected TASK57-Lam-3 scroll 1204 -> 1204
+CLICK desktop-dark viewport Lam-1 962 377 selected TASK57-Lam-1 scroll 1204 -> 1204
+CLICK desktop-dark viewport wall-empty 752 445 selected TASK57-Tuong scroll 1204 -> 28
+CLICK desktop-dark tree row Filler-03 66 285 selected TASK57-Filler-03 scroll 28 -> 28
+CLICK desktop-dark viewport Lam-4 791 472 selected TASK57-Lam-4 scroll 28 -> 1180
+screenshot docs/tasks/TASK-57-evidence/task57-click-lam4.png
+desktop-light themeSelect light
+desktop-light themeAttr light state {"labels":61,"scrollTop":0,"scrollHeight":1472,"clientHeight":265,"selectedName":null}
+LAYOUT desktop-light {"innerWidth":1280,"innerHeight":813,"overflowX":false,"bodyBg":"rgb(238, 238, 238)","badge":{"text":"Đồng bộ agent: đã cập nhật","rect":{"top":744,"bottom":777,"left":12,"right":196,"width":184}},"commandRect":{"top":789,"bottom":813,"left":8,"right":356,"width":348},"overlap":false}
+screenshot docs/tasks/TASK-57-evidence/task57-desktop-light.png
+CLICK desktop-light viewport Lam-3 light 857 435 selected TASK57-Lam-3 scroll 0 -> 1156
+CLICK desktop-light viewport wall-empty light 752 445 selected TASK57-Tuong scroll 1156 -> 28
+screenshot docs/tasks/TASK-57-evidence/task57-zfight-zoom-light.png
+screenshot docs/tasks/TASK-57-evidence/task57-zfight-crop-light.png
+phone390-light themeSelect light
+ERROR phone390-light timeout tree
+phone390-dark themeSelect dark
+ERROR phone390-dark timeout tree
+TASK57_LIVE2_DONE

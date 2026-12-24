@@ -151,3 +151,7 @@ Nguyên tắc bắt buộc từ nay:
 - Muse quản lý kiểm chéo TASK-56 ĐẠT: diff 9b0106e2 đúng BOM CSS+test, chạy lại rstest bom 6/6, dist version 9b0106e2, tự xem evidence Home/cây/BOM desktop + phone390 sáng/tối khớp live-log (BOM 8/9.00m/4.25m², phone hộp trong màn overflowX=false overlap=false). Đóng TASK-56 DONE.
 - TASK-17 giữ WAITING_REVIEW: Array thật/kéo-thả cây/cây panel phone/Safari thật CHƯA KIỂM. TASK-46 vẫn WAITING_REVIEW.
 - Giao TASK-57 nghiệm thu live TASK-18 trên bản vẽ test (click chi tiết nhỏ đồng phẳng trên mặt tường lớn, z-fighting bằng mắt, cây không nhảy khi chọn, hover không lag đo được), duyệt [TASK57-APPROVE-20261224-2215], dừng CHỜ REVIEW; không cần key/bản vẽ thật, không tự mở giai đoạn 1.
+
+## Cập nhật TASK-57 (24/12/2026 đêm) — WAITING_REVIEW
+- Nghiệm thu live TASK-18 trên bản vẽ test (tường 3000x1200x370, 5 lam 210x1100x5 đồng phẳng, 61 node): click đúng lam/tường, cây không nhảy (scrollTop ghi số thật), z-fighting sáng/tối không sọc, hover 60,1fps, desktop/phone sáng/tối không tràn/chồng, test 281/281, không lỗi thật nên không sửa code/deploy. Evidence docs/tasks/TASK-57-evidence/.
+- CHƯA KIỂM điện thoại/Safari thật + chuột thật + bản vẽ thật; TASK-18/57 WAITING_REVIEW chờ kiểm chéo, không tự mở giai đoạn 1.

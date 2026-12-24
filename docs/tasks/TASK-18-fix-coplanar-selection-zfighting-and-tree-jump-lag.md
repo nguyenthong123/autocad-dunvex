@@ -139,3 +139,9 @@
 - Full suite lần 1: rstest 624 file pass / 1 file FAIL `mcp-server/test/server.test.mjs` (No tests found — rstest nhặt file node:test), 10.417 test pass / 1 skipped. File MCP chạy đúng runner `node --test` pass 13/13. Đã sửa tối thiểu: `rstest.config.ts` exclude thêm `mcp-server/**` (như `server/**`) và `package.json` thêm file MCP vào lệnh `node --test` của `npm test` để không mất coverage. Chạy lại full sau sửa: rstest 624 file pass / 1 skipped, 10.417 test pass / 1 skipped; node --test server+MCP 48/48 pass; `npm run test` exit 0.
 - Biome check (không --write) trên ai/app-commands/ui-project/three/server: exit 0, 224 warnings + 893 infos có sẵn, không tự sửa hàng loạt.
 - Trạng thái giữ `[?] WAITING_REVIEW`, không chuyển DONE, chưa commit/push/deploy trong lượt này.
+
+## BÀN GIAO BỔ SUNG TASK-57 24/12/2026 đêm — nghiệm thu live bản vẽ test (CHỜ REVIEW, không tự đóng)
+- Cảnh dựng đúng lỗi gốc: tường xám 3000x1200x370 length -370, 5 lam đỏ mỏng 210x1100x5 length -5 mặt trước trùng mặt tường, 61 node lam đích cuối cây, live version 9b0106e2 health 200.
+- Click viewport thật chọn đúng Lam-5/Lam-3/Lam-1/Lam-4 (Properties ghi đúng tên, không dính tường), điểm tường trống chọn đúng TASK57-Tuong; cây scrollTop: Lam-5 0->1204 tới dòng cuối một lần, Lam-3/Lam-1 giữ 1204, tường 1204->28, click dòng cây Filler-03 giữ 28 không nhảy, Lam-4 28->1180.
+- Z-fighting zoom gần crop sáng/tối tự xem: mặt lam đỏ đặc, không sọc caro. Hover 280 bước rAF 60,1fps maxGap 17ms highlight bám đúng. Desktop1280/phone390 sáng/tối overflowX=false badge/Command không chồng. Test liên quan 281/281 PASS. Evidence docs/tasks/TASK-57-evidence/.
+- Không lỗi thật nên không sửa code/deploy. CHƯA KIỂM: điện thoại/Safari thật, chuột thật máy An, bản vẽ thật Prism12/Prism3. TASK-18 giữ `[?] WAITING_REVIEW` chờ muse quản lý kiểm chéo.

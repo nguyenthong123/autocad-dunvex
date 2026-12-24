@@ -1,0 +1,15 @@
+phone390-light home hasDoc false innerWidth 390
+phone390-light theme  dark
+phone390-light clickDoc 1
+phone390-light hasTuong false hasLam5 false
+phone390-light labels 61
+phone390-light LAYOUT {"innerWidth":390,"innerHeight":844,"overflowX":false,"scrollWidth":390,"bodyBg":"rgb(24, 24, 24)","badge":{"text":"Đồng bộ agent: đã cập nhật","rect":{"top":775,"bottom":808,"left":12,"right":196,"width":184}},"commandRect":{"top":820,"bottom":844,"left":8,"right":356,"width":348},"overlap":false}
+screenshot docs/tasks/TASK-57-evidence/task57-phone390-light.png
+phone390-dark home hasDoc true innerWidth 390
+phone390-dark theme dark dark
+phone390-dark clickDoc 1
+phone390-dark hasTuong false hasLam5 false
+phone390-dark labels 61
+phone390-dark LAYOUT {"innerWidth":390,"innerHeight":844,"overflowX":false,"scrollWidth":390,"bodyBg":"rgb(24, 24, 24)","badge":{"text":"Đồng bộ agent: đã cập nhật","rect":{"top":775,"bottom":808,"left":12,"right":196,"width":184}},"commandRect":{"top":820,"bottom":844,"left":8,"right":356,"width":348},"overlap":false}
+screenshot docs/tasks/TASK-57-evidence/task57-phone390-dark.png
+TASK57_PHONE_DONE

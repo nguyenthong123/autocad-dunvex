@@ -130,3 +130,7 @@ packages/web ──> packages/builder ──> packages/app ───────
 ## Cập nhật TASK-56 DONE + giao TASK-57 (24/12/2026 đêm)
 - Kiểm chéo TASK-56 ĐẠT, đóng DONE (chi tiết cuối phiếu TASK-56). TASK-17 giữ WAITING_REVIEW nợ Array thật/kéo cây/cây phone/Safari.
 - Giao TASK-57 nghiệm thu live TASK-18 bản vẽ test, duyệt [TASK57-APPROVE-20261224-2215], CHỜ REVIEW.
+
+## Cập nhật TASK-57 (24/12/2026 đêm) — WAITING_REVIEW
+- Nghiệm thu live TASK-18 bản vẽ test 61 node tường xám + 5 lam đỏ mỏng đồng phẳng cuối cây: click viewport đúng Lam-5/3/1/4 + tường trống đúng Tuong, cây scrollTop Lam-5 0->1204/Lam-3+Lam-1 giữ 1204/tường ->28/click dòng cây giữ 28/Lam-4 ->1180, z-fighting crop sáng/tối không sọc caro, hover 280 bước 60,1fps maxGap 17ms, desktop1280/phone390 sáng/tối overflowX=false overlap=false, test liên quan 281/281. Không lỗi thật, không sửa code/deploy. Evidence docs/tasks/TASK-57-evidence/.
+- CHƯA KIỂM: điện thoại/Safari thật, chuột thật máy An, bản vẽ thật Prism12/Prism3. TASK-18 + TASK-57 giữ WAITING_REVIEW chờ muse quản lý kiểm chéo.
