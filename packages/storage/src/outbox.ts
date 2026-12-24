@@ -317,6 +317,16 @@ export class OutboxManager {
                 const res = await this._sendFn(item);
                 if (res.ok) {
                     await this.dequeue(item.database, item.table, item.scopedId);
+                } else if (res.status === 413) {
+                    // TASK-45 dot 2: payload too large will never fit on
+                    // retry — park it like a conflict instead of looping
+                    // the whole drawing through backoff forever.
+                    item.conflict = true;
+                    item.lastError = "PAYLOAD_TOO_LARGE";
+                    hasConflict = true;
+                    if (this._fallback) {
+                        await this._fallback.put(item.database, "_outbox", item.id, item).catch(() => {});
+                    }
                 } else if (res.status === 409) {
                     item.conflict = true;
                     item.lastError = res.error || "Conflict";

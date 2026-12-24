@@ -15,6 +15,7 @@ import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
+import { createGunzip } from "node:zlib";
 import { handleLlmProxy } from "./llmProxy.mjs";
 import { handleProfileMcp, initProfileMcp, saveGoSession } from "./profileMcp.mjs";
 
@@ -291,17 +292,42 @@ export const STORAGE_MAX_BODY_BYTES = Number.parseInt(
     10,
 );
 
+// TASK-45 dot 2: gzip upload. Wire cap stays maxBytes; decompressed cap
+// guards zip bombs while letting a 50k-entity drawing (~17MB JSON, ~1MB
+// gzip in the dot-1 benchmark) through.
+export const STORAGE_MAX_DECOMPRESSED_BYTES = 64 * 1024 * 1024;
+
 export async function readBody(req, maxBytes = STORAGE_MAX_BODY_BYTES) {
+    const isGzip = /gzip/i.test(req.headers?.["content-encoding"] ?? "");
+    const source = isGzip ? req.pipe(createGunzip()) : req;
+    const limit = isGzip ? STORAGE_MAX_DECOMPRESSED_BYTES : maxBytes;
     const chunks = [];
     let totalBytes = 0;
-    for await (const chunk of req) {
-        totalBytes += chunk.length;
-        if (totalBytes > maxBytes) {
-            const err = new Error("PAYLOAD_TOO_LARGE");
-            err.statusCode = 413;
-            throw err;
+    let wireBytes = 0;
+    if (isGzip) {
+        req.on("data", (chunk) => {
+            wireBytes += chunk.length;
+            if (wireBytes > maxBytes) req.destroy();
+        });
+    }
+    try {
+        for await (const chunk of source) {
+            totalBytes += chunk.length;
+            if (totalBytes > limit) {
+                const err = new Error("PAYLOAD_TOO_LARGE");
+                err.statusCode = 413;
+                throw err;
+            }
+            chunks.push(chunk);
         }
-        chunks.push(chunk);
+    } catch (err) {
+        if (err?.statusCode === 413) throw err;
+        if (isGzip && wireBytes > maxBytes) {
+            const tooLarge = new Error("PAYLOAD_TOO_LARGE");
+            tooLarge.statusCode = 413;
+            throw tooLarge;
+        }
+        throw err;
     }
     return Buffer.concat(chunks).toString("utf8");
 }

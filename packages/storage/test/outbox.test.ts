@@ -176,4 +176,31 @@ describe("OutboxManager", () => {
 
         session2Outbox.dispose();
     });
+
+    test("TASK-45 dot 2: 413 parks item, no retry loop", async () => {
+        let sends = 0;
+        const outbox = new OutboxManager({
+            sendFn: async () => {
+                sends++;
+                return { ok: false, status: 413, error: "HTTP 413" };
+            },
+        });
+        await outbox.enqueue({
+            id: `${DB}:${TABLE}:doc-big`,
+            database: DB,
+            table: TABLE,
+            recordId: "doc-big",
+            scopedId: "doc-big",
+            ownerUserId: null,
+            value: { id: "doc-big" },
+            updatedAt: Date.now(),
+            attempts: 0,
+        });
+        expect(sends).toBe(1);
+        expect(outbox.getItem(`${DB}:${TABLE}:doc-big`)?.conflict).toBe(true);
+        expect(outbox.getItem(`${DB}:${TABLE}:doc-big`)?.lastError).toBe("PAYLOAD_TOO_LARGE");
+        await outbox.processQueue();
+        expect(sends).toBe(1);
+        outbox.dispose();
+    });
 });

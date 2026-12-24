@@ -240,11 +240,21 @@ export class ApiCloudStorage implements IStorage {
                 ...item.value,
                 ...(item.baseVersion !== undefined ? { baseVersion: item.baseVersion } : {}),
             };
-            const response = await fetch(url, {
-                method: "PUT",
-                headers: this.headersFor(sent.token),
-                body: JSON.stringify(payload),
-            });
+            const json = JSON.stringify(payload);
+            const headers = this.headersFor(sent.token);
+            let body: BodyInit = json;
+            // TASK-45 dot 2: gzip large drawings (50k entities ~17MB JSON
+            // -> ~1MB gzip, dot-1 benchmark) so they fit the 10MB PUT cap.
+            if (json.length > 64 * 1024 && typeof CompressionStream !== "undefined") {
+                try {
+                    const stream = new Blob([json]).stream().pipeThrough(new CompressionStream("gzip"));
+                    body = await new Response(stream).arrayBuffer();
+                    headers["Content-Encoding"] = "gzip";
+                } catch {
+                    body = json;
+                }
+            }
+            const response = await fetch(url, { method: "PUT", headers, body });
             if (response.ok) {
                 const resData = await response.json().catch(() => ({}));
                 // Upload used the frozen token; only refresh the live session's version map if unchanged.
