@@ -320,6 +320,8 @@
    count/confirm/cancel bar full-width under them. Desktop keeps the one row. */
 @media (max-width: 640px) {
     .panel {
+        /* Below the viewport's own label row, which the panel used to sit on top of. */
+        top: 30px;
         max-width: calc(100% - 16px);
     }
 
