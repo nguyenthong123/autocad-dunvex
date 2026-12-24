@@ -387,4 +387,71 @@ describe("Document Autosave & Revision Tracking", () => {
         expect((savedDocs[savedDocs.length - 1] as any).isClosing).toBe(true);
         reopenedDoc?.dispose();
     });
+
+    // TASK-66: a node created and reloaded within seconds was lost because
+    // autosave only ran every 60s. These use real timers and the real
+    // Document/storage path; on the old code no save lands in the window.
+    const waitFor = async (cond: () => boolean, timeoutMs = 4000) => {
+        const t0 = Date.now();
+        while (!cond() && Date.now() - t0 < timeoutMs) {
+            await new Promise((r) => setTimeout(r, 50));
+        }
+        return cond();
+    };
+
+    test("TASK-66: dirty edit autosaves within a short window without manual save", async () => {
+        const dummy = { val: 0 };
+        dummy.val = 1;
+        Transaction.add(document, new PropertyHistoryRecord(dummy, "val", 0, 1));
+        expect(document.isDirty()).toBe(true);
+        const t0 = Date.now();
+        expect(await waitFor(() => savedDocs.length === 1)).toBe(true);
+        expect(Date.now() - t0).toBeLessThan(4000);
+        expect(document.isDirty()).toBe(false);
+    });
+
+    test("TASK-66: no dirty change means no autosave write", async () => {
+        await new Promise((r) => setTimeout(r, 1600));
+        expect(savedDocs.length).toBe(0);
+        // Edit then undo back to the saved state before the debounce fires.
+        const dummy = { val: 0 };
+        dummy.val = 1;
+        Transaction.add(document, new PropertyHistoryRecord(dummy, "val", 0, 1));
+        document.history.undo();
+        expect(document.isDirty()).toBe(false);
+        await new Promise((r) => setTimeout(r, 1600));
+        expect(savedDocs.length).toBe(0);
+    });
+
+    test("TASK-66: burst of edits coalesces into one autosave", async () => {
+        const dummy = { val: 0 };
+        for (let i = 1; i <= 3; i++) {
+            dummy.val = i;
+            Transaction.add(document, new PropertyHistoryRecord(dummy, "val", i - 1, i));
+            await new Promise((r) => setTimeout(r, 300));
+        }
+        expect(await waitFor(() => savedDocs.length >= 1)).toBe(true);
+        await new Promise((r) => setTimeout(r, 1200));
+        expect(savedDocs.length).toBe(1);
+        expect(document.isDirty()).toBe(false);
+    });
+
+    test("TASK-66: autosave failure is surfaced, document stays dirty", async () => {
+        let errorReported: string | undefined;
+        PubSub.default.sub("displayError", (msg: string) => {
+            errorReported = msg;
+        });
+        mockApp.storage.put = async (_db, table) => {
+            if (table === Constants.DocumentTable) {
+                throw new Error("TASK66 quota boom");
+            }
+            return true;
+        };
+        const dummy = { val: 0 };
+        dummy.val = 1;
+        Transaction.add(document, new PropertyHistoryRecord(dummy, "val", 0, 1));
+        expect(await waitFor(() => errorReported !== undefined)).toBe(true);
+        expect(errorReported).toContain("TASK66 quota boom");
+        expect(document.isDirty()).toBe(true);
+    });
 });

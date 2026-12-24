@@ -31,6 +31,15 @@ import {
 import { Picker } from "./picker";
 import { SelectionManager } from "./selectionManager";
 
+// TASK-66: autosave must land well inside the window where a user/agent can
+// reload or close the tab. Poll the history revision cheaply, then debounce
+// a short quiet period (coalescing bursts) with a hard max-wait so continuous
+// editing still saves. The old fixed 60s interval lost nodes created and
+// reloaded within seconds, and the async pagehide save could not finish.
+const AUTOSAVE_POLL_MS = 200;
+const AUTOSAVE_DEBOUNCE_MS = 600;
+const AUTOSAVE_MAX_WAIT_MS = 4000;
+
 let persistenceRequested = false;
 async function requestStoragePersistence(): Promise<void> {
     if (persistenceRequested) return;
@@ -80,7 +89,10 @@ export class Document extends Observable implements IDocument {
         reject: (err: unknown) => void;
         isClosing: boolean;
     }> = [];
-    private _autoSaveTimer?: ReturnType<typeof setTimeout>;
+    private _autoSaveTimer?: ReturnType<typeof setInterval>;
+    private _autoSaveDebounceTimer?: ReturnType<typeof setTimeout>;
+    private _autoSaveFirstDirtyAt?: number;
+    private _lastSeenHistoryRevision = 0;
 
     get isClosingInProgress(): boolean {
         return this._isClosingInProgress;
@@ -142,17 +154,58 @@ export class Document extends Observable implements IDocument {
         });
         application.documents.add(this);
 
+        this._lastSeenHistoryRevision = this.history.revision;
         if (typeof setInterval !== "undefined") {
-            this._autoSaveTimer = setInterval(async () => {
-                if (!this.isDisposed && this.isDirty()) {
-                    try {
-                        await this.save();
-                        Logger.info(`Auto-saved document: ${this.name}`);
-                    } catch (e) {
-                        Logger.warn("Auto-save failed", e);
-                    }
-                }
-            }, 60000);
+            this._autoSaveTimer = setInterval(() => this.pollAutoSave(), AUTOSAVE_POLL_MS);
+        }
+    }
+
+    private pollAutoSave(): void {
+        if (this.isDisposed || this.history.disabled) return;
+        const revision = this.history.revision;
+        if (revision === this._lastSeenHistoryRevision) return;
+        this._lastSeenHistoryRevision = revision;
+        if (this.isDirty()) {
+            this.scheduleAutoSave();
+        } else {
+            // Undone back to the saved state: nothing to persist.
+            this.cancelScheduledAutoSave();
+        }
+    }
+
+    private scheduleAutoSave(): void {
+        const now = Date.now();
+        if (this._autoSaveFirstDirtyAt === undefined) {
+            this._autoSaveFirstDirtyAt = now;
+        }
+        if (this._autoSaveDebounceTimer) {
+            clearTimeout(this._autoSaveDebounceTimer);
+        }
+        const maxWaitRemaining = this._autoSaveFirstDirtyAt + AUTOSAVE_MAX_WAIT_MS - now;
+        const delay = Math.max(0, Math.min(AUTOSAVE_DEBOUNCE_MS, maxWaitRemaining));
+        this._autoSaveDebounceTimer = setTimeout(() => {
+            this._autoSaveDebounceTimer = undefined;
+            this._autoSaveFirstDirtyAt = undefined;
+            void this.flushAutoSave();
+        }, delay);
+    }
+
+    private cancelScheduledAutoSave(): void {
+        if (this._autoSaveDebounceTimer) {
+            clearTimeout(this._autoSaveDebounceTimer);
+            this._autoSaveDebounceTimer = undefined;
+        }
+        this._autoSaveFirstDirtyAt = undefined;
+    }
+
+    private async flushAutoSave(): Promise<void> {
+        if (this.isDisposed || !this.isDirty()) return;
+        try {
+            await this.save();
+            Logger.info(`Auto-saved document: ${this.name}`);
+        } catch (e) {
+            Logger.warn("Auto-save failed", e);
+            PubSub.default.pub("displayError", I18n.translate("toast.document.saveFailed{0}", errorText(e)));
         }
     }
 
@@ -203,6 +256,7 @@ export class Document extends Observable implements IDocument {
             clearInterval(this._autoSaveTimer);
             this._autoSaveTimer = undefined;
         }
+        this.cancelScheduledAutoSave();
 
         this.modelManager.dispose();
         this.visual.dispose();
@@ -271,7 +325,9 @@ export class Document extends Observable implements IDocument {
     }
 
     private async executeSavePass(isClosing: boolean): Promise<void> {
-        await requestStoragePersistence();
+        // TASK-66: do not block the write on the persistence prompt/grant;
+        // on pagehide every await before serialize+put risks losing the save.
+        void requestStoragePersistence();
         const snapshotUndoTop = this.history.undoTop();
         const snapshotEvictedCount = this.history.evictedCount;
         const snapshotRevision = this.history.revision;
