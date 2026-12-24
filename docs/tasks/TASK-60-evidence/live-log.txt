@@ -1,0 +1,306 @@
+HOME {"inner":"1280x813","text":"DV\nDV\nDUNVEX CAD\nv0.8.0\n👤 TASK51 Test\ntask51testmy1igrs7 · id 62ebd51b…\nTrang cá nhân\nĐăng xuất\nTạo bản vẽ mới\nMở bản vẽ\nNgôn ngữ\nEnglish\nPortuguês - Brasil\nРусский\nTiếng Việt\n简体中文\nGiao diện\nSáng\nTối\nTheo hệ thống\nKiểu điều hướng 3D\nChili3d\nAutoCAD\nRevit\nBlender\nCreo\nSolidworks\nChế độ xoay vùng nhìn\nBàn xoay (Turntable)\nTự do (Trackball)\nGitHub\nWechat\nChào mừng đến với Dunvex CAD\nNền tảng thiết kế kỹ thuật 2D/3D trực tuyến trên trình duyệt\nBẢN VẼ GẦN ĐÂY\nTASK60-array-test\n25/12/2026\nTASK58-bool"}
+CARD {"x":459.2734375,"y":365.875,"count":1}
+CLICK drawing-card 459 366
+HOME {"inner":"1280x813","text":"DV\nDV\nDUNVEX CAD\nv0.8.0\n👤 TASK51 Test\ntask51testmy1igrs7 · id 62ebd51b…\nTrang cá nhân\nĐăng xuất\nTạo bản vẽ mới\nMở bản vẽ\nNgôn ngữ\nEnglish\nPortuguês - Brasil\nРусский\nTiếng Việt\n简体中文\nGiao diện\nSáng\nTối\nTheo hệ thống\nKiểu điều hướng 3D\nChili3d\nAutoCAD\nRevit\nBlender\nCreo\nSolidworks\nChế độ xoay vùng nhìn\nBàn xoay (Turntable)\nTự do (Trackball)\nGitHub\nWechat\nChào mừng đến với Dunvex CAD\nNền tảng thiết kế kỹ thuật 2D/3D trực tuyến trên trình duyệt\nBẢN VẼ GẦN ĐÂY\nTASK60-array-test\n25/12/2026\nTASK58-bool"}
+CARD {"x":459.2734375,"y":365.875,"count":1}
+CLICK drawing-card 459 366
+DUMP opened {"inner":"1280x813","overflowX":false,"labels":[{"t":"TASK60-array-test","x":738,"y":15,"w":99,"h":14},{"t":"Mảng thẳng hàng (Rect Array)","x":0,"y":0,"w":0,"h":0},{"t":"Mảng sao chép (Array)","x":0,"y":0,"w":0,"h":0},{"t":"TASK60-array-test","x":50,"y":210,"w":270,"h":14},{"t":"TASK60-Lam","x":46,"y":234,"w":274,"h":14}],"inputs":[{"ph":"Nhập lệnh AutoCAD (VD: L, REC, C, TR, BOM, TK)...","val":"","type":"text","x":82,"y":790,"w":274,"h":22,"label":"COMMAND:\nDi chuyển vùng nhìn: Middle | Xoay vùng nhìn: Shift+Middle | Phóng to/Thu nhỏ: Cuộn chuột\n2D\nORTHO (F8)\nBắt điể"},{"ph":"","val":"on","type":"checkbox","x":717,"y":795,"w":12,"h":12,"label":"COMMAND:\nDi chuyển vùng nhìn: Middle | Xoay vùng nhìn: Shift+Middle | Phóng to/Thu nhỏ: Cuộn chuột\n2D\nORTHO (F8)\nBắt điể"},{"ph":"","val":"on","type":"checkbox","x":766,"y":795,"w":12,"h":12,"label":"COMMAND:\nDi chuyển vùng nhìn: Middle | Xoay vùng nhìn: Shift+Middle | Phóng to/Thu nhỏ: Cuộn chuột\n2D\nORTHO (F8)\nBắt điể"},{"ph":"","val":"on","type":"checkbox","x":865,"y":795,"w":12,"h":12,"label":"2D\nORTHO (F8)\nBắt điểm (OSNAP)\nDóng trục (OTRACK)"},{"ph":"","val":"on","type":"checkbox","x":1018,"y":795,"w":12,"h":12,"label":"COMMAND:\nDi chuyển vùng nhìn: Middle | Xoay vùng nhìn: Shift+Middle | Phóng to/Thu nhỏ: Cuộn chuột\n2D\nORTHO (F8)\nBắt điể"}],"panelText":null,"bodyTail":"DV\nDV\nDunvex CAD - v0.8.0\nCơ bảnMô hình 3DQuản lý\nTASK60-array-test\n👤 TASK51 Test\nĐăng xuất\nĐoạn thẳng (Line)\nHình chữ nhật (Rect)\nCung tròn (Arc)\nKhối hộp (Box)\nĐùn khối (Extrude)\nNối mặt cắt (Loft)\nQuét đường dẫn (Sweep)\nXoay tròn khối (Revolve)\nVẽ 2D (Draw)\nDi chuyển (Move)\nXoay (Rotate)\nĐối xứng (Mirror)\nSao chép mảng (Array)\nCắt xén (Trim)\nKéo dài (Extend)\nTạo vỏ (Shell)\nCắt tách (Split)\nMay nối mặt (Sew)\nĐơn giản hóa hình học\nBo góc (Fillet)\nVát mép (Chamfer)\nPhân rã (Explode)\nXóa đối tượng (Erase)\nXóa hình dạng\nXóa tính năng\nHiệu chỉnh (Modify)\nTo Wire\nTo Compound\nTo Face\nTo Shell\nTo Solid\nChuyển đổi\nGiao khối (Intersect)\nCắt khối (Subtract)\nHợp nhất khối (Union)\nPhép toán khối (Boolean)\nBật/Tắt mặt phẳng động\nThiết lập mặt phẳng\nCăn chỉnh theo mặt phẳng\nTheo mặt cắt\nMặt phẳng làm việc\nProjection\nTạo nhóm\nMặt cắt\nSong song (Offset)\nSao chép hình\nCông cụ\nĐo chiều dài\nĐo góc\nChọn đo\nThống kê vật tư (BOM)\nĐo lường\nKích thước thẳng (DimLinear)\nBán kính\nĐường kính\nGóc\nGhi chữ (Text)\nChú thích\nAlign Camera\nThao tác\nNhập bản vẽ (Import)\nXuất bản vẽ (Export)\nNhập / Xuất\nWechat\nKhác\nCây đối tượng bản vẽ\nTASK60-array-test\nTASK60-Lam\nBảng thuộc tính (Properties)\n[\nKhối đặc & Khung dây\n]\nCOMMAND:\nDi chuyển vùng nhìn: Middle | Xoay vùng nhìn: Shift+Middle | Phóng to/Thu nhỏ: Cuộn chuột\n2D\nORTHO (F8)\nBắt điểm (OSNAP)\nDóng trục (OTRACK)\nLỗi: 0\n● AI bridge\nĐồng bộ agent: đã cập nhật"}
+SHOT task60-probe-opened.png
+CLICK tree-lam 183 241
+DUMP selected {"inner":"1280x813","overflowX":false,"labels":[{"t":"TASK60-array-test","x":738,"y":15,"w":99,"h":14},{"t":"Mảng thẳng hàng (Rect Array)","x":0,"y":0,"w":0,"h":0},{"t":"Mảng sao chép (Array)","x":0,"y":0,"w":0,"h":0},{"t":"TASK60-array-test","x":50,"y":210,"w":270,"h":14},{"t":"TASK60-Lam","x":46,"y":234,"w":274,"h":14},{"t":"Lam do TASK60","x":99,"y":741,"w":224,"h":26}],"inputs":[{"ph":"","val":"TASK60-Lam","type":"text","x":100,"y":516,"w":240,"h":26,"label":"Tên đối tượng"},{"ph":"","val":"50.000000, 0.000000, 50.000000","type":"text","x":99,"y":587,"w":224,"h":26,"label":"Translation"},{"ph":"","val":"0.100000, 2.200000, 1.000000","type":"text","x":99,"y":622,"w":224,"h":26,"label":"Scale"},{"ph":"","val":"-90.000000, 0.000000, -180.000000","type":"text","x":99,"y":657,"w":224,"h":26,"label":"Rotation"},{"ph":"","val":"Solid","type":"text","x":111,"y":773,"w":212,"h":26,"label":"Loại hình học"},{"ph":"","val":"-5","type":"text","x":99,"y":805,"w":224,"h":26,"label":"Chiều dài"},{"ph":"Nhập lệnh AutoCAD (VD: L, REC, C, TR, BOM, TK)...","val":"","type":"text","x":82,"y":790,"w":274,"h":22,"label":"COMMAND:\nDi chuyển vùng nhìn: Middle | Xoay vùng nhìn: Shift+Middle | Phóng to/Thu nhỏ: Cuộn chuột\n2D\nORTHO (F8)\nBắt điể"},{"ph":"","val":"on","type":"checkbox","x":717,"y":795,"w":12,"h":12,"label":"COMMAND:\nDi chuyển vùng nhìn: Middle | Xoay vùng nhìn: Shift+Middle | Phóng to/Thu nhỏ: Cuộn chuột\n2D\nORTHO (F8)\nBắt điể"},{"ph":"","val":"on","type":"checkbox","x":766,"y":795,"w":12,"h":12,"label":"COMMAND:\nDi chuyển vùng nhìn: Middle | Xoay vùng nhìn: Shift+Middle | Phóng to/Thu nhỏ: Cuộn chuột\n2D\nORTHO (F8)\nBắt điể"},{"ph":"","val":"on","type":"checkbox","x":865,"y":795,"w":12,"h":12,"label":"2D\nORTHO (F8)\nBắt điểm (OSNAP)\nDóng trục (OTRACK)"},{"ph":"","val":"on","type":"checkbox","x":1018,"y":795,"w":12,"h":12,"label":"COMMAND:\nDi chuyển vùng nhìn: Middle | Xoay vùng nhìn: Shift+Middle | Phóng to/Thu nhỏ: Cuộn chuột\n2D\nORTHO (F8)\nBắt điể"}],"panelText":null,"bodyTail":"nvex CAD - v0.8.0\nCơ bảnMô hình 3DQuản lý\nTASK60-array-test\n👤 TASK51 Test\nĐăng xuất\nĐoạn thẳng (Line)\nHình chữ nhật (Rect)\nCung tròn (Arc)\nKhối hộp (Box)\nĐùn khối (Extrude)\nNối mặt cắt (Loft)\nQuét đường dẫn (Sweep)\nXoay tròn khối (Revolve)\nVẽ 2D (Draw)\nDi chuyển (Move)\nXoay (Rotate)\nĐối xứng (Mirror)\nSao chép mảng (Array)\nCắt xén (Trim)\nKéo dài (Extend)\nTạo vỏ (Shell)\nCắt tách (Split)\nMay nối mặt (Sew)\nĐơn giản hóa hình học\nBo góc (Fillet)\nVát mép (Chamfer)\nPhân rã (Explode)\nXóa đối tượng (Erase)\nXóa hình dạng\nXóa tính năng\nHiệu chỉnh (Modify)\nTo Wire\nTo Compound\nTo Face\nTo Shell\nTo Solid\nChuyển đổi\nGiao khối (Intersect)\nCắt khối (Subtract)\nHợp nhất khối (Union)\nPhép toán khối (Boolean)\nBật/Tắt mặt phẳng động\nThiết lập mặt phẳng\nCăn chỉnh theo mặt phẳng\nTheo mặt cắt\nMặt phẳng làm việc\nProjection\nTạo nhóm\nMặt cắt\nSong song (Offset)\nSao chép hình\nCông cụ\nĐo chiều dài\nĐo góc\nChọn đo\nThống kê vật tư (BOM)\nĐo lường\nKích thước thẳng (DimLinear)\nBán kính\nĐường kính\nGóc\nGhi chữ (Text)\nChú thích\nAlign Camera\nThao tác\nNhập bản vẽ (Import)\nXuất bản vẽ (Export)\nNhập / Xuất\nWechat\nKhác\nCây đối tượng bản vẽ\nTASK60-array-test\nTASK60-Lam\nBảng thuộc tính (Properties)\nTên đối tượng\nMa trận biến đổi\nTranslation\nScale\nRotation\nPrism\nVật liệu\nLam do TASK60\nLoại hình học\nChiều dài\n[\nKhối đặc & Khung dây\n]\nCOMMAND:\nDi chuyển vùng nhìn: Middle | Xoay vùng nhìn: Shift+Middle | Phóng to/Thu nhỏ: Cuộn chuột\n2D\nORTHO (F8)\nBắt điểm (OSNAP)\nDóng trục (OTRACK)\nLỗi: 0\n● AI bridge\nĐồng bộ agent: đã cập nhật"}
+CLICK cmd 219 801
+DUMP array-panel {"inner":"1280x813","overflowX":false,"labels":[{"t":"TASK60-array-test","x":738,"y":15,"w":99,"h":14},{"t":"Mảng thẳng hàng (Rect Array)","x":0,"y":0,"w":0,"h":0},{"t":"Mảng sao chép (Array)","x":0,"y":0,"w":0,"h":0},{"t":"TASK60-array-test","x":50,"y":210,"w":270,"h":14},{"t":"TASK60-Lam","x":46,"y":234,"w":274,"h":14}],"inputs":[{"ph":"Nhập lệnh AutoCAD (VD: L, REC, C, TR, BOM, TK)...","val":"","type":"text","x":82,"y":790,"w":274,"h":22,"label":"COMMAND:\nChọn tâm đường tròn, nhấn phím ESC để hủy\n2D\nORTHO (F8)\nBắt điểm (OSNAP)\nDóng trục (OTRACK)\nLỗi: 0\n● AI bridge"},{"ph":"","val":"on","type":"checkbox","x":717,"y":795,"w":12,"h":12,"label":"COMMAND:\nChọn tâm đường tròn, nhấn phím ESC để hủy\n2D\nORTHO (F8)\nBắt điểm (OSNAP)\nDóng trục (OTRACK)\nLỗi: 0\n● AI bridge"},{"ph":"","val":"on","type":"checkbox","x":766,"y":795,"w":12,"h":12,"label":"COMMAND:\nChọn tâm đường tròn, nhấn phím ESC để hủy\n2D\nORTHO (F8)\nBắt điểm (OSNAP)\nDóng trục (OTRACK)\nLỗi: 0\n● AI bridge"},{"ph":"","val":"on","type":"checkbox","x":865,"y":795,"w":12,"h":12,"label":"2D\nORTHO (F8)\nBắt điểm (OSNAP)\nDóng trục (OTRACK)"},{"ph":"","val":"on","type":"checkbox","x":1018,"y":795,"w":12,"h":12,"label":"COMMAND:\nChọn tâm đường tròn, nhấn phím ESC để hủy\n2D\nORTHO (F8)\nBắt điểm (OSNAP)\nDóng trục (OTRACK)\nLỗi: 0\n● AI bridge"}],"panelText":"Cung tròn (Arc)","bodyTail":"DV\nDV\nDunvex CAD - v0.8.0\nCơ bảnMô hình 3DQuản lý\nTASK60-array-test\n👤 TASK51 Test\nĐăng xuất\nĐoạn thẳng (Line)\nHình chữ nhật (Rect)\nCung tròn (Arc)\nKhối hộp (Box)\nĐùn khối (Extrude)\nNối mặt cắt (Loft)\nQuét đường dẫn (Sweep)\nXoay tròn khối (Revolve)\nVẽ 2D (Draw)\nDi chuyển (Move)\nXoay (Rotate)\nĐối xứng (Mirror)\nSao chép mảng (Array)\nCắt xén (Trim)\nKéo dài (Extend)\nTạo vỏ (Shell)\nCắt tách (Split)\nMay nối mặt (Sew)\nĐơn giản hóa hình học\nBo góc (Fillet)\nVát mép (Chamfer)\nPhân rã (Explode)\nXóa đối tượng (Erase)\nXóa hình dạng\nXóa tính năng\nHiệu chỉnh (Modify)\nTo Wire\nTo Compound\nTo Face\nTo Shell\nTo Solid\nChuyển đổi\nGiao khối (Intersect)\nCắt khối (Subtract)\nHợp nhất khối (Union)\nPhép toán khối (Boolean)\nBật/Tắt mặt phẳng động\nThiết lập mặt phẳng\nCăn chỉnh theo mặt phẳng\nTheo mặt cắt\nMặt phẳng làm việc\nProjection\nTạo nhóm\nMặt cắt\nSong song (Offset)\nSao chép hình\nCông cụ\nĐo chiều dài\nĐo góc\nChọn đo\nThống kê vật tư (BOM)\nĐo lường\nKích thước thẳng (DimLinear)\nBán kính\nĐường kính\nGóc\nGhi chữ (Text)\nChú thích\nAlign Camera\nThao tác\nNhập bản vẽ (Import)\nXuất bản vẽ (Export)\nNhập / Xuất\nWechat\nKhác\nCây đối tượng bản vẽ\nTASK60-array-test\nTASK60-Lam\nBảng thuộc tính (Properties)\n[\nKhối đặc & Khung dây\n]\nCung tròn (Arc)\nCOMMAND:\nChọn tâm đường tròn, nhấn phím ESC để hủy\n2D\nORTHO (F8)\nBắt điểm (OSNAP)\nDóng trục (OTRACK)\nLỗi: 0\n● AI bridge\nĐồng bộ agent: đã cập nhật"}
+SHOT task60-probe-array-panel.png
+CONSOLES ["Application: The property \"activeView\" is not initialized, and no default value is provided","Application build completed","Application: The property \"activeView\" is not initialized, and no default value is provided","Application: The property \"activeView\" is not initialized, and no default value is provided","Application: The property \"activeView\" is not initialized, and no default value is provided","Application: The property \"activeView\" is not initialized, and no default value is provided","Application: The property \"activeView\" is not initialized, and no default value is provided","Application: The property \"activeView\" is not initialized, and no default value is provided","Application: The property \"activeView\" is not initialized, and no default value is provided","open chili3d-db success","_versions store put object success","open chili3d-db success","documents store put object success","document: TASK60-array-test opened","Application: The property \"activeView\" is not initialized, and no default value is provided","Application: The property \"activeView\" is not initialized, and no default value is provided","Application: The property \"executingCommand\" is not initialized, and no default value is provided","Application: The property \"executingCommand\" is not initialized, and no default value is provided","executing command create.arc","Application: The property \"executingCommand\" is not initialized, and no default value is provided"]
+PROBE_DONE
+HOME {"inner":"1280x813","text":"DV\nDV\nDUNVEX CAD\nv0.8.0\n👤 TASK51 Test\ntask51testmy1igrs7 · id 62ebd51b…\nTrang cá nhân\nĐăng xuất\nTạo bản vẽ mới\nMở bản vẽ\nNgôn ngữ\nEnglish\nPortuguês - Brasil\nРусский\nTiếng Việt\n简体中文\nGiao diện\nSáng\nTối\nTheo hệ thống\nKiểu điều hướng 3D\nChili3d\nAutoCAD\nRevit\nBlender\nCreo\nSolidworks\nChế độ xoay vùng nhìn\nBàn xoay (Turntable)\nTự do (Trackball)\nGitHub\nWechat\nChào mừng đến với Dunvex CAD\nNền tảng thiết kế kỹ thuật 2D/3D trực tuyến trên trình duyệt\nBẢN VẼ GẦN ĐÂY\nTASK60-array-test\n25/12/2026\nTASK58-bool"}
+CARD {"x":459.2734375,"y":365.875,"count":1}
+CLICK drawing-card 459 366
+DUMP opened {"inner":"1280x813","overflowX":false,"labels":[{"t":"TASK60-array-test","x":738,"y":15,"w":99,"h":14},{"t":"Mảng thẳng hàng (Rect Array)","x":0,"y":0,"w":0,"h":0},{"t":"Mảng sao chép (Array)","x":0,"y":0,"w":0,"h":0},{"t":"TASK60-array-test","x":50,"y":210,"w":270,"h":14},{"t":"TASK60-Lam","x":46,"y":234,"w":274,"h":14}],"inputs":[{"ph":"Nhập lệnh AutoCAD (VD: L, REC, C, TR, BOM, TK)...","val":"","type":"text","x":82,"y":790,"w":274,"h":22,"label":"COMMAND:\nDi chuyển vùng nhìn: Middle | Xoay vùng nhìn: Shift+Middle | Phóng to/Thu nhỏ: Cuộn chuột\n2D\nORTHO (F8)\nBắt điể"},{"ph":"","val":"on","type":"checkbox","x":717,"y":795,"w":12,"h":12,"label":"COMMAND:\nDi chuyển vùng nhìn: Middle | Xoay vùng nhìn: Shift+Middle | Phóng to/Thu nhỏ: Cuộn chuột\n2D\nORTHO (F8)\nBắt điể"},{"ph":"","val":"on","type":"checkbox","x":766,"y":795,"w":12,"h":12,"label":"COMMAND:\nDi chuyển vùng nhìn: Middle | Xoay vùng nhìn: Shift+Middle | Phóng to/Thu nhỏ: Cuộn chuột\n2D\nORTHO (F8)\nBắt điể"},{"ph":"","val":"on","type":"checkbox","x":865,"y":795,"w":12,"h":12,"label":"2D\nORTHO (F8)\nBắt điểm (OSNAP)\nDóng trục (OTRACK)"},{"ph":"","val":"on","type":"checkbox","x":1018,"y":795,"w":12,"h":12,"label":"COMMAND:\nDi chuyển vùng nhìn: Middle | Xoay vùng nhìn: Shift+Middle | Phóng to/Thu nhỏ: Cuộn chuột\n2D\nORTHO (F8)\nBắt điể"}],"panelText":null,"bodyTail":"DV\nDV\nDunvex CAD - v0.8.0\nCơ bảnMô hình 3DQuản lý\nTASK60-array-test\n👤 TASK51 Test\nĐăng xuất\nĐoạn thẳng (Line)\nHình chữ nhật (Rect)\nCung tròn (Arc)\nKhối hộp (Box)\nĐùn khối (Extrude)\nNối mặt cắt (Loft)\nQuét đường dẫn (Sweep)\nXoay tròn khối (Revolve)\nVẽ 2D (Draw)\nDi chuyển (Move)\nXoay (Rotate)\nĐối xứng (Mirror)\nSao chép mảng (Array)\nCắt xén (Trim)\nKéo dài (Extend)\nTạo vỏ (Shell)\nCắt tách (Split)\nMay nối mặt (Sew)\nĐơn giản hóa hình học\nBo góc (Fillet)\nVát mép (Chamfer)\nPhân rã (Explode)\nXóa đối tượng (Erase)\nXóa hình dạng\nXóa tính năng\nHiệu chỉnh (Modify)\nTo Wire\nTo Compound\nTo Face\nTo Shell\nTo Solid\nChuyển đổi\nGiao khối (Intersect)\nCắt khối (Subtract)\nHợp nhất khối (Union)\nPhép toán khối (Boolean)\nBật/Tắt mặt phẳng động\nThiết lập mặt phẳng\nCăn chỉnh theo mặt phẳng\nTheo mặt cắt\nMặt phẳng làm việc\nProjection\nTạo nhóm\nMặt cắt\nSong song (Offset)\nSao chép hình\nCông cụ\nĐo chiều dài\nĐo góc\nChọn đo\nThống kê vật tư (BOM)\nĐo lường\nKích thước thẳng (DimLinear)\nBán kính\nĐường kính\nGóc\nGhi chữ (Text)\nChú thích\nAlign Camera\nThao tác\nNhập bản vẽ (Import)\nXuất bản vẽ (Export)\nNhập / Xuất\nWechat\nKhác\nCây đối tượng bản vẽ\nTASK60-array-test\nTASK60-Lam\nBảng thuộc tính (Properties)\n[\nKhối đặc & Khung dây\n]\nCOMMAND:\nDi chuyển vùng nhìn: Middle | Xoay vùng nhìn: Shift+Middle | Phóng to/Thu nhỏ: Cuộn chuột\n2D\nORTHO (F8)\nBắt điểm (OSNAP)\nDóng trục (OTRACK)\nLỗi: 0\n● AI bridge\nĐồng bộ agent: đã cập nhật"}
+SHOT task60-probe-opened.png
+CLICK tree-lam 183 241
+DUMP selected {"inner":"1280x813","overflowX":false,"labels":[{"t":"TASK60-array-test","x":738,"y":15,"w":99,"h":14},{"t":"Mảng thẳng hàng (Rect Array)","x":0,"y":0,"w":0,"h":0},{"t":"Mảng sao chép (Array)","x":0,"y":0,"w":0,"h":0},{"t":"TASK60-array-test","x":50,"y":210,"w":270,"h":14},{"t":"TASK60-Lam","x":46,"y":234,"w":274,"h":14},{"t":"Lam do TASK60","x":99,"y":741,"w":224,"h":26}],"inputs":[{"ph":"","val":"TASK60-Lam","type":"text","x":100,"y":516,"w":240,"h":26,"label":"Tên đối tượng"},{"ph":"","val":"50.000000, 0.000000, 50.000000","type":"text","x":99,"y":587,"w":224,"h":26,"label":"Translation"},{"ph":"","val":"0.100000, 2.200000, 1.000000","type":"text","x":99,"y":622,"w":224,"h":26,"label":"Scale"},{"ph":"","val":"-90.000000, 0.000000, -180.000000","type":"text","x":99,"y":657,"w":224,"h":26,"label":"Rotation"},{"ph":"","val":"Solid","type":"text","x":111,"y":773,"w":212,"h":26,"label":"Loại hình học"},{"ph":"","val":"-5","type":"text","x":99,"y":805,"w":224,"h":26,"label":"Chiều dài"},{"ph":"Nhập lệnh AutoCAD (VD: L, REC, C, TR, BOM, TK)...","val":"","type":"text","x":82,"y":790,"w":274,"h":22,"label":"COMMAND:\nDi chuyển vùng nhìn: Middle | Xoay vùng nhìn: Shift+Middle | Phóng to/Thu nhỏ: Cuộn chuột\n2D\nORTHO (F8)\nBắt điể"},{"ph":"","val":"on","type":"checkbox","x":717,"y":795,"w":12,"h":12,"label":"COMMAND:\nDi chuyển vùng nhìn: Middle | Xoay vùng nhìn: Shift+Middle | Phóng to/Thu nhỏ: Cuộn chuột\n2D\nORTHO (F8)\nBắt điể"},{"ph":"","val":"on","type":"checkbox","x":766,"y":795,"w":12,"h":12,"label":"COMMAND:\nDi chuyển vùng nhìn: Middle | Xoay vùng nhìn: Shift+Middle | Phóng to/Thu nhỏ: Cuộn chuột\n2D\nORTHO (F8)\nBắt điể"},{"ph":"","val":"on","type":"checkbox","x":865,"y":795,"w":12,"h":12,"label":"2D\nORTHO (F8)\nBắt điểm (OSNAP)\nDóng trục (OTRACK)"},{"ph":"","val":"on","type":"checkbox","x":1018,"y":795,"w":12,"h":12,"label":"COMMAND:\nDi chuyển vùng nhìn: Middle | Xoay vùng nhìn: Shift+Middle | Phóng to/Thu nhỏ: Cuộn chuột\n2D\nORTHO (F8)\nBắt điể"}],"panelText":null,"bodyTail":"nvex CAD - v0.8.0\nCơ bảnMô hình 3DQuản lý\nTASK60-array-test\n👤 TASK51 Test\nĐăng xuất\nĐoạn thẳng (Line)\nHình chữ nhật (Rect)\nCung tròn (Arc)\nKhối hộp (Box)\nĐùn khối (Extrude)\nNối mặt cắt (Loft)\nQuét đường dẫn (Sweep)\nXoay tròn khối (Revolve)\nVẽ 2D (Draw)\nDi chuyển (Move)\nXoay (Rotate)\nĐối xứng (Mirror)\nSao chép mảng (Array)\nCắt xén (Trim)\nKéo dài (Extend)\nTạo vỏ (Shell)\nCắt tách (Split)\nMay nối mặt (Sew)\nĐơn giản hóa hình học\nBo góc (Fillet)\nVát mép (Chamfer)\nPhân rã (Explode)\nXóa đối tượng (Erase)\nXóa hình dạng\nXóa tính năng\nHiệu chỉnh (Modify)\nTo Wire\nTo Compound\nTo Face\nTo Shell\nTo Solid\nChuyển đổi\nGiao khối (Intersect)\nCắt khối (Subtract)\nHợp nhất khối (Union)\nPhép toán khối (Boolean)\nBật/Tắt mặt phẳng động\nThiết lập mặt phẳng\nCăn chỉnh theo mặt phẳng\nTheo mặt cắt\nMặt phẳng làm việc\nProjection\nTạo nhóm\nMặt cắt\nSong song (Offset)\nSao chép hình\nCông cụ\nĐo chiều dài\nĐo góc\nChọn đo\nThống kê vật tư (BOM)\nĐo lường\nKích thước thẳng (DimLinear)\nBán kính\nĐường kính\nGóc\nGhi chữ (Text)\nChú thích\nAlign Camera\nThao tác\nNhập bản vẽ (Import)\nXuất bản vẽ (Export)\nNhập / Xuất\nWechat\nKhác\nCây đối tượng bản vẽ\nTASK60-array-test\nTASK60-Lam\nBảng thuộc tính (Properties)\nTên đối tượng\nMa trận biến đổi\nTranslation\nScale\nRotation\nPrism\nVật liệu\nLam do TASK60\nLoại hình học\nChiều dài\n[\nKhối đặc & Khung dây\n]\nCOMMAND:\nDi chuyển vùng nhìn: Middle | Xoay vùng nhìn: Shift+Middle | Phóng to/Thu nhỏ: Cuộn chuột\n2D\nORTHO (F8)\nBắt điểm (OSNAP)\nDóng trục (OTRACK)\nLỗi: 0\n● AI bridge\nĐồng bộ agent: đã cập nhật"}
+ARRAY_BTN [{"x":896.1015625,"y":108,"w":154.703125,"h":24,"tag":"RIBBON-BUTTON","cls":"_5b18a78878d20b55"},{"x":908.1015625,"y":108,"w":122.703125,"h":16,"tag":"LABEL","cls":"b865bdc771a1f0a9"}]
+CLICK ribbon-array 896 108
+DUMP array-panel {"inner":"1280x813","overflowX":false,"labels":[{"t":"TASK60-array-test","x":738,"y":15,"w":99,"h":14},{"t":"Mảng thẳng hàng (Rect Array)","x":0,"y":0,"w":0,"h":0},{"t":"Mảng sao chép (Array)","x":0,"y":0,"w":0,"h":0},{"t":"TASK60-array-test","x":50,"y":210,"w":270,"h":14},{"t":"TASK60-Lam","x":46,"y":234,"w":274,"h":14}],"inputs":[{"ph":"","val":"Linear","type":"select-one","x":714,"y":165,"w":147,"h":23,"label":"Pattern Type\nLinear\nCircular\nAlong Curve\nRectangular\nNhóm\nKhoảng cách X\nKhoảng cách Y\nKhoảng cách Z\nSao chép mảng (Array"},{"ph":"","val":"on","type":"checkbox","x":1096,"y":170,"w":13,"h":13,"label":"Pattern Type\nLinear\nCircular\nAlong Curve\nRectangular\nNhóm\nKhoảng cách X\nKhoảng cách Y\nKhoảng cách Z\nSao chép mảng (Array"},{"ph":"","val":"1000","type":"text","x":729,"y":200,"w":132,"h":19,"label":"Pattern Type\nLinear\nCircular\nAlong Curve\nRectangular\nNhóm\nKhoảng cách X\nKhoảng cách Y\nKhoảng cách Z\nSao chép mảng (Array"},{"ph":"","val":"0","type":"text","x":980,"y":200,"w":131,"h":19,"label":"Pattern Type\nLinear\nCircular\nAlong Curve\nRectangular\nNhóm\nKhoảng cách X\nKhoảng cách Y\nKhoảng cách Z\nSao chép mảng (Array"},{"ph":"","val":"0","type":"text","x":729,"y":231,"w":132,"h":19,"label":"Pattern Type\nLinear\nCircular\nAlong Curve\nRectangular\nNhóm\nKhoảng cách X\nKhoảng cách Y\nKhoảng cách Z\nSao chép mảng (Array"},{"ph":"","val":"on","type":"checkbox","x":845,"y":265,"w":13,"h":13,"label":"Pattern Type\nLinear\nCircular\nAlong Curve\nRectangular\nNhóm\nKhoảng cách X\nKhoảng cách Y\nKhoảng cách Z\nSao chép mảng (Array"},{"ph":"","val":"3","type":"text","x":949,"y":262,"w":162,"h":19,"label":"Pattern Type\nLinear\nCircular\nAlong Curve\nRectangular\nNhóm\nKhoảng cách X\nKhoảng cách Y\nKhoảng cách Z\nSao chép mảng (Array"},{"ph":"Nhập lệnh AutoCAD (VD: L, REC, C, TR, BOM, TK)...","val":"","type":"text","x":82,"y":790,"w":274,"h":22,"label":"COMMAND:\nChọn điểm đầu tiên, nhấn phím ESC để hủy\n2D\nORTHO (F8)\nBắt điểm (OSNAP)\nDóng trục (OTRACK)\nLỗi: 0\n● AI bridge"},{"ph":"","val":"on","type":"checkbox","x":717,"y":795,"w":12,"h":12,"label":"COMMAND:\nChọn điểm đầu tiên, nhấn phím ESC để hủy\n2D\nORTHO (F8)\nBắt điểm (OSNAP)\nDóng trục (OTRACK)\nLỗi: 0\n● AI bridge"},{"ph":"","val":"on","type":"checkbox","x":766,"y":795,"w":12,"h":12,"label":"COMMAND:\nChọn điểm đầu tiên, nhấn phím ESC để hủy\n2D\nORTHO (F8)\nBắt điểm (OSNAP)\nDóng trục (OTRACK)\nLỗi: 0\n● AI bridge"},{"ph":"","val":"on","type":"checkbox","x":865,"y":795,"w":12,"h":12,"label":"2D\nORTHO (F8)\nBắt điểm (OSNAP)\nDóng trục (OTRACK)"},{"ph":"","val":"on","type":"checkbox","x":1018,"y":795,"w":12,"h":12,"label":"COMMAND:\nChọn điểm đầu tiên, nhấn phím ESC để hủy\n2D\nORTHO (F8)\nBắt điểm (OSNAP)\nDóng trục (OTRACK)\nLỗi: 0\n● AI bridge"}],"panelText":"Sao chép mảng (Array) | Pattern Type | Linear | Circular | Along Curve | Rectangular | Nhóm | Khoảng cách X | Khoảng cách Y | Khoảng cách Z | Sao chép mảng (Array) | Total Length | Số lượng","bodyTail":"AD - v0.8.0\nCơ bảnMô hình 3DQuản lý\nTASK60-array-test\n👤 TASK51 Test\nĐăng xuất\nĐoạn thẳng (Line)\nHình chữ nhật (Rect)\nCung tròn (Arc)\nKhối hộp (Box)\nĐùn khối (Extrude)\nNối mặt cắt (Loft)\nQuét đường dẫn (Sweep)\nXoay tròn khối (Revolve)\nVẽ 2D (Draw)\nDi chuyển (Move)\nXoay (Rotate)\nĐối xứng (Mirror)\nSao chép mảng (Array)\nCắt xén (Trim)\nKéo dài (Extend)\nTạo vỏ (Shell)\nCắt tách (Split)\nMay nối mặt (Sew)\nĐơn giản hóa hình học\nBo góc (Fillet)\nVát mép (Chamfer)\nPhân rã (Explode)\nXóa đối tượng (Erase)\nXóa hình dạng\nXóa tính năng\nHiệu chỉnh (Modify)\nTo Wire\nTo Compound\nTo Face\nTo Shell\nTo Solid\nChuyển đổi\nGiao khối (Intersect)\nCắt khối (Subtract)\nHợp nhất khối (Union)\nPhép toán khối (Boolean)\nBật/Tắt mặt phẳng động\nThiết lập mặt phẳng\nCăn chỉnh theo mặt phẳng\nTheo mặt cắt\nMặt phẳng làm việc\nProjection\nTạo nhóm\nMặt cắt\nSong song (Offset)\nSao chép hình\nCông cụ\nĐo chiều dài\nĐo góc\nChọn đo\nThống kê vật tư (BOM)\nĐo lường\nKích thước thẳng (DimLinear)\nBán kính\nĐường kính\nGóc\nGhi chữ (Text)\nChú thích\nAlign Camera\nThao tác\nNhập bản vẽ (Import)\nXuất bản vẽ (Export)\nNhập / Xuất\nWechat\nKhác\nCây đối tượng bản vẽ\nTASK60-array-test\nTASK60-Lam\nBảng thuộc tính (Properties)\n[\nKhối đặc & Khung dây\n]\nSao chép mảng (Array)\nPattern Type\nLinear\nCircular\nAlong Curve\nRectangular\nNhóm\nKhoảng cách X\nKhoảng cách Y\nKhoảng cách Z\nSao chép mảng (Array)\nTotal Length\nSố lượng\nCOMMAND:\nChọn điểm đầu tiên, nhấn phím ESC để hủy\n2D\nORTHO (F8)\nBắt điểm (OSNAP)\nDóng trục (OTRACK)\nLỗi: 0\n● AI bridge\nĐồng bộ agent: đã cập nhật"}
+SHOT task60-probe-array-panel.png
+CONSOLES ["Application: The property \"activeView\" is not initialized, and no default value is provided","Application build completed","Application: The property \"activeView\" is not initialized, and no default value is provided","Application: The property \"activeView\" is not initialized, and no default value is provided","Application: The property \"activeView\" is not initialized, and no default value is provided","Application: The property \"activeView\" is not initialized, and no default value is provided","Application: The property \"activeView\" is not initialized, and no default value is provided","Application: The property \"activeView\" is not initialized, and no default value is provided","Application: The property \"activeView\" is not initialized, and no default value is provided","open chili3d-db success","_versions store put object success","open chili3d-db success","documents store put object success","document: TASK60-array-test opened","Application: The property \"activeView\" is not initialized, and no default value is provided","Application: The property \"activeView\" is not initialized, and no default value is provided","Application: The property \"executingCommand\" is not initialized, and no default value is provided","Application: The property \"executingCommand\" is not initialized, and no default value is provided","executing command modify.array","Application: The property \"executingCommand\" is not initialized, and no default value is provided"]
+PROBE_DONE
+THEME desktop-dark {"before":"light"}
+CARD desktop-dark {"x":459.2734375,"y":365.875,"count":1}
+CLICK card-desktop-dark 459 366
+OPENED desktop-dark {"inner":"1280x813","bg":"rgb(24, 24, 24)","overflowX":false,"scrollW":1280,"labels":1,"hasDoc":true}
+LABELS before {"count":1,"texts":["TASK60-Lam"],"panel":null,"overflowX":false}
+FETCHDOC before {"status":200,"serverVersion":2,"nodes":2,"names":["TASK60-array-test","TASK60-Lam"],"folders":["TASK60-array-test"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+SHOT task60-desktop-dark-before.png
+CLICK tree-lam 183 241
+ARRAY_BTN [{"x":896.1015625,"y":108,"w":154.703125,"h":24,"tag":"RIBBON-BUTTON"},{"x":908.1015625,"y":108,"w":122.703125,"h":16,"tag":"LABEL"}]
+CLICK ribbon-array 896 108
+LABELS panel {"count":1,"texts":["TASK60-Lam"],"panel":"Sao chép mảng (Array) | Pattern Type | Linear | Circular | Along Curve | Rectangular | Nhóm | Khoảng cách X | Khoảng cách Y | Khoảng cách Z | Sao chép mảng (Array) | Total Length | Số lượng","overflowX":false}
+INPUT offsetX {"x":794.9453125,"y":209.5,"w":131.953125,"h":19}
+CLICK input-offsetX 795 210
+INPUT count {"x":1030.4609375,"y":271.5,"w":162.078125,"h":19}
+CLICK input-count 1030 272
+APPLY_BTN [{"x":531.921875,"y":235.5,"w":140.84375,"h":16,"tag":"LABEL","parent":"DIV"},{"x":997.2109375,"y":240.5,"w":240.578125,"h":21,"tag":"BUTTON","parent":"DIV"}]
+CLICK apply-array 532 236
+CREATE_MS 3515
+LABELS after-array {"count":1,"texts":["TASK60-Lam"],"panel":"Sao chép mảng (Array) | Pattern Type | Linear | Circular | Along Curve | Rectangular | Nhóm | Khoảng cách X | Khoảng cách Y | Khoảng cách Z | Sao chép mảng (Array) | Total Length | Số lượng","overflowX":false}
+SHOT task60-desktop-dark-array50.png
+FPS {"frames":19,"ms":9574,"fps":2}
+FETCHDOC after-autosave {"status":200,"serverVersion":2,"nodes":2,"names":["TASK60-array-test","TASK60-Lam"],"folders":["TASK60-array-test"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+LABELS after-undo {"count":1,"texts":["TASK60-Lam"],"panel":null,"overflowX":false}
+SHOT task60-desktop-dark-undo.png
+THEME desktop-dark {"before":"dark"}
+CARD desktop-dark {"x":459.2734375,"y":365.875,"count":1}
+CLICK card-desktop-dark 459 366
+OPENED desktop-dark {"inner":"1280x813","bg":"rgb(24, 24, 24)","overflowX":false,"scrollW":1280,"labels":1,"hasDoc":true}
+LABELS before {"count":1,"texts":["TASK60-Lam"],"panel":null,"overflowX":false}
+FETCHDOC before {"status":200,"serverVersion":3,"nodes":2,"names":["TASK60-array-test","TASK60-Lam"],"folders":["TASK60-array-test"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+SHOT task60-desktop-dark-before.png
+CLICK tree-lam 183 241
+ARRAY_BTN [{"x":896.1015625,"y":108,"w":154.703125,"h":24,"tag":"RIBBON-BUTTON"},{"x":908.1015625,"y":108,"w":122.703125,"h":16,"tag":"LABEL"}]
+CLICK ribbon-array 896 108
+LABELS panel {"count":1,"texts":["TASK60-Lam"],"panel":"Sao chép mảng (Array) | Pattern Type | Linear | Circular | Along Curve | Rectangular | Nhóm | Khoảng cách X | Khoảng cách Y | Khoảng cách Z | Sao chép mảng (Array) | Total Length | Số lượng","overflowX":false}
+INPUT offsetX {"x":794.9453125,"y":209.5,"w":131.953125,"h":19}
+CLICK input-offsetX 795 210
+INPUT count {"x":1030.4609375,"y":271.5,"w":162.078125,"h":19}
+CLICK input-count 1030 272
+APPLY_BTN [{"x":531.921875,"y":235.5,"w":140.84375,"h":16,"tag":"LABEL","parent":"DIV"},{"x":997.2109375,"y":240.5,"w":240.578125,"h":21,"tag":"BUTTON","parent":"DIV"}]
+CLICK apply-array 997 241
+CREATE_MS 3556
+LABELS after-array {"count":2,"texts":["TASK60-Lam","Mảng TASK60-Lam (349)"],"panel":null,"overflowX":false}
+SHOT task60-desktop-dark-array50.png
+FPS {"frames":181,"ms":3999,"fps":45.3}
+FETCHDOC after-autosave {"status":200,"serverVersion":3,"nodes":2,"names":["TASK60-array-test","TASK60-Lam"],"folders":["TASK60-array-test"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+LABELS after-undo {"count":1,"texts":["TASK60-Lam"],"panel":null,"overflowX":false}
+SHOT task60-desktop-dark-undo.png
+FETCHDOC after-undo-autosave {"status":200,"serverVersion":3,"nodes":2,"names":["TASK60-array-test","TASK60-Lam"],"folders":["TASK60-array-test"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+LABELS after-redo {"count":2,"texts":["TASK60-Lam","Mảng TASK60-Lam (349)"],"panel":null,"overflowX":false}
+THEME desktop-dark {"before":"dark"}
+CARD desktop-dark {"x":459.2734375,"y":365.875,"count":1}
+CLICK card-desktop-dark 459 366
+OPENED desktop-dark {"inner":"1280x813","bg":"rgb(24, 24, 24)","overflowX":false,"scrollW":1280,"labels":1,"hasDoc":true}
+LABELS before {"count":1,"texts":["TASK60-Lam"],"panel":null,"overflowX":false}
+FETCHDOC before {"status":200,"serverVersion":4,"nodes":2,"names":["TASK60-array-test","TASK60-Lam"],"folders":["TASK60-array-test"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+SHOT task60-desktop-dark-before.png
+CLICK tree-lam 183 241
+ARRAY_BTN [{"x":896.1015625,"y":108,"w":154.703125,"h":24,"tag":"RIBBON-BUTTON"},{"x":908.1015625,"y":108,"w":122.703125,"h":16,"tag":"LABEL"}]
+CLICK ribbon-array 896 108
+LABELS panel {"count":1,"texts":["TASK60-Lam"],"panel":"Sao chép mảng (Array) | Pattern Type | Linear | Circular | Along Curve | Rectangular | Nhóm | Khoảng cách X | Khoảng cách Y | Khoảng cách Z | Sao chép mảng (Array) | Total Length | Số lượng","overflowX":false}
+INPUT offsetX {"x":794.9453125,"y":209.5,"w":131.953125,"h":19}
+CLICK input-offsetX 795 210
+INPUT_VALUE offsetX ["on","1000150","0","0","on","3","0","3","3","3","","on","on","on","on"]
+INPUT count {"x":1030.4609375,"y":271.5,"w":162.078125,"h":19}
+CLICK input-count 1030 272
+INPUT_VALUE count ["on","1000150","0","0","on","350","0","3","3","3","","on","on","on","on"]
+APPLY_BTN [{"x":531.921875,"y":235.5,"w":140.84375,"h":16,"tag":"LABEL","parent":"DIV"},{"x":997.2109375,"y":240.5,"w":240.578125,"h":21,"tag":"BUTTON","parent":"DIV"}]
+CLICK apply-array 997 241
+CREATE_MS 3570
+LABELS after-array {"count":2,"texts":["TASK60-Lam","Mảng TASK60-Lam (349)"],"panel":null,"overflowX":false}
+SHOT task60-desktop-dark-array50.png
+FPS {"frames":181,"ms":3992,"fps":45.3}
+FETCHDOC after-autosave {"status":200,"serverVersion":4,"nodes":2,"names":["TASK60-array-test","TASK60-Lam"],"folders":["TASK60-array-test"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+LABELS after-undo {"count":1,"texts":["TASK60-Lam"],"panel":null,"overflowX":false}
+SHOT task60-desktop-dark-undo.png
+FETCHDOC after-undo-autosave {"status":200,"serverVersion":4,"nodes":2,"names":["TASK60-array-test","TASK60-Lam"],"folders":["TASK60-array-test"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+THEME desktop-dark {"before":"dark"}
+CARD desktop-dark {"x":459.2734375,"y":365.875,"count":1}
+CLICK card-desktop-dark 459 366
+OPENED desktop-dark {"inner":"1280x813","bg":"rgb(24, 24, 24)","overflowX":false,"scrollW":1280,"labels":1,"hasDoc":true}
+LABELS before {"count":1,"texts":["TASK60-Lam"],"panel":null,"overflowX":false}
+FETCHDOC before {"status":200,"serverVersion":5,"nodes":2,"names":["TASK60-array-test","TASK60-Lam"],"folders":["TASK60-array-test"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+SHOT task60-desktop-dark-before.png
+CLICK tree-lam 183 241
+ARRAY_BTN [{"x":896.1015625,"y":108,"w":154.703125,"h":24,"tag":"RIBBON-BUTTON"},{"x":908.1015625,"y":108,"w":122.703125,"h":16,"tag":"LABEL"}]
+CLICK ribbon-array 896 108
+LABELS panel {"count":1,"texts":["TASK60-Lam"],"panel":"Sao chép mảng (Array) | Pattern Type | Linear | Circular | Along Curve | Rectangular | Nhóm | Khoảng cách X | Khoảng cách Y | Khoảng cách Z | Sao chép mảng (Array) | Total Length | Số lượng","overflowX":false}
+INPUT offsetX {"x":794.9453125,"y":209.5,"w":131.953125,"h":19}
+CLICK input-offsetX 795 210
+INPUT_VALUE offsetX ["on","1000150","0","0","on","3","0","3","3","3","","on","on","on","on"]
+INPUT count {"x":1030.4609375,"y":271.5,"w":162.078125,"h":19}
+CLICK input-count 1030 272
+INPUT_VALUE count ["on","1000150","0","0","on","350","0","3","3","3","","on","on","on","on"]
+APPLY_BTN [{"x":531.921875,"y":235.5,"w":140.84375,"h":16,"tag":"LABEL","parent":"DIV"},{"x":997.2109375,"y":240.5,"w":240.578125,"h":21,"tag":"BUTTON","parent":"DIV"}]
+CLICK apply-array 997 241
+CREATE_MS 3575
+LABELS after-array {"count":2,"texts":["TASK60-Lam","Mảng TASK60-Lam (349)"],"panel":null,"overflowX":false}
+SHOT task60-desktop-dark-array50.png
+FPS {"frames":180,"ms":4055,"fps":44.4}
+THEME desktop-dark {"before":"dark"}
+CARD desktop-dark {"x":459.2734375,"y":365.875,"count":1}
+CLICK card-desktop-dark 459 366
+OPENED desktop-dark {"inner":"1280x813","bg":"rgb(24, 24, 24)","overflowX":false,"scrollW":1280,"labels":1,"hasDoc":true}
+LABELS before {"count":1,"texts":["TASK60-Lam"],"panel":null,"overflowX":false}
+FETCHDOC before {"status":200,"serverVersion":6,"nodes":2,"names":["TASK60-array-test","TASK60-Lam"],"folders":["TASK60-array-test"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+SHOT task60-desktop-dark-before.png
+CLICK tree-lam 183 241
+ARRAY_BTN [{"x":896.1015625,"y":108,"w":154.703125,"h":24,"tag":"RIBBON-BUTTON"},{"x":908.1015625,"y":108,"w":122.703125,"h":16,"tag":"LABEL"}]
+CLICK ribbon-array 896 108
+LABELS panel {"count":1,"texts":["TASK60-Lam"],"panel":"Sao chép mảng (Array) | Pattern Type | Linear | Circular | Along Curve | Rectangular | Nhóm | Khoảng cách X | Khoảng cách Y | Khoảng cách Z | Sao chép mảng (Array) | Total Length | Số lượng","overflowX":false}
+INPUT offsetX {"x":794.9453125,"y":209.5,"w":131.953125,"h":19}
+CLICK input-offsetX 795 210
+INPUT_VALUE offsetX ["on","150","0","0","on","3","0","3","3","3","","on","on","on","on"]
+INPUT count {"x":1030.4609375,"y":271.5,"w":162.078125,"h":19}
+CLICK input-count 1030 272
+INPUT_VALUE count ["on","150","0","0","on","50","0","3","3","3","","on","on","on","on"]
+APPLY_BTN [{"x":531.921875,"y":235.5,"w":140.84375,"h":16,"tag":"LABEL","parent":"DIV"},{"x":997.2109375,"y":240.5,"w":240.578125,"h":21,"tag":"BUTTON","parent":"DIV"}]
+CLICK apply-array 997 241
+CREATE_MS 3539
+LABELS after-array {"count":2,"texts":["TASK60-Lam","Mảng TASK60-Lam (49)"],"panel":null,"overflowX":false}
+SHOT task60-desktop-dark-array50.png
+FPS {"frames":181,"ms":3991,"fps":45.4}
+FETCHDOC after-autosave {"status":200,"serverVersion":6,"nodes":2,"names":["TASK60-array-test","TASK60-Lam"],"folders":["TASK60-array-test"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+LABELS after-undo {"count":1,"texts":["TASK60-Lam"],"panel":null,"overflowX":false}
+SHOT task60-desktop-dark-undo.png
+FETCHDOC after-undo-autosave {"status":200,"serverVersion":6,"nodes":2,"names":["TASK60-array-test","TASK60-Lam"],"folders":["TASK60-array-test"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+LABELS after-redo {"count":2,"texts":["TASK60-Lam","Mảng TASK60-Lam (49)"],"panel":null,"overflowX":false}
+FETCHDOC after-redo-autosave {"status":200,"serverVersion":6,"nodes":2,"names":["TASK60-array-test","TASK60-Lam"],"folders":["TASK60-array-test"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+THEME desktop-dark {"before":"dark"}
+CARD desktop-dark {"x":459.2734375,"y":365.875,"count":1}
+CLICK card-desktop-dark 459 366
+OPENED desktop-dark {"inner":"1280x813","bg":"rgb(24, 24, 24)","overflowX":false,"scrollW":1280,"labels":1,"hasDoc":true}
+LABELS before {"count":1,"texts":["TASK60-Lam"],"panel":null,"overflowX":false}
+FETCHDOC before {"status":200,"serverVersion":7,"nodes":2,"names":["TASK60-array-test","TASK60-Lam"],"folders":["TASK60-array-test"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+SHOT task60-desktop-dark-before.png
+CLICK tree-lam 183 241
+ARRAY_BTN [{"x":896.1015625,"y":108,"w":154.703125,"h":24,"tag":"RIBBON-BUTTON"},{"x":908.1015625,"y":108,"w":122.703125,"h":16,"tag":"LABEL"}]
+CLICK ribbon-array 896 108
+LABELS panel {"count":1,"texts":["TASK60-Lam"],"panel":"Sao chép mảng (Array) | Pattern Type | Linear | Circular | Along Curve | Rectangular | Nhóm | Khoảng cách X | Khoảng cách Y | Khoảng cách Z | Sao chép mảng (Array) | Total Length | Số lượng","overflowX":false}
+INPUT offsetX {"x":794.9453125,"y":209.5,"w":131.953125,"h":19}
+CLICK input-offsetX 795 210
+INPUT_VALUE offsetX ["on","150","0","0","on","3","0","3","3","3","","on","on","on","on"]
+INPUT count {"x":1030.4609375,"y":271.5,"w":162.078125,"h":19}
+CLICK input-count 1030 272
+INPUT_VALUE count ["on","150","0","0","on","50","0","3","3","3","","on","on","on","on"]
+APPLY_BTN [{"x":531.921875,"y":235.5,"w":140.84375,"h":16,"tag":"LABEL","parent":"DIV"},{"x":997.2109375,"y":240.5,"w":240.578125,"h":21,"tag":"BUTTON","parent":"DIV"}]
+CLICK apply-array 997 241
+CREATE_MS 3532
+LABELS after-array {"count":2,"texts":["TASK60-Lam","Mảng TASK60-Lam (49)"],"panel":null,"overflowX":false}
+SHOT task60-desktop-dark-array50.png
+FPS {"frames":181,"ms":3991,"fps":45.4}
+FETCHDOC after-autosave {"status":200,"serverVersion":7,"nodes":2,"names":["TASK60-array-test","TASK60-Lam"],"folders":["TASK60-array-test"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+LABELS after-undo {"count":1,"texts":["TASK60-Lam"],"panel":null,"overflowX":false}
+SHOT task60-desktop-dark-undo.png
+FETCHDOC after-undo-autosave {"status":200,"serverVersion":7,"nodes":2,"names":["TASK60-array-test","TASK60-Lam"],"folders":["TASK60-array-test"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+LABELS after-redo {"count":2,"texts":["TASK60-Lam","Mảng TASK60-Lam (49)"],"panel":null,"overflowX":false}
+FETCHDOC after-redo-autosave-0 {"status":200,"serverVersion":8,"nodes":52,"names":["TASK60-array-test","TASK60-Lam","Mảng TASK60-Lam (49)","TASK60-Lam_copy","TASK60-Lam_copy"],"folders":["TASK60-array-test","Mảng TASK60-Lam (49)"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+FETCHDOC after-redo-autosave-1 {"status":200,"serverVersion":8,"nodes":52,"names":["TASK60-array-test","TASK60-Lam","Mảng TASK60-Lam (49)","TASK60-Lam_copy","TASK60-Lam_copy"],"folders":["TASK60-array-test","Mảng TASK60-Lam (49)"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+FETCHDOC after-redo-autosave-2 {"status":200,"serverVersion":8,"nodes":52,"names":["TASK60-array-test","TASK60-Lam","Mảng TASK60-Lam (49)","TASK60-Lam_copy","TASK60-Lam_copy"],"folders":["TASK60-array-test","Mảng TASK60-Lam (49)"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+FETCHDOC after-redo-autosave-3 {"status":200,"serverVersion":8,"nodes":52,"names":["TASK60-array-test","TASK60-Lam","Mảng TASK60-Lam (49)","TASK60-Lam_copy","TASK60-Lam_copy"],"folders":["TASK60-array-test","Mảng TASK60-Lam (49)"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+FETCHDOC after-redo-autosave-4 {"status":200,"serverVersion":8,"nodes":52,"names":["TASK60-array-test","TASK60-Lam","Mảng TASK60-Lam (49)","TASK60-Lam_copy","TASK60-Lam_copy"],"folders":["TASK60-array-test","Mảng TASK60-Lam (49)"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+FETCHDOC after-redo-autosave-5 {"status":200,"serverVersion":8,"nodes":52,"names":["TASK60-array-test","TASK60-Lam","Mảng TASK60-Lam (49)","TASK60-Lam_copy","TASK60-Lam_copy"],"folders":["TASK60-array-test","Mảng TASK60-Lam (49)"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+FETCHDOC after-redo-autosave-6 {"status":200,"serverVersion":8,"nodes":52,"names":["TASK60-array-test","TASK60-Lam","Mảng TASK60-Lam (49)","TASK60-Lam_copy","TASK60-Lam_copy"],"folders":["TASK60-array-test","Mảng TASK60-Lam (49)"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+FETCHDOC after-redo-autosave-7 {"status":200,"serverVersion":8,"nodes":52,"names":["TASK60-array-test","TASK60-Lam","Mảng TASK60-Lam (49)","TASK60-Lam_copy","TASK60-Lam_copy"],"folders":["TASK60-array-test","Mảng TASK60-Lam (49)"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+FETCHDOC after-redo-autosave-8 {"status":200,"serverVersion":8,"nodes":52,"names":["TASK60-array-test","TASK60-Lam","Mảng TASK60-Lam (49)","TASK60-Lam_copy","TASK60-Lam_copy"],"folders":["TASK60-array-test","Mảng TASK60-Lam (49)"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+FETCHDOC after-redo-autosave-9 {"status":200,"serverVersion":8,"nodes":52,"names":["TASK60-array-test","TASK60-Lam","Mảng TASK60-Lam (49)","TASK60-Lam_copy","TASK60-Lam_copy"],"folders":["TASK60-array-test","Mảng TASK60-Lam (49)"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+DIALOG beforeunload 
+THEME desktop-dark-reload {"before":"dark"}
+CARD desktop-dark-reload {"x":459.2734375,"y":365.875,"count":1}
+CLICK card-desktop-dark-reload 459 366
+OPENED desktop-dark-reload {"inner":"1280x813","bg":"rgb(24, 24, 24)","overflowX":false,"scrollW":1280,"labels":2,"hasDoc":true}
+LABELS after-reload {"count":2,"texts":["TASK60-Lam","Mảng TASK60-Lam (49)"],"panel":null,"overflowX":false}
+SHOT task60-desktop-dark-reload.png
+FETCHDOC after-reload {"status":200,"serverVersion":8,"nodes":52,"names":["TASK60-array-test","TASK60-Lam","Mảng TASK60-Lam (49)","TASK60-Lam_copy","TASK60-Lam_copy"],"folders":["TASK60-array-test","Mảng TASK60-Lam (49)"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+DIALOG beforeunload 
+THEME desktop-light {"before":"dark"}
+CARD desktop-light {"x":459.2734375,"y":365.875,"count":1}
+CLICK card-desktop-light 459 366
+OPENED desktop-light {"inner":"1280x813","bg":"rgb(238, 238, 238)","overflowX":false,"scrollW":1280,"labels":2,"hasDoc":true}
+LABELS desktop-light {"count":2,"texts":["TASK60-Lam","Mảng TASK60-Lam (49)"],"panel":null,"overflowX":false}
+SHOT task60-desktop-light-array50.png
+DIALOG beforeunload 
+THEME phone390-dark {"before":"light"}
+CARD phone390-dark {"x":98.2734375,"y":1045.75,"count":1}
+CLICK card-phone390-dark 98 1046
+OPENED phone390-dark {"inner":"390x844","bg":"rgb(24, 24, 24)","overflowX":false,"scrollW":390,"labels":0,"hasDoc":true}
+LABELS phone390-dark {"count":0,"texts":[],"panel":null,"overflowX":false}
+PHONE_FOLDER dark null
+PHONE_CHILD dark null
+PHONE_SELECTED dark {"inputs":0,"overflowX":false,"scrollW":390,"inner":"390x844","bg":"rgb(24, 24, 24)"}
+SHOT task60-phone390-dark-array50.png
+THEME phone390-light {"before":"dark"}
+CARD phone390-light {"x":98.2734375,"y":1045.75,"count":1}
+CLICK card-phone390-light 98 1046
+OPENED phone390-light {"inner":"390x844","bg":"rgb(238, 238, 238)","overflowX":false,"scrollW":390,"labels":0,"hasDoc":true}
+LABELS phone390-light {"count":0,"texts":[],"panel":null,"overflowX":false}
+PHONE_FOLDER light null
+PHONE_CHILD light null
+PHONE_SELECTED light {"inputs":0,"overflowX":false,"scrollW":390,"inner":"390x844","bg":"rgb(238, 238, 238)"}
+SHOT task60-phone390-light-array50.png
+CONSOLES ["document: TASK60-array-test opened","executing command modify.array","history added Array","Auto-saved document: TASK60-array-test","document: TASK60-array-test opened","document: TASK60-array-test opened"]
+TASK60_LIVE_DONE
+THEME phone390-dark {"before":"light"}
+CARD phone390-dark {"x":98.2734375,"y":726.75,"count":1}
+CLICK card-phone390-dark 98 727
+OPENED phone390-dark {"inner":"390x844","bg":"rgb(24, 24, 24)","overflowX":false,"scrollW":390,"labels":2,"hasDoc":true}
+LABELS phone390-dark {"count":2,"texts":["TASK60-Lam","Mảng TASK60-Lam (49)"],"panel":null,"overflowX":false}
+PHONE_FOLDER dark {"x":20,"y":0,"t":"Mảng TASK60-Lam (49)"}
+CLICK phone-folder-dark 20 0
+PHONE_CHILD dark null
+PHONE_SELECTED dark {"inputs":0,"overflowX":false,"scrollW":390,"inner":"390x844","bg":"rgb(24, 24, 24)"}
+SHOT task60-phone390-dark-array50.png
+DIALOG beforeunload 
+THEME phone390-light {"before":"dark"}
+CARD phone390-light {"x":98.2734375,"y":726.75,"count":1}
+CLICK card-phone390-light 98 727
+OPENED phone390-light {"inner":"390x844","bg":"rgb(238, 238, 238)","overflowX":false,"scrollW":390,"labels":2,"hasDoc":true}
+LABELS phone390-light {"count":2,"texts":["TASK60-Lam","Mảng TASK60-Lam (49)"],"panel":null,"overflowX":false}
+PHONE_FOLDER light {"x":20,"y":0,"t":"Mảng TASK60-Lam (49)"}
+CLICK phone-folder-light 20 0
+PHONE_CHILD light null
+PHONE_SELECTED light {"inputs":0,"overflowX":false,"scrollW":390,"inner":"390x844","bg":"rgb(238, 238, 238)"}
+SHOT task60-phone390-light-array50.png
+CONSOLES ["document: TASK60-array-test opened","document: TASK60-array-test opened"]
+TASK60_LIVE_DONE
+THEME phone390-dark {"before":"light"}
+CARD phone390-dark {"x":98.2734375,"y":726.75,"count":1}
+CLICK card-phone390-dark 98 727
+OPENED phone390-dark {"inner":"390x844","bg":"rgb(24, 24, 24)","overflowX":false,"scrollW":390,"labels":2,"hasDoc":true}
+LABELS phone390-dark {"count":2,"texts":["TASK60-Lam","Mảng TASK60-Lam (49)"],"panel":null,"overflowX":false}
+PHONE_FOLDER dark {"x":20,"y":0,"t":"Mảng TASK60-Lam (49)"}
+CLICK phone-folder-dark 20 0
+PHONE_CHILD dark null
+CLICK phone-viewport-lam-dark 195 500
+PHONE_SELECTED dark {"inputs":0,"overflowX":false,"scrollW":390,"inner":"390x844","bg":"rgb(24, 24, 24)"}
+SHOT task60-phone390-dark-array50.png
+DIALOG beforeunload 
+THEME phone390-light {"before":"dark"}
+CARD phone390-light {"x":98.2734375,"y":726.75,"count":1}
+CLICK card-phone390-light 98 727
+OPENED phone390-light {"inner":"390x844","bg":"rgb(238, 238, 238)","overflowX":false,"scrollW":390,"labels":2,"hasDoc":true}
+LABELS phone390-light {"count":2,"texts":["TASK60-Lam","Mảng TASK60-Lam (49)"],"panel":null,"overflowX":false}
+PHONE_FOLDER light {"x":20,"y":0,"t":"Mảng TASK60-Lam (49)"}
+CLICK phone-folder-light 20 0
+PHONE_CHILD light null
+CLICK phone-viewport-lam-light 195 500
+PHONE_SELECTED light {"inputs":0,"overflowX":false,"scrollW":390,"inner":"390x844","bg":"rgb(238, 238, 238)"}
+SHOT task60-phone390-light-array50.png
+CONSOLES ["document: TASK60-array-test opened","document: TASK60-array-test opened"]
+TASK60_LIVE_DONE
+FETCHDOC_FINAL {"status":200,"serverVersion":8,"nodes":52,"lamTotal":50,"folders":["TASK60-array-test","Mảng TASK60-Lam (49)"],"txMin":50,"txMax":7400,"bboxWidth":7450,"bboxHeight":1100,"bboxThick":5,"pitchMin":150,"pitchMax":150,"gap":50}
+FETCHDOC_FINAL {"status":200,"serverVersion":8,"nodes":52,"lamTotal":50,"folders":["TASK60-array-test","Mảng TASK60-Lam (49)"],"txMin":50,"txMax":7400,"bboxWidth":7450,"bboxHeight":1100,"bboxThick":5,"pitchMin":150,"pitchMax":150,"gap":50}
+THEME desktop-dark {"before":"light"}
+CARD desktop-dark {"x":459.2734375,"y":365.875,"count":1}
+CLICK card-desktop-dark 459 366
+OPENED desktop-dark {"inner":"1280x813","bg":"rgb(24, 24, 24)","overflowX":false,"scrollW":1280,"labels":1,"hasDoc":true}
+LABELS before {"count":1,"texts":["TASK60-Lam"],"panel":null,"overflowX":false}
+FETCHDOC before {"status":200,"serverVersion":9,"nodes":2,"names":["TASK60-array-test","TASK60-Lam"],"folders":["TASK60-array-test"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+SHOT task60-desktop-dark-before.png
+CLICK tree-lam 183 241
+ARRAY_BTN [{"x":896.1015625,"y":108,"w":154.703125,"h":24,"tag":"RIBBON-BUTTON"},{"x":908.1015625,"y":108,"w":122.703125,"h":16,"tag":"LABEL"}]
+CLICK ribbon-array 896 108
+LABELS panel {"count":1,"texts":["TASK60-Lam"],"panel":"Sao chép mảng (Array) | Pattern Type | Linear | Circular | Along Curve | Rectangular | Nhóm | Khoảng cách X | Khoảng cách Y | Khoảng cách Z | Sao chép mảng (Array) | Total Length | Số lượng","overflowX":false}
+INPUT offsetX {"x":794.9453125,"y":209.5,"w":131.953125,"h":19}
+CLICK input-offsetX 795 210
+INPUT_VALUE offsetX ["on","150","0","0","on","3","0","3","3","3","","on","on","on","on"]
+INPUT count {"x":1030.4609375,"y":271.5,"w":162.078125,"h":19}
+CLICK input-count 1030 272
+INPUT_VALUE count ["on","150","0","0","on","200","0","3","3","3","","on","on","on","on"]
+APPLY_BTN [{"x":531.921875,"y":235.5,"w":140.84375,"h":16,"tag":"LABEL","parent":"DIV"},{"x":997.2109375,"y":240.5,"w":240.578125,"h":21,"tag":"BUTTON","parent":"DIV"}]
+CLICK apply-array 997 241
+CREATE_MS 3555
+LABELS after-array {"count":2,"texts":["TASK60-Lam","Mảng TASK60-Lam (199)"],"panel":null,"overflowX":false}
+SHOT task60-desktop-dark-array200.png
+FPS {"frames":178,"ms":4007,"fps":44.4}
+FETCHDOC after-autosave {"status":200,"serverVersion":9,"nodes":2,"names":["TASK60-array-test","TASK60-Lam"],"folders":["TASK60-array-test"],"lamCount":1,"txMin":50,"txMax":50,"bboxWidth":100,"pitchMin":null,"pitchMax":null}
+TASK60_200_DONE

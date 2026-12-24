@@ -178,3 +178,6 @@ Nguyên tắc bắt buộc từ nay:
 
 ## Cập nhật TASK-61 xếp sau TASK-60 (25/12/2026)
 - TASK-61 nghiệm thu live TASK-32 trên bản test xếp sau TASK-60 Array thật, duyệt [TASK61-APPROVE-20261225-0012], chưa giao; không tự mở giai đoạn 1, không cần key AI/bản vẽ thật.
+
+## Cập nhật TASK-60 Array thật — CHỜ REVIEW (25/12/2026 đêm)
+- Array thật bản test đạt phần kiểm: 50 lam bbox7450x1100x5 pitch150 gap50, undo/redo/autosave/reload, fps45.4, desktop/phone390 sáng/tối; ca200 fps44.4; arrayTools14/14. Không sửa code/deploy, evidence TASK-60-evidence. TASK-60/17/34 WAITING_REVIEW, TASK-61 chưa giao.

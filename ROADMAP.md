@@ -158,3 +158,6 @@ packages/web ──> packages/builder ──> packages/app ───────
 ## Cập nhật TASK-59 DONE + giao TASK-60 (25/12/2026)
 - Kiểm chéo muse quản lý ĐẠT: diff code đúng commandContext, tự chạy lại test 33/33, tự xem evidence phone390 sáng/tối + desktop sáng panel không chồng, live 200 version `aaad77e7`. Đóng TASK-59 DONE; TASK-28 giữ WAITING_REVIEW (toast phone/Safari/bản thật CHƯA KIỂM).
 - TASK-61 nghiệm thu live TASK-32 Boolean Cut qua run_program/agent xếp sau TASK-60 Array thật (hai luồng cùng đóng TASK-59, đã chốt số tránh trùng), duyệt [TASK61-APPROVE-20261225-0012], chưa giao.
+
+## Cập nhật TASK-60 Array thật — CHỜ REVIEW (25/12/2026 đêm)
+- Nghiệm thu live Array bản test TASK60-array-test: lam 100x1100x5, ribbon Array Linear offsetX150 count50, tổng 50 lam (gốc + folder 49), bbox 7450x1100x5 pitch150 gap50, undo 1 bước/redo, autosave server nodes52/reload giữ, fps45.4, desktop/phone390 sáng/tối không tràn; ca200 folder199+gốc fps44.4; arrayTools 14/14. Không sửa code/deploy. Evidence docs/tasks/TASK-60-evidence/. TASK-60/17/34 giữ WAITING_REVIEW chờ kiểm chéo, TASK-61 xếp sau chưa giao.

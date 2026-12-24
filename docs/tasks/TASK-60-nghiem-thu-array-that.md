@@ -16,3 +16,14 @@ Trạng thái: ĐÃ GIAO — chờ ai thợ xác nhận nhận thi công. TASK-5
 
 ## Duyệt commit/push/deploy
 [TASK60-APPROVE-20261225-0015] Muse quản lý duyệt ai thợ push commit đóng/giao, nghiệm thu Array thật bản test, sửa hẹp nếu lỗi thật kèm test, commit/push dev, deploy frontend CAD nếu sửa code, kiểm health/version/rollback + evidence live desktop/phone sáng/tối. Không đụng bản vẽ/link thật, Dự án 2/3, server Go; không lộ token.
+
+## BÀN GIAO — CHỜ REVIEW (25/12/2026 đêm ICT)
+- Push trước: HEAD 474d1237 push origin/dev EXIT:0 (5fd875ba..474d1237, gồm aaef03f0). Live health 200, version codeShort aaad77e7, appVersion 0.8.0. Không sửa code, không deploy (không lỗi thật).
+- Bản vẽ test riêng TASK60-array-test (tài khoản test TASK51, Chrome headless CDP profile riêng, không ghi token): 1 lam TASK60-Lam 100x1100x5. Chọn lam trên cây, click ribbon Sao chép mảng (Array) thật, panel Linear offsetX=150 offsetY/Z=0 count=50, click nút áp dụng thật. CREATE_MS 3532 (gồm chờ script), cây: TASK60-Lam gốc + folder Mảng TASK60-Lam (49) = tổng 50 lam. FPS hover 181 frame/3991ms = 45.4fps (SwiftShader headless, chuột thật CHƯA KIỂM).
+- Server sau autosave 60s: serverVersion 8, nodes 52 (root + lam gốc + folder + 49 copy), lamTotal 50, tx 50..7400, bbox 7450x1100x5, pitch min/max 150, gap 50. Console Auto-saved document: TASK60-array-test.
+- Undo Cmd+Z đúng 1 bước: cây về 1 TASK60-Lam. Redo Cmd+Y: folder Mảng TASK60-Lam (49) trở lại. Reload qua Home mở lại: labels TASK60-Lam + Mảng TASK60-Lam (49), server nodes 52 không trùng/mất.
+- Desktop 1280x813 sáng/tối: overflowX=false scrollW=1280, bg tối rgb(24,24,24) sáng rgb(238,238,238), evidence task60-desktop-dark/light-array50.png tự xem mảng lam đỏ đều.
+- Phone390x844 sáng/tối: overflowX=false scrollW=390, mở bản vẽ thấy mảng, click viewport chọn 1 lam viền xanh (ảnh sáng), toolbar trượt ngang, badge/command không chồng. Điện thoại/Safari thật CHƯA KIỂM.
+- Ca 200 riêng: count=200 offsetX=150, folder Mảng TASK60-Lam (199) + gốc = 200, CREATE_MS 3555, FPS 178/4007ms=44.4fps, evidence task60-desktop-dark-array200.png. Bản test sau ca này giữ mảng 200.
+- Test: arrayTools.test.ts 14/14 PASS (plan tràn 50x100/1080 feasible=false, chặn apply không planId/hết hạn/lệch/count>200, benchmark 50/200). Không sửa code nên không tsc/Biome/deploy.
+- Evidence: docs/tasks/TASK-60-evidence/ live-log.txt + desktop/phone sáng/tối + before/undo/reload/array200. Dừng CHỜ REVIEW, không tự đóng TASK-60/17/34. TASK-61 xếp sau chưa giao.

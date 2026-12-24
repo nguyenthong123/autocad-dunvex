@@ -206,3 +206,5 @@
 - Trên tài khoản/bản vẽ test riêng, live `804a620b` rồi sửa/deploy `9b0106e2`: Home mở đúng A/B/A lần 2; cây Cha/Con đúng indent; 1 click mắt ẩn/hiện cả 3 Lam; ISOLATE ẩn 7/SHOWALL hiện 8; gom `*_copy` thành `Mảng TASK56-Array (3)`; BOM Đang chọn SL3 3.00m 1.50m², Toàn bộ 3 dòng tổng 8/9.00m/4.25m², đơn giá 200000 thành tiền 600.000đ, CSV UTF-8 BOM `efbbbf` không mojibake, copy báo giá đúng, alias TK + ribbon đúng. Chi tiết/evidence `docs/tasks/TASK-56-evidence/`.
 - Lỗi thật phone390 dialog BOM tràn do `min-width:760px` đã sửa hẹp + test 6/6 + deploy release `20261224_145244_9b0106e2` rollback `20261224_140002_804a620b`, kiểm lại phone390 sáng/tối trong màn overflowX=false overlap=false.
 - CHƯA KIỂM: lệnh Array tạo mảng thật, kéo-thả cây, cây panel phone390 display:none, điện thoại/Safari thật. Không tự đóng DONE.
+
+- TASK-60 (25/12/2026 đêm): Array tạo mảng thật đã nghiệm thu live bản test 50 lam (gốc+folder49) bbox7450 pitch150, undo/redo/autosave/reload, desktop/phone sáng/tối; evidence TASK-60-evidence. TASK-17 vẫn WAITING_REVIEW chờ kiểm chéo, còn kéo-thả cây/Safari thật CHƯA KIỂM.
