@@ -24,6 +24,7 @@ services:
       - PORT=3000
       - DATA_DIR=/data/storage
       - LLM_CREDENTIALS_ENCRYPTION_KEY=${LLM_CREDENTIALS_ENCRYPTION_KEY:-}
+      - CAD_GO_AUTH_URL=${CAD_GO_AUTH_URL:-https://35.254.44.187.sslip.io}
     command: ["node", "server/storageServer.mjs"]
     restart: unless-stopped
     deploy:
