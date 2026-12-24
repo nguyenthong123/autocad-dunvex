@@ -26,6 +26,22 @@ rs.mock("../src/home/home.module.css", () => ({
     recentItemTitle: "home-recent-title",
     recentItemDate: "home-recent-date",
     deleteButton: "home-delete-btn",
+    right: "home-right",
+    page: "home-page",
+    header: "home-header",
+    welcome: "home-welcome",
+    subtitle: "home-subtitle",
+    contentRow: "home-content-row",
+    recentColumn: "home-recent-column",
+    sectionTitle: "home-section-title",
+    empty: "home-empty",
+    documents: "home-documents",
+    document: "home-document",
+    img: "home-img",
+    description: "home-description",
+    title: "home-title",
+    date: "home-date",
+    delete: "home-delete",
     authButton: "home-auth-btn",
     userMenu: "home-user-menu",
     userName: "home-user-name",
@@ -123,5 +139,55 @@ describe("Home — Multi-document switching (TASK-17)", () => {
         expect(pubCalls.some((c) => c.channel === "showPermanent")).toBe(true);
         expect(mockApp.openDocument).toHaveBeenCalledWith("doc-C");
         expect(mockApp.activeView.document.id).toBe("doc-C");
+    });
+
+    test("loadRecentDocuments renders saved drawings newest first, deduped, plus open ones", async () => {
+        mockApp.storage.page = rs.fn().mockResolvedValue([
+            { id: "doc-old", name: "Bản cũ", date: 1000 },
+            { id: "doc-new", name: "Bản mới", date: 3000 },
+            { id: "doc-new", name: "Bản mới (trùng cũ)", date: 2000 },
+        ]);
+        const body = document.createElement("div");
+        await (home as any).loadRecentDocuments(body);
+
+        expect(mockApp.storage.page).toHaveBeenCalledWith("chili3d-db", "recents", 0);
+        const titles = [...body.querySelectorAll(".home-title")].map((x) => x.textContent);
+        // Open documents doc-A/doc-B have no recents entry yet but must show;
+        // saved ones follow newest-first and the duplicate id appears once.
+        expect(titles).toContain("Dự án A");
+        expect(titles).toContain("Dự án B");
+        expect(titles.indexOf("Bản mới")).toBeLessThan(titles.indexOf("Bản cũ"));
+        expect(titles.filter((t) => t?.startsWith("Bản mới"))).toHaveLength(1);
+        expect(body.querySelector(".home-empty")).toBeNull();
+    });
+
+    test("loadRecentDocuments pages until a short page so nothing is cut", async () => {
+        mockApp.documents = new Set();
+        const firstPage = Array.from({ length: 20 }, (_, i) => ({
+            id: `doc-${i}`,
+            name: `Bản ${i}`,
+            date: 1000 + i,
+        }));
+        mockApp.storage.page = rs
+            .fn()
+            .mockResolvedValueOnce(firstPage)
+            .mockResolvedValueOnce([{ id: "doc-last", name: "Bản cuối", date: 9999 }]);
+        const body = document.createElement("div");
+        await (home as any).loadRecentDocuments(body);
+
+        expect(mockApp.storage.page).toHaveBeenCalledTimes(2);
+        const titles = [...body.querySelectorAll(".home-title")].map((x) => x.textContent);
+        expect(titles).toHaveLength(21);
+        expect(titles[0]).toBe("Bản cuối");
+    });
+
+    test("loadRecentDocuments shows the empty state when nothing is saved or open", async () => {
+        mockApp.documents = new Set();
+        mockApp.storage.page = rs.fn().mockResolvedValue([]);
+        const body = document.createElement("div");
+        await (home as any).loadRecentDocuments(body);
+
+        expect(body.querySelector(".home-empty")).not.toBeNull();
+        expect(body.querySelector(".home-documents")).toBeNull();
     });
 });

@@ -1,8 +1,17 @@
 // Part of the Chili3d Project, under the AGPL-3.0 License.
 // See LICENSE file in the project root for full license information.
 
-import { type I18nKeys, type IApplication, Localize, ObservableCollection, PubSub } from "@chili3d/core";
-import { a, button, collection, div, label, span, svg } from "@chili3d/element";
+import {
+    Constants,
+    I18n,
+    type I18nKeys,
+    type IApplication,
+    Localize,
+    Logger,
+    ObservableCollection,
+    PubSub,
+} from "@chili3d/core";
+import { a, button, collection, div, img, label, span, svg } from "@chili3d/element";
 import {
     ensureAuthSession,
     getAuthUser,
@@ -16,6 +25,13 @@ import { LanguageSelector } from "./languageSelector";
 import { Navigation3DSelector } from "./navigation3DSelector";
 import { OrbitModeSelector } from "./orbitModeSelector";
 import { ThemeSelector } from "./themeSelector";
+
+interface RecentDocument {
+    id: string;
+    name: string;
+    date: number;
+    image?: string;
+}
 
 interface ApplicationCommand {
     display: I18nKeys;
@@ -236,7 +252,138 @@ export class Home extends HTMLElement {
                     div({ className: style.welcome, textContent: new Localize("home.welcome") }),
                     div({ className: style.subtitle, textContent: new Localize("home.welcome.subtitle") }),
                 ),
+                div({ className: style.contentRow }, this.recentDocumentsSection()),
             ),
+        );
+    }
+
+    private _recentsLoadSeq = 0;
+
+    private recentDocumentsSection() {
+        const body = div({});
+        const load = () => {
+            this.loadRecentDocuments(body).catch((error) => {
+                Logger.warn(`home: recent documents could not be loaded: ${String(error)}`);
+            });
+        };
+        load();
+        // The list is account-scoped in storage, so an account switch while
+        // Home is open must reload it instead of showing the old account's.
+        PubSub.default.sub("authChanged", load);
+        return div(
+            { className: style.recentColumn },
+            div({ className: style.sectionTitle, textContent: new Localize("home.recent") }),
+            body,
+        );
+    }
+
+    private async loadRecentDocuments(body: HTMLElement) {
+        const seq = ++this._recentsLoadSeq;
+        const byId = new Map<string, RecentDocument>();
+        try {
+            // page() returns 20 at a time; keep going so no saved drawing is
+            // silently cut from Home.
+            for (let page = 0; ; page++) {
+                const items = await this.app.storage.page(Constants.DBName, Constants.RecentTable, page);
+                for (const item of items ?? []) {
+                    if (typeof item?.id !== "string" || item.id === "") continue;
+                    const recent: RecentDocument = {
+                        id: item.id,
+                        name: typeof item.name === "string" && item.name !== "" ? item.name : item.id,
+                        date: typeof item.date === "number" ? item.date : 0,
+                        image: typeof item.image === "string" ? item.image : undefined,
+                    };
+                    const existing = byId.get(recent.id);
+                    if (!existing || recent.date >= existing.date) byId.set(recent.id, recent);
+                }
+                if (!items || items.length < 20) break;
+            }
+        } catch (error) {
+            Logger.warn(`home: recent documents page failed: ${String(error)}`);
+        }
+        // A drawing that is open right now must be reachable from Home even
+        // if its recents entry failed to write during save.
+        for (const document of this.app.documents ?? []) {
+            if (!byId.has(document.id)) {
+                byId.set(document.id, { id: document.id, name: document.name, date: Date.now() });
+            }
+        }
+        if (seq !== this._recentsLoadSeq) return;
+        const recents = [...byId.values()].sort((x, y) => y.date - x.date);
+        body.innerHTML = "";
+        if (recents.length === 0) {
+            body.append(div({ className: style.empty, textContent: new Localize("home.recent.empty") }));
+            return;
+        }
+        body.append(
+            div(
+                { className: style.documents },
+                ...recents.map((item) => this.recentDocumentCard(item, body)),
+            ),
+        );
+    }
+
+    private recentDocumentCard(item: RecentDocument, body: HTMLElement) {
+        const dateText =
+            item.date > 0
+                ? new Date(item.date).toLocaleDateString("vi-VN", {
+                      day: "2-digit",
+                      month: "2-digit",
+                      year: "numeric",
+                  })
+                : "";
+        return div(
+            {
+                className: style.document,
+                title: item.name,
+                onclick: () => this.handleDocumentClick(item),
+            },
+            item.image
+                ? img({ className: style.img, src: item.image, alt: item.name })
+                : div({ className: style.img }),
+            div(
+                { className: style.description },
+                span({ className: style.title, textContent: item.name }),
+                span({ className: style.date, textContent: dateText }),
+            ),
+            svg({
+                icon: "icon-delete",
+                className: style.delete,
+                title: "Xoá bản vẽ",
+                onclick: (event: PointerEvent) => {
+                    event.stopPropagation();
+                    this.deleteRecentDocument(item, body).catch((error) => {
+                        Logger.warn(`home: delete document failed: ${String(error)}`);
+                    });
+                },
+            }),
+        );
+    }
+
+    private async deleteRecentDocument(item: RecentDocument, body: HTMLElement) {
+        if (!window.confirm(`Xoá bản vẽ "${item.name}"?`)) return;
+        await this.app.storage.delete(Constants.DBName, Constants.RecentTable, item.id);
+        await this.app.storage.delete(Constants.DBName, Constants.DocumentTable, item.id);
+        await this.loadRecentDocuments(body);
+    }
+
+    private handleDocumentClick(item: RecentDocument) {
+        const view = this.app.views.find((v) => v.document.id === item.id);
+        if (view) {
+            this.app.activeView = view;
+            PubSub.default.pub("displayHome", false);
+            return;
+        }
+        PubSub.default.pub(
+            "showPermanent",
+            async () => {
+                const document = await this.app.openDocument(item.id);
+                if (document) {
+                    PubSub.default.pub("displayHome", false);
+                }
+            },
+            "toast.excuting{0}",
+            I18n.translate("command.doc.open"),
         );
     }
 }
