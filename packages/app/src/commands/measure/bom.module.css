@@ -3,8 +3,8 @@
     flex-direction: column;
     gap: 12px;
     width: 100%;
-    min-width: 760px;
-    max-width: 950px;
+    min-width: 0;
+    max-width: min(950px, calc(100vw - 32px));
     color: var(--foreground-color);
     box-sizing: border-box;
 }
@@ -171,4 +171,35 @@
     text-align: center;
     color: var(--secondary-foreground-color, #888);
     font-size: 14px;
+}
+
+@media (max-width: 640px) {
+    .scopeBar,
+    .summaryBar,
+    .actionsBar {
+        flex-wrap: wrap;
+    }
+
+    .summaryBar {
+        justify-content: flex-start;
+        gap: 4px 12px;
+        padding: 10px 12px;
+    }
+
+    .actionsBar {
+        justify-content: flex-start;
+    }
+
+    .table {
+        font-size: 12px;
+    }
+
+    .table th,
+    .table td {
+        padding: 6px 8px;
+    }
+
+    .numberInput {
+        width: 72px;
+    }
 }

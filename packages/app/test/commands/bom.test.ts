@@ -1,6 +1,8 @@
 // Part of the Chili3d Project, under the AGPL-3.0 License.
 // See LICENSE file in the project root for full license information.
 
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { Annotation, BoundingBox, FolderNode, Material, PubSub, XYZ } from "@chili3d/core";
 import { createMockApplication, TestDocument } from "@chili3d/core/test-utils";
 import { describe, expect, test } from "@rstest/core";
@@ -105,6 +107,20 @@ describe("BomCommand and computeBomReport", () => {
         } finally {
             PubSub.default.remove("showDialog", sub);
         }
+    });
+
+    test("BOM dialog container fits a 390px phone viewport (TASK-56)", () => {
+        const css = readFileSync(
+            join(process.cwd(), "packages/app/src/commands/measure/bom.module.css"),
+            "utf8",
+        );
+        const container = css.match(/\.container\s*\{([^}]*)\}/)?.[1] ?? "";
+        const minWidth = container.match(/min-width:\s*(\d+)px/);
+        // A fixed min-width wider than the phone forces the whole dialog to scroll sideways.
+        expect(minWidth === null || Number(minWidth[1]) <= 390).toBe(true);
+        expect(container).toContain("calc(100vw - 32px)");
+        const phone = css.match(/@media \(max-width: 640px\) \{([\s\S]*)\}\s*$/)?.[1] ?? "";
+        expect(phone).toContain("flex-wrap: wrap");
     });
 
     test("BomCommand.execute should invoke showBomDialog", async () => {
