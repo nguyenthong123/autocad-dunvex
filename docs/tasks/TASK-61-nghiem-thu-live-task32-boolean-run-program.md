@@ -15,3 +15,14 @@ Trạng thái: ĐÃ GIAO — TASK-60 DONE sau kiểm chéo muse quản lý 25/12
 
 ## Duyệt commit/push/deploy
 [TASK61-APPROVE-20261225-0012] Muse quản lý duyệt ai thợ push commit đóng/giao, nghiệm thu live TASK-32 trên bản test; lỗi thật thì sửa hẹp kèm test, commit/push dev, deploy frontend CAD, kiểm health/version/rollback + evidence live desktop/phone sáng/tối. Không đụng bản vẽ/link thật, Dự án 2/3, server Go; không lộ token.
+
+## BÀN GIAO TASK-61 — CHỜ REVIEW (25/12/2026 đêm ICT)
+- Push bước đầu: HEAD 82b36727 push origin/dev EXIT:0 (56f44d59..82b36727), cây sạch trước nghiệm thu. Live /health 200 ok, /version.json codeShort aaad77e7. Không lỗi thật nên không sửa code, không deploy, không rollback cần ghi.
+- Đường agent thật: tài khoản test TASK51, bản vẽ TASK61-boolean-run-program-test, Chrome headless CDP profile riêng, MCP link test write riêng đã thu hồi (200; POST /mcp sau thu hồi 401), 45 tools có run_program. Không key AI/chat AI, không bản vẽ/link thật, không Dự án 2/3, không server Go.
+- Cảnh run_program: tường 3000x370x1200 vol 1.332.000.000 faces 6; dao xuyên 600x610x800 vol 292.800.000 faces 6; Shell wire U hở prism faces 3 shapeKind shell; nodeCount 9.
+- Ca âm (nodeCount 9, volume tường nguyên 1.332.000.000 faces 6 sau mỗi ca): dao lệch X[1700,2300] lỗi does-not-intersect vol trước=sau; dao blind Y[-120,200] throughCut:true lỗi failed through-cut verification Status: unverified; tool Shell và target Shell đều lỗi đích danh "is a Shell, not a solid body".
+- Cut xuyên throughCut:true: created TASK61-TuongCatXuyen, removed TASK61-Tuong + TASK61-DaoXuyen, throughVerified:true status:verified penetrationAxis:y probedPointsCount:15, volume sau 1.154.400.000 (giảm 177.600.000) faces 10, containsPoint lỗ=false/điểm đặc=true, nodeCount 9→8. Autosave serverVersion 3, reload giữ node compound + lỗ xuyên (tự xem ảnh).
+- Desktop1280 + phone390 sáng/tối: overflowX=false, lỗ xuyên rõ, badge AI bridge không chồng COMMAND (tự xem ảnh). Evidence `docs/tasks/TASK-61-evidence/` live-log.txt + before/negatives/after-cut desktop sáng/tối, phone390 sáng/tối, reload, transform-agent before/after.
+- Transform: bản TASK61-transform-test node Extrude có sẵn bị governance PERMISSION_DENIED protected source (ghi thật). Bản TASK61-transform-agent-test node agent tự tạo: tường Y[1000,1370], dao Y[-120,490], transform_node +1000Y committed, booleanCut verified probed 15 vol 1.154.400.000 faces 10 — chứng minh boolean áp worldTransform; bbox query sau transform vẫn local Y[-120,490] (ghi rõ). Xoay transform CHƯA KIỂM.
+- Test liên quan: rstest capabilityEngine + app boolean commands/bodys 108/108 PASS (77+26+5).
+- CHƯA KIỂM: điện thoại/Safari thật, chuột/tap thật, bản vẽ thật, chat AI/key thật, xoay transform, sửa node có sẵn protected (cần plan duyệt UI). Dừng CHỜ REVIEW, không tự đóng TASK-61/32.

@@ -107,3 +107,8 @@ Các điểm trên xác nhận luồng AI thiếu một số bảo vệ/kiểm c
 - Full suite lần 1: rstest 624 file pass / 1 file FAIL `mcp-server/test/server.test.mjs` (No tests found — rstest nhặt file node:test), 10.417 test pass / 1 skipped. File MCP chạy đúng runner `node --test` pass 13/13. Đã sửa tối thiểu: `rstest.config.ts` exclude thêm `mcp-server/**` (như `server/**`) và `package.json` thêm file MCP vào lệnh `node --test` của `npm test` để không mất coverage. Chạy lại full sau sửa: rstest 624 file pass / 1 skipped, 10.417 test pass / 1 skipped; node --test server+MCP 48/48 pass; `npm run test` exit 0.
 - Biome check (không --write) trên ai/app-commands/ui-project/three/server: exit 0, 224 warnings + 893 infos có sẵn, không tự sửa hàng loạt.
 - Trạng thái giữ `[?] WAITING_REVIEW`, không chuyển DONE, chưa commit/push/deploy trong lượt này.
+
+## BÀN GIAO BỔ SUNG TASK-61 25/12/2026 — nghiệm thu live run_program/agent bản test (CHỜ REVIEW, không tự đóng)
+- Bản test TASK61-boolean-run-program-test qua MCP link test riêng (đã thu hồi): tường 3000x370x1200 vol 1.332.000.000 faces 6, dao xuyên throughCut:true verified probed 15, vol sau 1.154.400.000 faces 10, created/removed đúng, autosave/reload giữ, desktop1280/phone390 sáng/tối lỗ xuyên rõ.
+- Ca âm: dao không giao lỗi does-not-intersect; blind lỗi Status: unverified; tool/target Shell lỗi đích danh; node/volume tường nguyên sau mỗi ca âm.
+- Transform dịch +1000Y trên node agent tự tạo: cut verified (boolean áp worldTransform). Node có sẵn protected bị governance chặn, xoay CHƯA KIỂM, bản vẽ thật/chat AI/điện thoại thật CHƯA KIỂM. Test 108/108. Evidence `docs/tasks/TASK-61-evidence/`. Giữ `[?] WAITING_REVIEW`.

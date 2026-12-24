@@ -165,3 +165,6 @@ packages/web ──> packages/builder ──> packages/app ───────
 ## Cập nhật TASK-60 DONE + giao TASK-61 (25/12/2026 đêm)
 - TASK-60 kiểm chéo đạt, đóng DONE: diff docs/evidence không code, tự xem evidence mảng 50 desktop/phone sáng/tối + ca 200, live-log nodes52/bbox7450/pitch150/gap50/undo-redo/reload/fps45.4-44.4, tự chạy arrayTools 14/14, live health ok version aaad77e7. TASK-17/34 giữ WAITING_REVIEW (Safari/chuột thật/tree drag CHƯA KIỂM).
 - Giao TASK-61 nghiệm thu live TASK-32 Boolean Cut qua run_program/agent trên bản test, duyệt [TASK61-APPROVE-20261225-0012], dừng CHỜ REVIEW, không tự đóng TASK-61/32.
+
+## Cập nhật TASK-61 nghiệm thu live TASK-32 Boolean Cut qua run_program — CHỜ REVIEW (25/12/2026 đêm)
+- Push 82b36727 origin/dev EXIT:0, live health 200 version aaad77e7. Bản test TASK61 qua MCP link test riêng đã thu hồi: cut xuyên throughCut:true verified probed15 vol 1.332.000.000→1.154.400.000 faces 6→10, created/removed đúng, autosave/reload giữ; ca âm không giao/blind/Shell tool-target đều lỗi đích danh, node/volume nguyên; transform dịch +1000Y node agent tự tạo cut verified; desktop1280/phone390 sáng/tối lỗ xuyên rõ overflowX=false; test 108/108. Không sửa code/deploy. Evidence docs/tasks/TASK-61-evidence/. TASK-61/32 giữ WAITING_REVIEW chờ kiểm chéo; điện thoại/Safari/bản thật/chat AI/xoay transform CHƯA KIỂM.
