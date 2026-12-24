@@ -1,0 +1,37 @@
+  Rstest v0.10.0
+
+(node:5346) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ packages/storage/test/agentOps.test.ts (3)
+
+log | packages/ai/test/entityTools.test.ts > batch_add_entities > adds annotations together and returns each created id
+history added MCP batch add entities
+
+ ✓ packages/ui/test/themeSelector.test.ts (4)
+ ✓ packages/ai/test/entityTools.test.ts (2)
+
+ Test Files 3 passed
+      Tests 9 passed
+   Duration 1.66s (build 763ms, tests 894ms)
+
+RSTEST_EXIT:0
+(node:5885) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ TASK-45 dot 3: agent writes via MCP link, app pulls delta, idempotent, isolated (5.233417ms)
+(node:5886) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ local profile + change password (272.211625ms)
+✔ local MCP link create/list/copy-after-reload/verify/revoke, list never leaks token (115.297041ms)
+✔ Go mode proxies with encrypted session and strips fresh token (230.113209ms)
+✔ Go mode MCP link copy after reload; old link without stored copy is explicit (340.023917ms)
+✔ Go mode without stored session asks re-login (48.946167ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1069.240292
+NODE_EXIT:0
+TSC_EXIT:0

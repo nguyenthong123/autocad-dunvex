@@ -1,0 +1,178 @@
+docId eN6XR_DV1DOl91THTzvVu account task51testmy1igrs7 link TASK51-agent-op-test
+baseline-doc 200 name Dự án 1 nodes 1 names [ 'Dự án 1' ] serverVersion 1
+rename-doc-put 200 {"ok":true,"version":2}
+rename-recent-put 200 {"ok":true}
+after-rename-doc 200 name TASK51-agent-op-test nodes 1 names [ 'TASK51-agent-op-test' ] serverVersion 2
+pull-baseline { status: 200, ops: [], cursor: 0, error: undefined }
+open-initial recent-click TASK51-agent-op-test
+open-initial badge Đồng bộ agent: đã cập nhật
+open-initial cursor-keys []
+open-initial body-has-task51 true
+initial-sync badge-ok Đồng bộ agent: đã cập nhật
+before-add nodes 1 [ 'TASK51-agent-op-test' ]
+post-add { status: 201, ok: true, id: 'task51-add-my1j0dee', seq: 6 }
+add-applied badge-ok Agent: đã thêm 2 chi tiết · đã lưu
+after-add nodes 3 [ 'TASK51-agent-op-test', 'TASK51-text', 'TASK51-rect' ] delta 2
+after-add cursor-keys [
+  [
+    'dunvex_agent_ops_cursor:62ebd51b241fa4158311efc5bdd4ad89:eN6XR_DV1DOl91THTzvVu',
+    '6'
+  ]
+]
+pull-after-add-cursor { status: 200, ops: [], cursor: 6, error: undefined }
+screenshot /tmp/task51-accept-added.png
+reload-after-add recent-click TASK51-agent-op-test
+reload-after-add badge Đồng bộ agent: đã cập nhật
+reload-after-add cursor-keys [
+  [
+    'dunvex_agent_ops_cursor:62ebd51b241fa4158311efc5bdd4ad89:eN6XR_DV1DOl91THTzvVu',
+    '6'
+  ]
+]
+reload-after-add body-has-task51 true
+reload-after-add badge Đồng bộ agent: đã cập nhật cursor [
+  [
+    'dunvex_agent_ops_cursor:62ebd51b241fa4158311efc5bdd4ad89:eN6XR_DV1DOl91THTzvVu',
+    '6'
+  ]
+]
+after-reload-add nodes 3 [ 'TASK51-agent-op-test', 'TASK51-text', 'TASK51-rect' ]
+text-node {
+  id: 'pbEMRPkeuISs3qfRnukU5',
+  name: 'TASK51-text',
+  cls: 'TextAnnotation'
+}
+post-update { status: 201, ok: true, id: 'task51-update-my1j0dee', seq: 7 }
+update-applied badge-ok Agent: đã cập nhật 1 chi tiết · đã lưu
+after-update nodes 3 [ 'TASK51-agent-op-test', 'TASK51-text-updated', 'TASK51-rect' ]
+reload-after-update recent-click TASK51-agent-op-test
+reload-after-update badge Đồng bộ agent: đã cập nhật
+reload-after-update cursor-keys [
+  [
+    'dunvex_agent_ops_cursor:62ebd51b241fa4158311efc5bdd4ad89:eN6XR_DV1DOl91THTzvVu',
+    '7'
+  ]
+]
+reload-after-update body-has-task51 true
+after-reload-update nodes 3 [ 'TASK51-agent-op-test', 'TASK51-text-updated', 'TASK51-rect' ] badge Đồng bộ agent: đã cập nhật
+post-delete { status: 201, ok: true, id: 'task51-delete-my1j0dee', seq: 8 }
+delete-applied badge-ok Agent: đã xoá 1 chi tiết · đã lưu
+after-delete nodes 2 [ 'TASK51-agent-op-test', 'TASK51-rect' ]
+reload-after-delete recent-click TASK51-agent-op-test
+reload-after-delete badge Đồng bộ agent: đã cập nhật
+reload-after-delete cursor-keys [
+  [
+    'dunvex_agent_ops_cursor:62ebd51b241fa4158311efc5bdd4ad89:eN6XR_DV1DOl91THTzvVu',
+    '8'
+  ]
+]
+reload-after-delete body-has-task51 true
+after-reload-delete nodes 2 [ 'TASK51-agent-op-test', 'TASK51-rect' ] badge Đồng bộ agent: đã cập nhật cursor [
+  [
+    'dunvex_agent_ops_cursor:62ebd51b241fa4158311efc5bdd4ad89:eN6XR_DV1DOl91THTzvVu',
+    '8'
+  ]
+]
+pull-final-cursor { status: 200, ops: [], cursor: 8, error: undefined }
+screenshot /tmp/task51-accept-desktop.png
+desktop-dark theme-click Tối 1
+desktop-dark recent-click TASK51-agent-op-test
+desktop-dark badge Đồng bộ agent: đã cập nhật
+desktop-dark cursor-keys [
+  [
+    'dunvex_agent_ops_cursor:62ebd51b241fa4158311efc5bdd4ad89:eN6XR_DV1DOl91THTzvVu',
+    '8'
+  ]
+]
+desktop-dark body-has-task51 true
+desktop-dark bg rgb(24, 24, 24) overflowX false innerWidth 1280
+screenshot /tmp/task51-accept-desktop-dark.png
+phone-light theme-click Sáng 1
+phone-light recent-click TASK51-agent-op-test
+phone-light badge Đồng bộ agent: đã cập nhật
+phone-light cursor-keys [
+  [
+    'dunvex_agent_ops_cursor:62ebd51b241fa4158311efc5bdd4ad89:eN6XR_DV1DOl91THTzvVu',
+    '8'
+  ]
+]
+phone-light body-has-task51 true
+phone-light bg rgb(24, 24, 24) overflowX false innerWidth 390
+screenshot /tmp/task51-accept-phone-light.png
+phone-dark theme-click Tối 1
+phone-dark recent-click TASK51-agent-op-test
+phone-dark badge Đồng bộ agent: đã cập nhật
+phone-dark cursor-keys [
+  [
+    'dunvex_agent_ops_cursor:62ebd51b241fa4158311efc5bdd4ad89:eN6XR_DV1DOl91THTzvVu',
+    '8'
+  ]
+]
+phone-dark body-has-task51 true
+phone-dark bg rgb(24, 24, 24) overflowX false innerWidth 390
+screenshot /tmp/task51-accept-phone-dark.png
+desktop-light theme-click Sáng 1
+desktop-light recent-click TASK51-agent-op-test
+desktop-light badge Đồng bộ agent: đã cập nhật
+desktop-light cursor-keys [
+  [
+    'dunvex_agent_ops_cursor:62ebd51b241fa4158311efc5bdd4ad89:eN6XR_DV1DOl91THTzvVu',
+    '8'
+  ]
+]
+desktop-light body-has-task51 true
+desktop-light bg rgb(24, 24, 24) overflowX false innerWidth 1280
+screenshot /tmp/task51-accept-desktop-light.png
+profile-click true
+profile-has-link true
+profile-buttons [
+  'Trang cá nhân',  'Đăng xuất',
+  'Tạo bản vẽ mới', 'Mở bản vẽ',
+  'Wechat',         'Đăng xuất',
+  'Lỗi: 0',         '×',
+  'Đổi mật khẩu',   'Tạo link',
+  'Sao chép lại',   'Thu hồi'
+]
+revoke-click 1
+confirm-buttons [
+  'Trang cá nhân',
+  'Đăng xuất',
+  'Tạo bản vẽ mới',
+  'Mở bản vẽ',
+  'Wechat',
+  'Đăng xuất',
+  'Lỗi: 0',
+  '×',
+  'Đổi mật khẩu',
+  'Tạo link',
+  'Sao chép lại',
+  'Xác nhận thu hồi?'
+]
+confirm-click true
+profile-after-revoke-has-revoked true
+screenshot /tmp/task51-accept-revoked.png
+post-after-ui-revoke { status: 401, error: 'unauthorized' }
+pull-with-revoked-link { status: 401, ops: [], cursor: undefined, error: 'unauthorized' }
+console-tail [
+  'log: _outbox store get objects success',
+  'log: initializing wasm occ',
+  'log: initializing parametric',
+  'log: initializing three',
+  'log: initializing MainWindow',
+  'log: Loaded shortcuts profile: Chili3d',
+  'log: CommandService registed',
+  'log: HotkeyService registed',
+  'log: CommandService started',
+  'log: HotkeyService started',
+  'warning: Application: The property "activeView" is not initialized, and no default value is provided',
+  'warning: Application: The property "activeView" is not initialized, and no default value is provided',
+  'log: Application build completed',
+  'warning: Application: The property "activeView" is not initialized, and no default value is provided',
+  'warning: Application: The property "activeView" is not initialized, and no default value is provided',
+  'warning: Application: The property "activeView" is not initialized, and no default value is provided',
+  'warning: Application: The property "activeView" is not initialized, and no default value is provided',
+  'warning: Application: The property "activeView" is not initialized, and no default value is provided',
+  'warning: Application: The property "activeView" is not initialized, and no default value is provided',
+  'warning: Application: The property "activeView" is not initialized, and no default value is provided'
+]
+ACCEPT_DONE baseline 1 finalNodes 2

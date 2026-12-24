@@ -1,0 +1,57 @@
+desktop-light select {
+  before: 'system',
+  after: 'light',
+  options: [
+    [ 'light', 'Sáng' ],
+    [ 'dark', 'Tối' ],
+    [ 'system', 'Theo hệ thống' ]
+  ]
+}
+desktop-light home-bg rgb(238, 238, 238)
+desktop-light recent-click true
+desktop-light badge Đồng bộ agent: đã cập nhật
+desktop-light bg rgb(238, 238, 238) color rgb(51, 51, 51) overflowX false innerWidth 1280
+screenshot /tmp/task51-theme-desktop-light.png
+desktop-dark select {
+  before: 'light',
+  after: 'dark',
+  options: [
+    [ 'light', 'Sáng' ],
+    [ 'dark', 'Tối' ],
+    [ 'system', 'Theo hệ thống' ]
+  ]
+}
+desktop-dark home-bg rgb(24, 24, 24)
+desktop-dark recent-click true
+desktop-dark badge Đồng bộ agent: đã cập nhật
+desktop-dark bg rgb(24, 24, 24) color rgb(255, 255, 255) overflowX false innerWidth 1280
+screenshot /tmp/task51-theme-desktop-dark.png
+phone-light select {
+  before: 'dark',
+  after: 'light',
+  options: [
+    [ 'light', 'Sáng' ],
+    [ 'dark', 'Tối' ],
+    [ 'system', 'Theo hệ thống' ]
+  ]
+}
+phone-light home-bg rgb(238, 238, 238)
+phone-light recent-click true
+phone-light badge Đồng bộ agent: đã cập nhật
+phone-light bg rgb(238, 238, 238) color rgb(51, 51, 51) overflowX false innerWidth 390
+screenshot /tmp/task51-theme-phone-light.png
+phone-dark select {
+  before: 'light',
+  after: 'dark',
+  options: [
+    [ 'light', 'Sáng' ],
+    [ 'dark', 'Tối' ],
+    [ 'system', 'Theo hệ thống' ]
+  ]
+}
+phone-dark home-bg rgb(24, 24, 24)
+phone-dark recent-click true
+phone-dark badge Đồng bộ agent: đã cập nhật
+phone-dark bg rgb(24, 24, 24) color rgb(255, 255, 255) overflowX false innerWidth 390
+screenshot /tmp/task51-theme-phone-dark.png
+THEME_DONE

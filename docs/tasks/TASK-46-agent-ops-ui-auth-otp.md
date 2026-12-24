@@ -1,6 +1,6 @@
 # TASK-46: UI áp op agent + đăng ký/đăng nhập/quên mật khẩu OTP
 
-Trạng thái: WAITING_REVIEW — đã deploy; chưa đóng DONE tại TASK-50 vì OTP đúng mã qua hộp thư thật và UI tự áp op/reload trên document thật còn CHƯA KIỂM.
+Trạng thái: WAITING_REVIEW — đã deploy; UI tự áp op/reload + trong bản vẽ desktop/390 sáng/tối đã nghiệm thu đạt tại TASK-51 (24/12/2026); chưa đóng DONE vì OTP đúng mã qua hộp thư thật và điện thoại/Safari thật còn CHƯA KIỂM.
 
 ## Phạm vi
 1. App tự pull agent-ops theo cursor cho document đang mở, áp add_entities/delete_nodes/update_entities(note) vào document, lưu document (IndexedDB/outbox qua đường save hiện có), cursor chỉ tiến sau khi áp+lưu thành công, hiện trạng thái đồng bộ trên UI, không áp trùng khi mở lại.
@@ -34,3 +34,9 @@ Trạng thái: WAITING_REVIEW — đã deploy; chưa đóng DONE tại TASK-50 v
 ## RÀ ĐÓNG TASK-50 (24/12/2026) — CHƯA ĐÓNG DONE
 - Đã đạt: Go `981440b`, CAD `d074f01d`, release `20261224_084629_d074f01d`; test rstest 35/35, node 5/5; live OTP request/resend/sai mã/forgot/reset sai và agent-op POST/trùng/pull/anon; ẩn AI Assistant/API Key, logo DV.
 - Chưa đạt nghiệm thu gốc: OTP đúng mã qua hộp thư thật, UI tự áp op đúng 1 lần trên document thật đang mở + reload không trùng, trong bản vẽ desktop/phone sáng/tối, điện thoại/Safari. Giữ WAITING_REVIEW, giao phiếu kiểm hẹp riêng.
+
+## CẬP NHẬT TASK-51 (24/12/2026) — UI ÁP OP ĐẠT, VẪN WAITING_REVIEW
+- Bản vẽ test `TASK51-agent-op-test` (docId `eN6XR_DV1DOl91THTzvVu`, tài khoản test, Chrome SwiftShader): nền nodeCount=1; add seq=6 nodeCount 1→3 cursor 6; reload vẫn 3; update seq=7 nodeCount 3; reload vẫn 3; delete seq=8 nodeCount 3→2 cursor 8; reload vẫn 2, pull cuối 0 op. Badge áp/lưu đúng từng op, không trùng.
+- Trong bản vẽ desktop 1280 + viewport 390, sáng rgb(238,238,238)/tối rgb(24,24,24), overflowX=false; evidence `docs/tasks/TASK-51-evidence/`. Badge chồng nhẹ dòng Command, tối khó đọc — nợ giao diện chờ quản lý chốt.
+- Link MCP test đã thu hồi UI 2 bước, link cũ POST/GET 401. Test rstest 9/9, node 6/6, tsc exit 0.
+- Còn CHƯA KIỂM: OTP đúng mã qua hộp thư thật, điện thoại/Safari thật. Giữ WAITING_REVIEW, không đóng miệng.
