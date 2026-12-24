@@ -32,3 +32,9 @@ Benchmark browser thật 1k/10k/50k fps/RAM/sync trước-sau; bản vẽ mẫu 
 - Client ApiCloudStorage gzip payload >64KB (CompressionStream, fallback JSON); server readBody giải nén gzip, trần wire 10MB + trần giải nén 64MB chống zip-bomb; outbox gặp 413 park như conflict (PAYLOAD_TOO_LARGE), không retry vòng lặp nguyên cục. Giữ nguyên outbox/owner/conflict 409. Chưa tách chats/thumbnail (thumbnail đã là record recents riêng, document không chứa chats theo grep đợt khảo sát), autosave debounce/dirty thật chưa đổi — ghi nợ rõ.
 - Test: gzipBody 2/2 + profileMcp 4/4, outbox rstest 4/4 (gồm 413 không retry). Commit 6935ea18 push, deploy release 20261224_075518_6935ea18 exit 0, relay chạy lại (health trong script race fail 443, kiểm lại 200), version 6935ea18.
 - Live tài khoản test task45gzipmy19vatp: PUT gzip document 20.000 node JSON 1.922.330B -> gzip 220.864B, PUT 200 version 1, GET 200 đủ 20.000 node, DELETE dọn 200.
+
+### Đợt 3 — Agent -> VPS -> local (24/12/2026)
+- server/agentOps.mjs: POST/GET /api/agent-ops, operation log append-only theo account+doc, idempotent theo client op id, pull delta cursor/limit, cap 5000 entities/op. Auth CAD JWT hoặc MCP link token verify scope (write mới POST, read 403). Client helper packages/storage/src/agentOps.ts pullAgentOps. Không ghi đè full document.
+- Test agentOps+gzip 3/3 (ghi qua link, duplicate, read cấm, pull cursor, cách ly account, anon 401). Commit 2e9fafe2 push, deploy release 20261224_080238_2e9fafe2, relay health kiểm lại 200.
+- Live tài khoản test task45opsmy1a992g: agent POST khi tab đóng 201 seq 1, duplicate 200, read POST 403, app pull 1 op cursor 1, pull tiếp 0, thu hồi link xong POST 401.
+- CHƯA KIỂM: app tự áp op vào document đang mở/IndexedDB + báo trạng thái đồng bộ trên UI (helper pull đã có, wiring áp op để đợt 7 nghiệm thu), hai máy cùng tài khoản.
