@@ -39,3 +39,9 @@ Trạng thái: WAITING_REVIEW — ai thợ đã nghiệm thu live + bàn giao 24
 - Test liên quan chạy lại: rstest threeView/threeGeometry/tree/nodeSelection/shapeSelection 281/281 PASS EXIT:0.
 - Lỗi thật: không phát hiện -> không sửa code, không deploy. Evidence docs/tasks/TASK-57-evidence/ (desktop/phone sáng/tối, click Lam-5/Lam-4/tường, hover, zfight zoom/crop sáng/tối, live-log.txt + part logs). Cập nhật ROADMAP/PLAN/TASK-18/57.
 - CHƯA KIỂM: điện thoại/Safari thật, chuột thật/cảm giác rê trên máy An, bản vẽ thật Prism12/Prism3 của anh Thong. Không đụng bản vẽ/link thật, không xoá Dự án 2/3, không server Go, không lộ token/mật khẩu. TASK-18 + TASK-57 giữ WAITING_REVIEW chờ muse quản lý kiểm chéo. Dừng CHỜ REVIEW.
+
+## Kiểm chéo muse quản lý 24/12/2026 đêm — ĐẠT, đóng TASK-57 DONE
+- Tự kiểm Mac HEAD=origin/dev=61a32dde cây sạch; diff 61a32dde chỉ ROADMAP/PLAN/TASK-18/57 + evidence 13 PNG/4 log, không code. Live health 200, version 9b0106e2 khớp.
+- Tự xem evidence: click Lam-5 viền xanh đúng lam, cây cuộn cuối Lam-5 được chọn, Properties TASK57-Lam-5; crop z-fighting sáng/tối mặt lam đỏ đặc không sọc caro; phone390 tối tường/lam rõ, badge không chồng Command. Live-log khớp 61 node, click Lam-5/3/1/4 + tường, scroll 0->1204/giữ 1204/->28/giữ 28/->1180, hover 60,1fps maxGap 17ms, overflow/overlap false.
+- Đóng TASK-57 DONE. TASK-18 giữ WAITING_REVIEW: chuột thật/cảm giác rê, bản vẽ thật, điện thoại/Safari thật CHƯA KIỂM.
+- Giao TASK-58 nghiệm thu live TASK-28 Boolean Cut + đồng bộ chọn, duyệt [TASK58-APPROVE-20261224-2250], CHỜ REVIEW.

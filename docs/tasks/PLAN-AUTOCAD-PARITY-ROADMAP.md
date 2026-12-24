@@ -155,3 +155,7 @@ Nguyên tắc bắt buộc từ nay:
 ## Cập nhật TASK-57 (24/12/2026 đêm) — WAITING_REVIEW
 - Nghiệm thu live TASK-18 trên bản vẽ test (tường 3000x1200x370, 5 lam 210x1100x5 đồng phẳng, 61 node): click đúng lam/tường, cây không nhảy (scrollTop ghi số thật), z-fighting sáng/tối không sọc, hover 60,1fps, desktop/phone sáng/tối không tràn/chồng, test 281/281, không lỗi thật nên không sửa code/deploy. Evidence docs/tasks/TASK-57-evidence/.
 - CHƯA KIỂM điện thoại/Safari thật + chuột thật + bản vẽ thật; TASK-18/57 WAITING_REVIEW chờ kiểm chéo, không tự mở giai đoạn 1.
+
+## Cập nhật TASK-57 DONE + giao TASK-58 (24/12/2026 đêm)
+- Kiểm chéo TASK-57 ĐẠT, đóng DONE; TASK-18 giữ WAITING_REVIEW (chuột thật/bản vẽ thật/Safari CHƯA KIỂM).
+- Giao TASK-58 nghiệm thu live TASK-28 (Boolean Cut solid-solid, tool Shell báo lỗi đích danh, đồng bộ chọn viewport/cây) trên bản test, không cần key AI như 24/29/31/33, duyệt [TASK58-APPROVE-20261224-2250], dừng CHỜ REVIEW; không tự mở giai đoạn 1.
