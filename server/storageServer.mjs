@@ -16,6 +16,7 @@ import { createServer } from "node:http";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { createGunzip } from "node:zlib";
+import { handleAgentOps, initAgentOps } from "./agentOps.mjs";
 import { handleLlmProxy } from "./llmProxy.mjs";
 import { handleProfileMcp, initProfileMcp, saveGoSession } from "./profileMcp.mjs";
 
@@ -145,6 +146,7 @@ authDb.exec(`
     );
 `);
 initProfileMcp(authDb);
+initAgentOps(authDb);
 
 // --- Per-User SQLite Database Manager ---
 const userDbs = new Map();
@@ -547,6 +549,19 @@ export const server = createServer(async (req, res) => {
             sendJson(res, 200, {
                 user: { id: user.id, username: user.username, storeName: user.store_name },
             });
+            return;
+        }
+
+        // ================= AGENT OPS (TASK-45 dot 3) =================
+        if (
+            await handleAgentOps(req, res, pathname, {
+                authDb,
+                goUrl: CAD_GO_AUTH_URL,
+                userId: extractStrictAuthUserId(req),
+                sendJson,
+                readBody,
+            })
+        ) {
             return;
         }
 
