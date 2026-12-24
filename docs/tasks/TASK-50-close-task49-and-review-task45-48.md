@@ -1,6 +1,6 @@
 # TASK-50 — Đóng nốt TASK-49 + rà đóng TASK-45–48/ROADMAP
 
-Trạng thái: ĐÃ GIAO — ai thợ thi công ngay, dừng CHỜ REVIEW khi bàn giao.
+Trạng thái: WAITING_REVIEW — đã thi công/bàn giao 24/12/2026, dừng CHỜ REVIEW; không tự đóng DONE.
 Ngày giao: 24/12/2026. Người giao: muse quản lý. Người thi công: ai thợ.
 
 ## Bối cảnh đã kiểm
@@ -59,3 +59,16 @@ Ngày giao: 24/12/2026. Người giao: muse quản lý. Người thi công: ai t
 [TASK50-APPROVE-DEPLOY-REVOKE-20261224-1804] Muse quản lý duyệt ai thợ sửa confirm thu hồi MCP hai bước trong `packages/ui/src/auth/profileDialog.ts`, test, commit/push và deploy, thu hồi thật link test `TASK49-test-20261224`, kiểm copy/agent bị chặn sau thu hồi và presence đổi document; phạm vi gồm profileDialog + docs TASK-50/45–49/ROADMAP/PLAN liên quan, không đụng link thật/Dự án 2/3/bản vẽ thật, không lộ token.
 
 [TASK50-APPROVE-DEPLOY-CONFIRM-20261224-1808] Muse quản lý duyệt gộp sửa confirm 2 bước trong packages/ui/src/auth/profileDialog.ts vào TASK-50, commit + push dev đúng file sửa này kèm phiếu TASK-50, deploy frontend, kiểm health/version/rollback, rồi thu hồi thật link test TASK49-test-20261224 và kiểm copy/agent bị chặn, presence đổi document bằng bản vẽ test, rà đóng TASK-45–48 + ROADMAP/PLAN theo phiếu. Không đụng link thật, Dự án 2/3 hay bản vẽ thật; không lộ token.
+
+## BÀN GIAO 24/12/2026 — CHỜ REVIEW
+
+- Code: `packages/ui/src/auth/profileDialog.ts` bỏ `window.confirm` cho thu hồi MCP; bấm Thu hồi lần 1 hiện cảnh báo tên link + nút **Xác nhận thu hồi?**, tự huỷ arm sau 10 giây; bấm lần 2 gọi endpoint revoke hiện có, reload danh sách, báo Đã thu hồi; lỗi thì hiện lỗi, mở lại nút và về Thu hồi.
+- Test thật trước deploy: `npx tsc --noEmit --pretty false` exit 0; `node --test server/test/profileMcp.test.mjs mcp-server/test/server.test.mjs` 20/20 PASS; `npx biome check packages/ui/src/auth/profileDialog.ts` exit 0; `git diff --check` exit 0; đã đọc diff.
+- Commit/push code+phiếu `2f391456`, commit dòng duyệt `f901a55d`, push `dev`; cây sạch trước deploy.
+- Deploy: `FORCE_BUILD=1 bash scripts/deploy-vps.sh` DEPLOY_EXIT 0, release `20261224_110701_f901a55d`, version khớp `f901a55d`, rollback `20261224_104424_5da14663`. Chạy lại `scripts/deploy-mcp.sh`; MCP_EXIT 1 do health race Caddy chưa nhận 443, kiểm lại health HTTP 200 `{status:ok}`, version đúng.
+- Live thu hồi: tab CAD mới bản live, tài khoản Thong Nguyen; Sao chép lại `TASK49-test-20261224` thành công trước thu hồi; Thu hồi → cảnh báo + **Xác nhận thu hồi?** → UI báo Đã thu hồi link, trạng thái Đã thu hồi, không còn nút Sao chép lại; link `thong` còn nguyên, không đụng/không lộ token.
+- Copy/agent bị chặn: nút Sao chép lại của link đã thu hồi không còn; agent dùng bản copy cũ gọi `check_connection` HTTP 401 `UNAUTHORIZED`, `get_document_state` HTTP 401 `UNAUTHORIZED` (không in token).
+- Presence: tạo link test tạm `TASK50-presence-20261224` chỉ để kiểm rồi thu hồi 2 bước sau kiểm. Trước: `check_connection` HTTP 200, connected=true, scope=write, document `Dự án 3`, openDocumentCount=3, agentOps đã cập nhật, storage saved, pending=0, tab visible/focused=false. Mở `Dự án 1` ở tab mới: document `Dự án 1`, openDocumentCount=1, agentOps đã cập nhật, cursor=0, storage saved, pending=0, tab visible/focused=true.
+- Rà đóng: TASK-45 profile/MCP/logo/home DONE phạm vi đã giao; TASK-45 large-drawing giữ WAITING_REVIEW (nợ fps/RAM/OCC thật, BVH/LOD wiring, worker, rebase wiring, B-rep, plugin manifest/thật, hai máy/conflict/offline, điện thoại/Safari); TASK-46 giữ WAITING_REVIEW (nợ OTP đúng mã hộp thư thật, UI áp op/reload document thật, sáng/tối trong bản vẽ, điện thoại/Safari); TASK-47 giữ WAITING_REVIEW (nợ 390px/bản vẽ thật màn nhỏ sáng/tối, điện thoại/Safari); TASK-48 DONE; TASK-49 DONE. Đã cập nhật từng phiếu, `ROADMAP.md`, PLAN.
+- CHƯA KIỂM/tồn đọng: desktop sáng, điện thoại/Safari thật cho TASK-49/50; các nợ TASK-45 large/46/47 ghi trên; `Dự án 2`/`Dự án 3` vẫn giữ nguyên chờ An chốt dọn; không sửa bản vẽ thật.
+- Dừng CHỜ REVIEW, chờ muse quản lý kiểm chéo/đóng TASK-50 và giao phiếu kế.

@@ -1,6 +1,6 @@
 # TASK-45 — Trang cá nhân CAD, link MCP, logo DV, gọn trang chủ
 
-Trạng thái: WAITING_REVIEW
+Trạng thái: DONE — đóng phạm vi đã giao tại TASK-50 (24/12/2026), còn nợ kiểm thiết bị thật ghi cuối phiếu.
 Ngày: 24/12/2026
 
 ## Phạm vi
@@ -33,4 +33,8 @@ CHỜ REVIEW — chưa commit/push/deploy phần code TASK-45 (file kế hoạch
 - Test live tài khoản test mới task45livemy19je5f (mật khẩu/link không ghi): register 200, profile 200 khớp user, đổi mật khẩu 200 không lộ token Go, login mật khẩu cũ 401 / mới 200, tạo link read+write 201, list 2 link không lộ token, verify read 200 scope=read khớp user. Relay live qua bridge WS mô phỏng tab (Origin đúng domain, tài khoản test): cùng tài khoản tools write=get_document_state,batch_add_entities, read chỉ get_document_state; call write PASS tab same-account; read gọi write tool bị SCOPE_FORBIDDEN; chỉ có bridge tài khoản khác thì BROWSER_NOT_CONNECTED; thu hồi write link 200, verify sau thu hồi 401, MCP sau thu hồi 401; thu hồi nốt read link dọn sạch. Lần chạy đầu bridge 403 do script thiếu Origin, 2 link của tài khoản test lần đó hết hạn 1 ngày.
 - Home/logo: evidence desktop/phone sáng/tối trước deploy (home-desktop-light, profile-desktop-light, profile-phone-dark, home-phone-light; overflow=false, DV, không cột Tài liệu gần đây/Hướng dẫn video) + favicon DV live sau deploy.
 - CHƯA KIỂM: tab bridge trình duyệt thật ?bridge=remote đăng nhập tài khoản test trên màn hình thật (đã kiểm relay bằng WS client mô phỏng tab + unit test), điện thoại/Safari thật, favicon cache trình duyệt An, desktop/phone sáng/tối trên bản live sau deploy (evidence là bản trước deploy cùng code UI).
+
+## RÀ ĐÓNG TASK-50 (24/12/2026) — DONE phạm vi đã giao
+- Bằng chứng: commit `67e4f9f8`, release `20261224_074638_67e4f9f8`, test 18/18 PASS; TASK-49/50 kiểm tab thật tự nối bridge, Trang cá nhân/link MCP/copy/thu hồi 2 bước/agent bị chặn, logo DV và Home không cột video. Phần xoá Bản vẽ gần đây đã được TASK-48 khôi phục đúng hướng mới.
+- Tồn đọng không xoá: điện thoại/Safari thật, favicon cache trình duyệt An, desktop/phone sáng/tối live đầy đủ.
 

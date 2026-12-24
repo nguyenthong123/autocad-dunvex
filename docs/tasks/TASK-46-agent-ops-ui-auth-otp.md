@@ -1,6 +1,6 @@
 # TASK-46: UI áp op agent + đăng ký/đăng nhập/quên mật khẩu OTP
 
-Trạng thái: ĐANG LÀM — ai thợ UI/test, muse quản lý Go OTP/deploy duyệt.
+Trạng thái: WAITING_REVIEW — đã deploy; chưa đóng DONE tại TASK-50 vì OTP đúng mã qua hộp thư thật và UI tự áp op/reload trên document thật còn CHƯA KIỂM.
 
 ## Phạm vi
 1. App tự pull agent-ops theo cursor cho document đang mở, áp add_entities/delete_nodes/update_entities(note) vào document, lưu document (IndexedDB/outbox qua đường save hiện có), cursor chỉ tiến sau khi áp+lưu thành công, hiện trạng thái đồng bộ trên UI, không áp trùng khi mở lại.
@@ -30,3 +30,7 @@ Trạng thái: ĐANG LÀM — ai thợ UI/test, muse quản lý Go OTP/deploy du
 - Live agent op tài khoản test: login 200, POST op 201 seq 5, trùng 200 duplicate, pull cursor 1 op, pull tiếp 0, anon 401.
 - Màn thật Chrome Mac desktop sáng: DV DUNVEX CAD, favicon DV, không logo ớt, không AI Assistant/API Key trên home.
 - CHƯA KIỂM: verify/reset OTP đúng mã qua hộp thư thật (Gmail chưa nối ở máy kiểm, không đọc OTP hộ), UI tự áp op trên document thật đang mở/reload, trong bản vẽ desktop/phone sáng/tối, điện thoại/Safari thật.
+
+## RÀ ĐÓNG TASK-50 (24/12/2026) — CHƯA ĐÓNG DONE
+- Đã đạt: Go `981440b`, CAD `d074f01d`, release `20261224_084629_d074f01d`; test rstest 35/35, node 5/5; live OTP request/resend/sai mã/forgot/reset sai và agent-op POST/trùng/pull/anon; ẩn AI Assistant/API Key, logo DV.
+- Chưa đạt nghiệm thu gốc: OTP đúng mã qua hộp thư thật, UI tự áp op đúng 1 lần trên document thật đang mở + reload không trùng, trong bản vẽ desktop/phone sáng/tối, điện thoại/Safari. Giữ WAITING_REVIEW, giao phiếu kiểm hẹp riêng.

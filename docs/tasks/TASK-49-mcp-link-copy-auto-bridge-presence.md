@@ -1,6 +1,6 @@
 # TASK-49 — MCP link copy lại sau reload + tab bản vẽ tự nối agent
 
-Trạng thái: WAITING_REVIEW — đã deploy + test live 24/12/2026, chờ muse quản lý kiểm chéo; chưa tự đóng DONE.
+Trạng thái: DONE — đóng tại TASK-50 sau thu hồi/copy/agent/presence kiểm thật 24/12/2026; còn nợ điện thoại/Safari/desktop sáng ghi cuối phiếu.
 
 ## Yêu cầu
 
@@ -39,3 +39,9 @@ Trạng thái: WAITING_REVIEW — đã deploy + test live 24/12/2026, chờ muse
 - Test live Chrome Mac, URL không `?bridge=remote`: reload tab hiện `Connected to the remote MCP relay` + `● AI bridge`; link cũ hiện ghi chú chưa lưu bản copy/tạo link mới; tạo link test `TASK49-test-20261224` → reload → danh sách không hiện token, có nút **Sao chép lại** → bấm copy báo đã sao chép.
 - Agent dùng bản copy từ clipboard (không in token): `check_connection` connected=true, scope=write, document `Dự án 1`, openDocumentCount=1, agentOpsStatus=`đã cập nhật`, cursor=0, tab visible/focused. Vẽ rectangle test 1000x500: nodeCount 0→1 đúng tên test; xoá confirm: nodeCount về 0. Script test một lần đã xoá, clipboard đã xoá.
 - Kẹt/CHƯA KIỂM: bấm **Thu hồi** link test, hộp `window.confirm` không hiện qua điều khiển Mac nên chưa thu hồi live được; nhờ muse quản lý kiểm chéo thu hồi link test này rồi kiểm copy/agent bị chặn. Desktop tối đã thấy; desktop sáng, điện thoại/Safari thật, đổi document presence live chưa kiểm. Trong lúc thử phím thu hồi, app tạo thêm 2 bản vẽ trống `Dự án 2`/`Dự án 3`; chưa xoá để tránh xoá nhầm, chờ quản lý/An chốt dọn.
+
+## ĐÓNG TẠI TASK-50 (24/12/2026) — DONE
+- Sửa confirm thu hồi 2 bước trong `profileDialog.ts`, commit `2f391456` + dòng duyệt `f901a55d`, deploy release `20261224_110701_f901a55d`, health ok/version khớp, rollback `20261224_104424_5da14663`; test tsc exit 0, node profile+MCP 20/20 PASS, Biome exit 0.
+- Live tab mới: Sao chép lại `TASK49-test-20261224` thành công trước thu hồi; Thu hồi → Xác nhận thu hồi? → Đã thu hồi, trạng thái Đã thu hồi, không còn nút Sao chép lại; link `thong` còn nguyên. Agent dùng bản copy cũ: `check_connection` HTTP 401 UNAUTHORIZED, `get_document_state` HTTP 401 UNAUTHORIZED.
+- Presence bằng link test tạm đã thu hồi sau kiểm: trước document `Dự án 3`, openDocumentCount=3, agentOps đã cập nhật, storage saved, pending=0, tab visible/focused=false; mở `Dự án 1` thì document `Dự án 1`, openDocumentCount=1, cursor=0, storage saved, pending=0, tab visible/focused=true.
+- Tồn đọng: desktop sáng, điện thoại/Safari thật; `Dự án 2`/`Dự án 3` vẫn giữ, chờ An chốt dọn.

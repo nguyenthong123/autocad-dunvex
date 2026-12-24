@@ -1,6 +1,6 @@
 # TASK-45: Tối ưu bản vẽ lớn, plugin, agent ngoài vẽ
 
-Trạng thái: KẾ HOẠCH — báo muse quản lý duyệt trước khi làm thật. Sau trang cá nhân/logo DV/xoá video chili3d.
+Trạng thái: WAITING_REVIEW — 7 đợt đã làm/deploy một phần; chưa đóng DONE tại TASK-50 vì nghiệm thu bản vẽ lớn thật còn nợ ghi cuối phiếu.
 
 ## Mục tiêu
 Agent ngoài vẽ/ghi nét lên VPS trước, app đồng bộ về máy, RAM máy hiển thị; bản vẽ nhiều chi tiết không lệch, không nặng.
@@ -55,3 +55,7 @@ Benchmark browser thật 1k/10k/50k fps/RAM/sync trước-sau; bản vẽ mẫu 
 - pullAllAgentOps theo cursor từng lô, splitEntityBatches cap 5000, agentOps test vào npm test. Test storage 2/2 + server 3/3. Commit 634dd129. Deploy gộp đợt 4-7 release 20261224_081837_634dd129 DEPLOY_EXIT 0, relay health kiểm lại 200 version 634dd129 (MCP_EXIT 1 do health race trong script như các lần trước). Rollback: bash scripts/deploy-vps.sh --rollback rồi bash scripts/deploy-mcp.sh (về release đợt 3 20261224_080238_2e9fafe2).
 - Live tài khoản test task45d7my1ana31456: link write 201, agent POST tab đóng 3 op 201 seq 2-4, oversize 5001 entities 413, pull limit=1 đủ 3 op/4 trang cursor 4, tài khoản khác 0 op, thu hồi 200.
 - CHƯA KIỂM: app UI tự áp op vào document đang mở/IndexedDB + trạng thái đồng bộ, hai máy thật, conflict UI, tab bridge browser thật, điện thoại/Safari thật. Không nghiệm thu giả các mục này.
+
+## RÀ ĐÓNG TASK-50 (24/12/2026) — CHƯA ĐÓNG DONE
+- Đã đạt phần nền: benchmark mẫu, gzip sync, agent-ops VPS, DPR cap/LOD helper, rebase helper, plugin song song/timeout, delta cursor; commit/deploy từng đợt ghi trên, release gộp đợt 4–7 `20261224_081837_634dd129`. TASK-46 bổ sung UI áp op, TASK-49/50 chứng minh tab bridge/presence thật.
+- Chưa đạt nghiệm thu gốc: fps/RAM/mở document OCC thật 1k/10k/50k, autosave debounce/dirty, BVH picking, LOD/pattern wiring, worker meshing/Boolean, rebase wiring, benchmark B-rep thật, plugin manifest/quyền + plugin thật, hai máy/conflict/offline, điện thoại/Safari. Giữ WAITING_REVIEW; các nợ này thuộc PLAN giai đoạn 3, giao phiếu hẹp riêng.

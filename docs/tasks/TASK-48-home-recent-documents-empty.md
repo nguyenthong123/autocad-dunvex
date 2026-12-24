@@ -1,5 +1,7 @@
 # TASK-48 — Home danh sách bản vẽ trống sau khi lưu
 
+Trạng thái: DONE — đóng phạm vi đã giao tại TASK-50 (24/12/2026), còn nợ kiểm thiết bị/nút xoá ghi cuối phiếu.
+
 ## Báo lỗi (24/12/2026)
 Lưu bản vẽ rồi bấm Home thì danh sách trống, không thấy bản vẽ để mở lại, dù trạng thái báo Đã đồng bộ VPS và quay lại bản vẽ vẫn còn khoảng 192 đối tượng.
 
@@ -28,3 +30,7 @@ Lưu bản vẽ rồi bấm Home thì danh sách trống, không thấy bản v�
 - Relay/Caddy chạy lại; health race lần đầu, kiểm lại `https://136.66.95.155.sslip.io/health` 200 `{"status":"ok"}`, version live `fdb7166f`.
 - Test live Chrome Mac desktop sáng, tài khoản Thong Nguyen: Home hiện BẢN VẼ GẦN ĐÂY gồm Phối cảnh 3D/mặt bằng dự án/Dự án 1 → Tạo bản vẽ mới Dự án 1 → Lưu, trạng thái Đã đồng bộ VPS → Home thấy thẻ Dự án 1 mới nhất đầu danh sách → bấm thẻ mở lại → reload trang → Home vẫn hiện Dự án 1/Phối cảnh 3D/mặt bằng dự án. Không xoá bản test để tránh nhầm bản thật.
 - CHƯA KIỂM: điện thoại/Safari thật, giao diện tối, nút xoá trên màn thật.
+
+## RÀ ĐÓNG TASK-50 (24/12/2026) — DONE phạm vi đã giao
+- Bằng chứng: commit `fdb7166f03e378b2cf7a43cae779e42a180d6a3c`, release `20261224_093431_fdb7166f`, home test 5/5 PASS; live tài khoản thật Home hiện recents, lưu Dự án 1 đồng bộ VPS, Home thấy thẻ, mở lại, reload vẫn hiện. TASK-50 tab mới cũng thấy Bản vẽ gần đây và mở Dự án 1.
+- Tồn đọng không xoá: điện thoại/Safari thật, giao diện tối, nút xoá trên màn thật.
