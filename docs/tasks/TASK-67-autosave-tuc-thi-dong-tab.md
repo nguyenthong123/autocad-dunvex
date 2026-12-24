@@ -1,6 +1,6 @@
 # TASK-67 — Khép cửa sổ autosave tức thì <600ms / đóng tab
 
-Trạng thái: ĐÃ GIAO — chờ ai thợ main xác nhận nhận thi công. Một đầu mối thi công duy nhất: ai thợ main; muse quản lý/watch chỉ quan sát/audit sau bàn giao, không chạy live script song song. Không tự đóng TASK-67, không tự mở giai đoạn 1.
+Trạng thái: DONE — kiểm chéo muse quản lý đạt 25/12/2026 đêm ICT. Một đầu mối thi công duy nhất: ai thợ main; muse quản lý/watch chỉ quan sát/audit sau bàn giao, không chạy live script song song. Không tự đóng TASK-67, không tự mở giai đoạn 1.
 
 ## Bằng chứng / giới hạn TASK-66
 - TASK-66 DONE: before tạo 2 node reload 1227ms mất còn 0; after poll history 200ms + debounce 600ms + max-wait 4s, reload 1229ms giữ 2 serverVersion 2, thêm node reload 1802ms giữ 3 serverVersion 3; test 11/11, deploy b3faf33a.
@@ -33,3 +33,11 @@ Trạng thái: ĐÃ GIAO — chờ ai thợ main xác nhận nhận thi công. M
 - ROADMAP.md + docs/tasks/PLAN-AUTOCAD-PARITY-ROADMAP.md đã cập nhật mục TASK-67 CHỜ REVIEW.
 - CHƯA KIỂM: điện thoại/Safari/tap thật, node vẽ tay, bản vẽ/link MCP thật, bản vẽ lớn >60KB đóng tab giữa upload (dựa IndexedDB/outbox, chưa chứng minh riêng), nhiều document dirty cùng lúc pagehide.
 - Trạng thái: CHỜ REVIEW, không tự đóng TASK-67, không mở giai đoạn 1.
+
+## KIỂM CHÉO muse quản lý — TASK-67 DONE (25/12/2026 đêm ICT)
+- Mac HEAD=origin/dev=88d636c5 cây sạch lúc kiểm; diff code aa8a19de đúng document.ts (poll 50ms, leading-edge save ngay, trailing throttle 1000ms, sửa lúc save in-flight có trailing) + apiCloudStorage.ts (keepalive payload ≤60.000 byte) + 2 test + evidence before; docs 88d636c5 chỉ ROADMAP/PLAN/phiếu/evidence after.
+- Tự đọc code: storage.put ghi IndexedDB document rồi enqueue outbox (outbox cũng ghi IndexedDB _outbox) trước processQueue upload; pagehide/visibility saveAllDirtyDocuments gọi save() trực tiếp bỏ qua throttle. Không save storm theo test burst.
+- Tự xem evidence desktop1280 tối + phone390 sáng after: cây Hop-B3/A1/A2/A3, khối rõ, badge không chồng Command, nút Cây phone đủ chữ dưới gizmo. Live-log khớp: before reload 121ms nodeCount 0 serverVersion 1 mất thật, đóng tab 121ms giữ Hop-B3 v2; after reload 121ms giữ 3 node v3, đóng tab 121ms giữ 4 node v4; desktop/phone sáng/tối overflowX=false, overlap badge/Command=false; health 200 version aa8a19de trong live-log, dist version.json codeShort aa8a19de; link test thu hồi POST 401.
+- Tự chạy lại documentAutosave + apiCloudStorage: 31/31 PASS.
+- Giới hạn còn thật, giao TASK-68: bản vẽ lớn payload >60KB không keepalive, đóng tab giữa serialize/IndexedDB/upload chưa chứng minh (dựa IndexedDB/outbox cùng profile); mở profile/máy khác trước khi upload xong server còn bản cũ. CHƯA KIỂM điện thoại/Safari/tap thật, node vẽ tay, bản vẽ thật.
+- Kết luận: TASK-67 DONE.
