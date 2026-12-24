@@ -1,6 +1,6 @@
 # TASK-55 — Nghiệm thu TASK-47 toolbar màn nhỏ trong bản vẽ test live 390px
 
-Trạng thái: ĐÃ GIAO 24/12/2026 đêm — chờ ai thợ xác nhận nhận thi công. TASK-56 nghiệm thu TASK-17 xếp hàng sau phiếu này.
+Trạng thái: WAITING_REVIEW — ai thợ đã thi công, push/live/sửa hẹp/deploy/evidence xong, BÀN GIAO cuối phiếu CHỜ muse quản lý kiểm chéo. TASK-56 chưa làm.
 Người giao: muse quản lý. Người thi công: ai thợ. Dự án: autocad-dunvex.
 
 ## Bối cảnh
@@ -27,3 +27,13 @@ Người giao: muse quản lý. Người thi công: ai thợ. Dự án: autocad-
 
 ## Duyệt commit/push/deploy
 [TASK55-APPROVE-20261224-2050] Muse quản lý duyệt ai thợ push commit đóng/giao, kiểm live TASK-47 trên bản vẽ test 390/desktop sáng/tối, nếu lỗi thật thì sửa hẹp toolbar màn nhỏ + test + commit/push dev + deploy frontend + kiểm health/version/rollback + kiểm lại live. Không đụng bản vẽ/link thật, Dự án 2/3, server Go; không lộ token.
+
+## BÀN GIAO DEPLOY 24/12/2026 đêm — CHỜ REVIEW
+- Push đầu: HEAD 5af07557 -> origin/dev EXIT 0 (d7ae1573..5af07557), cây sạch trước evidence.
+- Live bản vẽ test TASK51-agent-op-test (Chrome headless CDP profile riêng, không ghi token): phone390 sáng/tối statusbar scrollWidth/clientWidth 1440/390 overflow-x auto, scrollLeft 0→1050→0, overflowX=false, badge "Đồng bộ agent: đã cập nhật" gap12 overlap=false, sáng bg rgb(255,255,255)/chữ rgb(51,51,51), tối bg rgb(31,31,31)/chữ rgb(255,255,255). Cuộn cuối nút lỗi cuối 274-311 + AI bridge 323-382 trong viewport; bấm snap-tracking true→false rồi khôi phục true; cuộn đầu bấm Command input focus active=true. Acts bản test rỗng [] nên acts ẩn — CHƯA KIỂM acts có dữ liệu live.
+- Lỗi thật desktop1280 sáng/tối trước sửa: statusbar 1432/1280 overflow visible, nút lỗi 1324-1361 + AI bridge 1373-1432 ngoài viewport bị cắt. Nguyên nhân .left flex:1 thiếu min-width:0 nên tip nowrap ép bề ngang tối thiểu.
+- Sửa hẹp 1 file packages/ui/src/statusbar/statusbar.module.css: thêm min-width:0 cho .left và .left.tip. Test thật rstest statusbar/snapConfig/viewport/themeSelector 37/37 PASS, tsc --noEmit exit0, Biome file sửa exit0, git diff --check exit0, diff đọc lại chỉ 2 dòng. Commit code 804a620b5def013f96041b9a5574c9ad656d5002 push origin/dev.
+- Deploy frontend release 20261224_140002_804a620b DEPLOY_EXIT:0, rollback 20261224_133243_cbad4407 bằng `bash scripts/deploy-vps.sh --rollback` rồi `bash scripts/deploy-mcp.sh`; version.json/deploy-version.json khớp 804a620b..., main JS 200, recents 12 bản nguyên, health https://136.66.95.155.sslip.io/health 200 {"status":"ok","version":"1.0.0"}. deploy-mcp MCP_EXIT:1 do Caddy 443 health race, kiểm lại health/version 200/khớp.
+- Kiểm lại live sau deploy: phone390 sáng/tối giữ số đo/bấm như trên; desktop1280 sáng/tối statusbar 1280/1280 overflowX=false, nút lỗi 1163-1201 + AI bridge 1213-1272 trong viewport, badge gap12 overlap=false chữ rõ. Evidence docs/tasks/TASK-55-evidence/ (phone/desktop sáng/tối + phone end + live-log.txt), tự xem phone-light/desktop-light khớp số đo.
+- Cập nhật ROADMAP/PLAN/TASK-47/TASK-55. TASK-47 giữ WAITING_REVIEW, chỉ đóng DONE sau muse quản lý kiểm chéo.
+- CHƯA KIỂM: điện thoại/Safari thật; acts có dữ liệu live. Không đụng bản vẽ/link thật, không xoá Dự án 2/3, không server Go, không làm TASK-56. Dừng CHỜ REVIEW.
