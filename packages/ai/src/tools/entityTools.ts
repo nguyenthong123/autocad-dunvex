@@ -170,8 +170,23 @@ export function buildEntityTools(): Tool[] {
     ];
 }
 
-async function addEntities(inputs: EntityInput[]): Promise<string> {
-    const doc = getDocument();
+export async function applyAgentEntities(
+    doc: IDocument,
+    inputs: Record<string, unknown>[],
+): Promise<{ created: Array<{ nodeId: string; index?: number }> }> {
+    const created: Array<{ nodeId: string; index?: number }> = [];
+    for (let i = 0; i < inputs.length; i += 100) {
+        const text = await addEntities(inputs.slice(i, i + 100) as EntityInput[], doc);
+        const parsed = JSON.parse(text);
+        if (parsed.error) throw new Error(parsed.error);
+        for (const item of parsed.created ?? [])
+            created.push({ nodeId: item.nodeId, index: (item.index ?? 0) + i });
+    }
+    return { created };
+}
+
+async function addEntities(inputs: EntityInput[], docOverride?: IDocument): Promise<string> {
+    const doc = docOverride ?? getDocument();
     if (!doc) return JSON.stringify({ error: "No active document." });
     if (inputs.length < 1 || inputs.length > 100) {
         return JSON.stringify({ error: "Expected between 1 and 100 entities.", index: 0 });

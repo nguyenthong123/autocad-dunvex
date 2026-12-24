@@ -1,7 +1,7 @@
 // Part of the Chili3d Project, under the AGPL-3.0 License.
 // See LICENSE file in the project root for full license information.
 
-import { pullAllAgentOps, splitEntityBatches } from "../src/agentOps";
+import { applyAgentOpsSequentially, pullAllAgentOps, splitEntityBatches } from "../src/agentOps";
 
 describe("agentOps delta", () => {
     test("splitEntityBatches respects 5000 cap", () => {
@@ -24,5 +24,25 @@ describe("agentOps delta", () => {
         } finally {
             globalThis.fetch = original;
         }
+    });
+    test("cursor advances only after each op succeeds", async () => {
+        const ops = [1, 2, 3].map((seq) => ({
+            seq,
+            id: String(seq),
+            docId: "d",
+            op: { type: "note" },
+            createdAt: "",
+        }));
+        const persisted: number[] = [];
+        await expect(
+            applyAgentOpsSequentially(
+                ops,
+                async (op) => {
+                    if (op.seq === 2) throw new Error("boom");
+                },
+                (c) => persisted.push(c),
+            ),
+        ).rejects.toThrow("boom");
+        expect(persisted).toEqual([1]);
     });
 });

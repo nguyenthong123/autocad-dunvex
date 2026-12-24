@@ -185,7 +185,7 @@ describe("createIcon", () => {
         const el = createIcon({ type: "unknown", value: "data" } as any);
         expect(el.tagName).toBe("svg");
         const useEl = el.children[0] as SVGUseElement;
-        expect(useEl.getAttributeNS("http://www.w3.org/1999/xlink", "href")).toBe("#icon-chili");
+        expect(useEl.getAttributeNS("http://www.w3.org/1999/xlink", "href")).toBe("#icon-dv");
     });
 });
 

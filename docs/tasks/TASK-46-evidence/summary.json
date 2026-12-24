@@ -1,0 +1,38 @@
+[
+    {
+        "name": "desktop-light",
+        "text": "DV\nDUNVEX CAD\nTài khoản của bạn\n×\nĐăng nhập\nĐăng ký\nTên đăng nhập\nEmail nhận OTP\nTên đơn vị / cửa hàng\nMật khẩu\nNhập lại mật khẩu\nĐăng ký cần xác nhận OTP qua email.\nHủy\nGửi mã OTP",
+        "overflow": false,
+        "scrollWidth": 1280,
+        "innerWidth": 1280,
+        "ai": false,
+        "dv": true
+    },
+    {
+        "name": "desktop-dark",
+        "text": "DV\nDUNVEX CAD\nTài khoản của bạn\n×\nĐăng nhập\nĐăng ký\nTên đăng nhập\nEmail nhận OTP\nTên đơn vị / cửa hàng\nMật khẩu\nNhập lại mật khẩu\nĐăng ký cần xác nhận OTP qua email.\nHủy\nGửi mã OTP",
+        "overflow": false,
+        "scrollWidth": 1280,
+        "innerWidth": 1280,
+        "ai": false,
+        "dv": true
+    },
+    {
+        "name": "phone-light",
+        "text": "DV\nDUNVEX CAD\nTài khoản của bạn\n×\nĐăng nhập\nĐăng ký\nTên đăng nhập\nEmail nhận OTP\nTên đơn vị / cửa hàng\nMật khẩu\nNhập lại mật khẩu\nĐăng ký cần xác nhận OTP qua email.\nHủy\nGửi mã OTP",
+        "overflow": false,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "ai": false,
+        "dv": true
+    },
+    {
+        "name": "phone-dark",
+        "text": "DV\nDUNVEX CAD\nTài khoản của bạn\n×\nĐăng nhập\nĐăng ký\nTên đăng nhập\nEmail nhận OTP\nTên đơn vị / cửa hàng\nMật khẩu\nNhập lại mật khẩu\nĐăng ký cần xác nhận OTP qua email.\nHủy\nGửi mã OTP",
+        "overflow": false,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "ai": false,
+        "dv": true
+    }
+]

@@ -48,7 +48,7 @@ export class Editor extends HTMLElement {
         viewport.classList.add(style.viewport);
         this._viewportContainer = div({ className: style.viewportContainer }, viewport);
         this.render();
-        this.showChat();
+        // TASK-46: AI Assistant/API Key panel hidden; external agent uses MCP link in profile.
     }
 
     private render() {
@@ -122,11 +122,8 @@ export class Editor extends HTMLElement {
     }
 
     private readonly toggleChat = () => {
-        if (this.chatDock || this.floatingChat) {
-            this.hideChat();
-        } else {
-            this.showChat();
-        }
+        // TASK-46: hidden in drawing UI; keep command harmless if invoked.
+        this.hideChat();
     };
 
     private attachDragToDetach(header: HTMLElement) {

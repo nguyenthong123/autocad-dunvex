@@ -152,6 +152,8 @@ export class AppBuilder {
         await this._window?.init(app);
         await this.loadDefaultPlugins(app);
         await this.connectBridge();
+        const { startAgentOpsSync } = await import("./agentOpsSync");
+        startAgentOpsSync(app);
 
         Logger.info("Application build completed");
 

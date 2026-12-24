@@ -109,7 +109,13 @@ async function goCadAuth(action, body) {
         body: JSON.stringify(body),
     });
     const data = await r.json().catch(() => ({}));
-    if (!r.ok || !data.user?.id) return { status: r.status, error: data.error || "Go auth failed" };
+    if (!r.ok || !data.user?.id)
+        return {
+            status: r.status,
+            error: data.error || "Go auth failed",
+            code: data.code,
+            retryAfterSeconds: data.retryAfterSeconds,
+        };
     authDb
         .prepare(`INSERT INTO users (id, username, password_hash, store_name) VALUES (?, ?, ?, ?)
         ON CONFLICT(id) DO UPDATE SET username=excluded.username, store_name=excluded.store_name`)
@@ -122,6 +128,43 @@ async function goCadAuth(action, body) {
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${data.token}` },
         body: JSON.stringify({ appVersion: "cad" }),
     }).catch(() => {});
+    const token = signJwt({
+        sub: data.user.id,
+        username: data.user.username,
+        storeName: data.user.storeName,
+        exp: Math.floor(Date.now() / 1000) + 30 * 86400,
+    });
+    return { status: 200, token, user: data.user };
+}
+
+// TASK-46: proxy Go email OTP (register/forgot/reset), preserving error codes.
+async function goCadOtp(action, body) {
+    if (!CAD_GO_AUTH_URL) {
+        return {
+            status: 502,
+            error: "Email OTP chưa được cấu hình trên máy chủ",
+            code: "EMAIL_DELIVERY_FAILED",
+        };
+    }
+    const r = await fetch(`${CAD_GO_AUTH_URL}/api/v1/cad/auth/${action}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+    });
+    const data = await r.json().catch(() => ({}));
+    if (data.user?.id && data.token) {
+        const out = await goCadAuthSession(data);
+        return { ...out, ok: true };
+    }
+    return { status: r.status, ...data };
+}
+async function goCadAuthSession(data) {
+    authDb
+        .prepare(`INSERT INTO users (id, username, password_hash, store_name) VALUES (?, ?, ?, ?)
+        ON CONFLICT(id) DO UPDATE SET username=excluded.username, store_name=excluded.store_name`)
+        .run(data.user.id, data.user.username, "go-managed", data.user.storeName || data.user.username);
+    saveGoSession(authDb, data.user.id, data.token, JWT_SECRET);
+    getUserDb(data.user.id);
     const token = signJwt({
         sub: data.user.id,
         username: data.user.username,
@@ -423,6 +466,23 @@ export const server = createServer(async (req, res) => {
 
     try {
         // ================= AUTH ROUTES =================
+
+        // TASK-46 email OTP proxy to Go CAD auth.
+        const otpRoutes = {
+            "/api/auth/register/request-otp": "register/request-otp",
+            "/api/auth/register/resend-otp": "register/resend-otp",
+            "/api/auth/register/verify-otp": "register/verify-otp",
+            "/api/auth/forgot-password": "forgot-password",
+            "/api/auth/reset-password": "reset-password",
+        };
+        if (otpRoutes[pathname] && req.method === "POST") {
+            const body = JSON.parse((await readBody(req)) || "{}");
+            const out = await goCadOtp(otpRoutes[pathname], body);
+            const { status, ...payload } = out;
+            sendJson(res, status || 200, payload);
+            return;
+        }
+
         if (pathname === "/api/auth/register" && req.method === "POST") {
             const body = JSON.parse((await readBody(req)) || "{}");
             const username = typeof body.username === "string" ? body.username.trim() : "";

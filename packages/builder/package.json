@@ -8,6 +8,7 @@
         "@chili3d/app": "*",
         "@chili3d/i18n": "*",
         "@chili3d/parametric": "*",
+        "@chili3d/storage": "*",
         "@chili3d/three": "*",
         "@chili3d/ui": "*",
         "@chili3d/wasm": "*"

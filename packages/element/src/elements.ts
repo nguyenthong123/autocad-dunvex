@@ -24,7 +24,7 @@ export function createIcon(icon: CommandIcon): Element {
         case "path":
             throw new Error("Plugin icon is not supported, please transform it to other icon type");
         default:
-            return svg({ icon: "icon-chili" });
+            return svg({ icon: "icon-dv" });
     }
 }
 

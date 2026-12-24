@@ -1,0 +1,68 @@
+// TASK-46: pull agent ops for the open document and apply them once.
+import { type IApplication, PubSub } from "@chili3d/core";
+
+let started = false;
+
+export function startAgentOpsSync(app: IApplication): void {
+    if (started || typeof document === "undefined") return;
+    started = true;
+    const badge = document.createElement("div");
+    badge.id = "dunvex-agent-sync";
+    badge.setAttribute("role", "status");
+    badge.style.cssText =
+        "position:fixed;left:12px;bottom:12px;z-index:9999;padding:7px 11px;border-radius:999px;background:var(--background-color,#fff);color:var(--text-color,#222);border:1px solid var(--border-color,#ccc);box-shadow:0 4px 16px rgba(0,0,0,.18);font:12px system-ui;max-width:min(92vw,420px);display:none";
+    document.body.append(badge);
+    let running = false;
+    const show = (text: string) => {
+        badge.textContent = text;
+        badge.style.display = "block";
+    };
+
+    const sync = async () => {
+        if (running) return;
+        const doc = app.activeView?.document;
+        const token = localStorage.getItem("dunvex_auth_token");
+        if (!doc) {
+            badge.style.display = "none";
+            return;
+        }
+        if (!token) {
+            show("Đồng bộ agent: chưa đăng nhập");
+            return;
+        }
+        running = true;
+        try {
+            const user = JSON.parse(localStorage.getItem("dunvex_auth_user") ?? "{}");
+            const key = `dunvex_agent_ops_cursor:${user.id ?? "user"}:${doc.id}`;
+            const cursor = Number(localStorage.getItem(key) ?? "0") || 0;
+            const storage = await import("@chili3d/storage");
+            const { ops } = await storage.pullAllAgentOps(doc.id, cursor, { token, limit: 100 });
+            if (!ops.length) {
+                show("Đồng bộ agent: đã cập nhật");
+                return;
+            }
+            show(`Đồng bộ agent: đang áp ${ops.length} thao tác…`);
+            const ai = await import("@chili3d/ai");
+            let message = "";
+            await storage.applyAgentOpsSequentially(
+                ops,
+                async (op) => {
+                    message = await ai.applyAgentOp(doc, op.op as never);
+                    await doc.save();
+                },
+                (next) => localStorage.setItem(key, String(next)),
+            );
+            show(`${message || "Đồng bộ agent: đã cập nhật"} · đã lưu`);
+        } catch (error) {
+            show(`Đồng bộ agent lỗi: ${error instanceof Error ? error.message : String(error)}`);
+        } finally {
+            running = false;
+        }
+    };
+    PubSub.default.sub("activeViewChanged", () => void sync());
+    PubSub.default.sub("authChanged", () => void sync());
+    window.addEventListener("online", () => void sync());
+    window.addEventListener("focus", () => void sync());
+    setInterval(() => void sync(), 5000);
+    void sync();
+}

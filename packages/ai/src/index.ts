@@ -106,6 +106,7 @@ export {
     SkillStore,
     searchCommandGuides,
 } from "./skills";
+export { type AgentOpPayload, applyAgentOp } from "./tools/agentOpsApply";
 export {
     type BomReportItem,
     type BomReportSummary,

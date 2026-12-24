@@ -50,3 +50,18 @@ export function splitEntityBatches<T>(entities: T[], size = 5000): T[][] {
     for (let i = 0; i < entities.length; i += size) batches.push(entities.slice(i, i + size));
     return batches;
 }
+
+/** Apply ops in seq order; cursor persists only after each op succeeds. */
+export async function applyAgentOpsSequentially(
+    ops: AgentOp[],
+    apply: (op: AgentOp) => Promise<void>,
+    persistCursor: (cursor: number) => void,
+): Promise<number> {
+    let cursor = ops.length ? ops[0].seq - 1 : 0;
+    for (const op of [...ops].sort((a, b) => a.seq - b.seq)) {
+        await apply(op);
+        cursor = op.seq;
+        persistCursor(cursor);
+    }
+    return cursor;
+}

@@ -122,7 +122,7 @@ export const DefaultRibbon: RibbonTabProfile[] = [
             },
             {
                 groupName: "ribbon.group.other",
-                items: ["wechat.group", "ai.toggleChat"],
+                items: ["wechat.group"],
             },
         ],
     },
@@ -227,7 +227,7 @@ export const ParametricRibbonProfiles: RibbonProfileExtra[] = [
             },
             {
                 groupName: "ribbon.group.other",
-                items: ["feature.variable", "wechat.group", "ai.toggleChat"],
+                items: ["feature.variable", "wechat.group"],
             },
         ],
     },

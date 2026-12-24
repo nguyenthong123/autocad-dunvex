@@ -124,10 +124,10 @@ function createSvg(props: any): SVGElement {
 }
 
 // Mock for `createIcon`: string icons become an <svg> carrying the icon name in an
-// `icon` attribute (mirrors `createSvg`), non-string icons fall back to "icon-chili".
+// `icon` attribute (mirrors `createSvg`), non-string icons fall back to "icon-dv".
 // biome-ignore lint/suspicious/noExplicitAny: test mock for icon factory
 function createIconMock(icon: any): SVGElement {
-    return createSvg({ icon: typeof icon === "string" ? icon : "icon-chili" });
+    return createSvg({ icon: typeof icon === "string" ? icon : "icon-dv" });
 }
 
 // Mock for `setSVGIcon`: updates the `icon` attribute so tests can assert icon swaps.
