@@ -264,11 +264,21 @@ export function showProfileDialog(): void {
             }
             if (!link.revoked) {
                 const revoke = el("button", style.danger, "Thu hồi");
+                let armed = false;
+                let disarm: ReturnType<typeof setTimeout> | undefined;
                 revoke.onclick = async () => {
-                    if (
-                        !window.confirm(`Thu hồi link “${link.name}”? Agent dùng link này sẽ mất quyền ngay.`)
-                    )
+                    if (!armed) {
+                        armed = true;
+                        revoke.textContent = "Xác nhận thu hồi?";
+                        mcpMessage.className = `${style.message} ${style.error}`;
+                        mcpMessage.textContent = `Thu hồi link “${link.name}”? Agent dùng link này sẽ mất quyền ngay. Bấm Xác nhận thu hồi? để thu hồi.`;
+                        disarm = setTimeout(() => {
+                            armed = false;
+                            revoke.textContent = "Thu hồi";
+                        }, 10000);
                         return;
+                    }
+                    if (disarm) clearTimeout(disarm);
                     revoke.disabled = true;
                     try {
                         await api(`/api/mcp-links/${encodeURIComponent(link.id)}/revoke`, {
@@ -276,10 +286,14 @@ export function showProfileDialog(): void {
                             body: "{}",
                         });
                         await loadLinks();
+                        mcpMessage.className = `${style.message} ${style.success}`;
+                        mcpMessage.textContent = `Đã thu hồi link “${link.name}”.`;
                     } catch (error) {
                         mcpMessage.className = `${style.message} ${style.error}`;
                         mcpMessage.textContent = error instanceof Error ? error.message : "Thu hồi thất bại";
                         revoke.disabled = false;
+                        armed = false;
+                        revoke.textContent = "Thu hồi";
                     }
                 };
                 item.append(revoke);

@@ -1,0 +1,59 @@
+# TASK-50 — Đóng nốt TASK-49 + rà đóng TASK-45–48/ROADMAP
+
+Trạng thái: ĐÃ GIAO — ai thợ thi công ngay, dừng CHỜ REVIEW khi bàn giao.
+Ngày giao: 24/12/2026. Người giao: muse quản lý. Người thi công: ai thợ.
+
+## Bối cảnh đã kiểm
+
+- Dự án hiện tại: `autocad-dunvex`. Muse quản lý lập kế hoạch/giao phiếu/check chéo từng bước/test thật sau deploy/duyệt-đóng-giao tiếp; ai thợ thi công code/test, báo từng bước, bàn giao, commit/deploy theo phiếu.
+- Kế hoạch tổng: `docs/tasks/PLAN-AUTOCAD-PARITY-ROADMAP.md`, giai đoạn 0 là TASK-49 rồi đóng/kiểm TASK-45–48 + ROADMAP + typecheck.
+- TASK-49 đã deploy + test live: code `5da14663948d4579f0d8dee5c6a101e9d725cece`, release `20261224_104424_5da14663`, bàn giao deploy commit `b00fe566`, typecheck/PLAN commit `5a86d6ac`, HEAD=origin/dev cây sạch tại thời điểm giao phiếu này.
+- TASK-49 còn kẹt duy nhất ở live: link test `TASK49-test-20261224` chưa thu hồi được vì hộp `window.confirm` không hiện qua điều khiển Mac; chưa kiểm copy/agent bị chặn sau thu hồi, đổi document presence live, desktop sáng, điện thoại/Safari thật.
+- Trong lúc thử thu hồi, app tạo thêm 2 bản vẽ trống `Dự án 2`/`Dự án 3`. Thong chưa chốt dọn, tuyệt đối không tự xoá.
+- Thong chỉ ra lúc 18:03 ICT 24/12/2026 vòng việc không được đứng chờ sau bàn giao. Phiếu này là việc kế ngay sau TASK-49.
+
+## Phạm vi thi công
+
+1. **Thu hồi đúng link test TASK-49**
+   - Thu hồi đúng link test `TASK49-test-20261224` trên tab Mac đã đăng nhập đúng tài khoản.
+   - Không thu hồi/đụng link thật của Thong/An, không in token/link đầy đủ vào phiếu, chat hay log.
+   - Sau thu hồi, kiểm thật cả hai đường:
+     - Nút **Sao chép lại**/endpoint copy của link test bị chặn, ghi mã lỗi/trạng thái thật.
+     - Agent dùng link test cũ gọi `check_connection` và một tool đọc bị chặn, ghi mã lỗi/trạng thái thật, không in token.
+   - Kiểm link chính còn lại trong danh sách không bị ảnh hưởng ở mức không lộ token; không tự tạo/thu hồi thêm link thật.
+   - Nếu hộp xác nhận vẫn chặn thao tác: thử đường thao tác thật trên tab đã đăng nhập trước; vẫn không được thì ghi rõ điểm kẹt, bằng chứng màn hình/trạng thái và đề xuất sửa hẹp. Không báo đã thu hồi khi chưa có bằng chứng.
+
+2. **Presence khi đổi document**
+   - Kiểm trên bản vẽ test/dự án test, không sửa bản vẽ thật `Phối cảnh 3D`/`mặt bằng dự án` của Thong.
+   - Đổi document đang mở, chờ heartbeat, gọi `check_connection` và ghi document/sync/tab trước-sau để chứng minh presence đổi đúng.
+   - Không làm được bằng bản vẽ test an toàn thì ghi `CHƯA KIỂM` kèm lý do cụ thể, không nghiệm thu giả.
+
+3. **Rà đóng TASK-45–48 theo bằng chứng**
+   - Rà cả hai file TASK-45 (trang cá nhân/MCP/logo/home và tối ưu bản vẽ lớn/plugin/agent), TASK-46, TASK-47, TASK-48.
+   - Đối chiếu commit/test/deploy/live/CHƯA KIỂM đã ghi trong từng phiếu và bằng chứng hiện có trên cây/live.
+   - Phiếu đạt phạm vi đã giao thì cập nhật trạng thái `DONE` trong file phiếu và `ROADMAP.md`, ghi bằng chứng đóng ngắn gọn kèm commit/test/live; phần CHƯA KIỂM còn lại phải ghi rõ là tồn đọng/phiếu sau, không xoá khỏi lịch sử.
+   - Phiếu chưa đạt thì giữ trạng thái chờ/sửa, ghi đúng điểm chưa đạt thành việc sửa hẹp có thể giao tiếp; không đóng miệng.
+   - Cập nhật `ROADMAP.md` và trạng thái TASK-49 trong phiếu/PLAN theo kết quả thu hồi link test ở mục 1. TASK-49 chỉ đóng khi thu hồi + copy/agent bị chặn đã kiểm thật; còn thiếu thì giữ WAITING_REVIEW và ghi rõ thiếu gì.
+
+## Ngoài phạm vi
+
+- Không xoá `Dự án 2`/`Dự án 3`.
+- Không sửa kính/cây hay bất kỳ nội dung bản vẽ thật của Thong.
+- Không mở scope 2D/3D/plugin/hiệu năng mới trong phiếu đóng này.
+- Không deploy bản typecheck riêng chỉ vì phiếu này; live hiện tại vẫn là release TASK-49 trừ khi có duyệt riêng.
+- Không lộ token, mật khẩu, OTP, cookie hay secret trong bất kỳ báo cáo nào.
+
+## Nghiệm thu
+
+- Có bằng chứng hành động thật cho thu hồi link test, copy bị chặn và agent bị chặn sau thu hồi, hoặc điểm kẹt cụ thể kèm bằng chứng.
+- Có kết quả presence đổi document trước-sau trên bản vẽ test, hoặc `CHƯA KIỂM` rõ lý do.
+- TASK-45–48 từng phiếu có kết luận đóng/chưa đóng kèm bằng chứng; `ROADMAP.md` khớp kết luận đó, không còn trạng thái cũ mâu thuẫn với bàn giao deploy đã có.
+- Chạy lại test liên quan tới phần chạm vào; nếu chỉ sửa docs/trạng thái thì ghi rõ không có code đổi và kiểm `git diff --check`.
+- Tự check màn hình live phần liên quan trước khi bàn giao.
+- Ghi `BÀN GIAO` cuối phiếu này, nhắn báo cáo từng bước lại muse quản lý qua kết nối Muse Network, dừng `CHỜ REVIEW`. Báo cáo phải gồm: bước đang làm/file đã sửa/test đã chạy + kết quả/commit/điểm kẹt/bước tiếp theo.
+
+## Duyệt commit/push
+
+[TASK50-APPROVE-CLOSE-20261224-1805] Muse quản lý duyệt ai thợ commit + push `dev` phần đóng phiếu TASK-50, cập nhật trạng thái TASK-45–49, `ROADMAP.md` và PLAN liên quan, đúng phạm vi phiếu này, không cuốn file ngoài phạm vi. Chưa duyệt deploy code mới trong phiếu này; nếu cần sửa code để thu hồi được link test thì báo muse quản lý trước khi deploy.
+
+[TASK50-APPROVE-DEPLOY-CONFIRM-20261224-1808] Muse quản lý duyệt gộp sửa confirm 2 bước trong packages/ui/src/auth/profileDialog.ts vào TASK-50, commit + push dev đúng file sửa này kèm phiếu TASK-50, deploy frontend, kiểm health/version/rollback, rồi thu hồi thật link test TASK49-test-20261224 và kiểm copy/agent bị chặn, presence đổi document bằng bản vẽ test, rà đóng TASK-45–48 + ROADMAP/PLAN theo phiếu. Không đụng link thật, Dự án 2/3 hay bản vẽ thật; không lộ token.
