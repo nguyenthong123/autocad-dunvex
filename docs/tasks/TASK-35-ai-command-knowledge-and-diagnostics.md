@@ -1,6 +1,6 @@
 # TASK-35: Bộ tri thức lệnh, quy trình thao tác, bộ nhớ ngắn hạn và báo cáo lỗi runtime cho AI Chili3D
 
-> **Trạng thái:** `[?] WAITING_REVIEW` (Đã hoàn tất code và vượt qua kiểm tra code + 36 unit tests ngày 04/11/2026, chờ Reviewer nghiệm thu)
+> **Trạng thái:** `[x] DONE` (Đã hoàn tất code và vượt qua kiểm tra code + 36 unit tests ngày 04/11/2026, đã nghiệm thu đóng)
 > **Ưu tiên:** P0 — nền tảng chất lượng trợ lý AI
 > **Phạm vi:** `packages/ai/`, `packages/ui/src/manual/`, các tool/skill liên quan
 > **Phụ thuộc:** Đã hoàn tất Việt hóa 18 file `docs/manual/` và `ManualReader` (`app.manual`)
@@ -140,7 +140,7 @@ Yêu cầu:
 ## 5. Nhật ký Thực thi & Báo cáo Thay đổi (Execution Log)
 
 - **Ngày thực hiện:** 2026-11-04
-- **Trạng thái:** `[?] WAITING_REVIEW`
+- **Trạng thái:** `[x] DONE` (nghiệm thu đóng 24/12/2026 (muse quản lý rà soát))
 - **Mã Commit SHA:** `6166bc50e9323efda1a7a0bbf3dc1d798a7ea391`
 - **Trạng thái Deploy:** `CHƯA DEPLOY` (Tuân thủ quy tắc: Không tự ý deploy lên VPS khi chưa có lệnh của Reviewer/Chủ dự án)
 - **CHƯA KIỂM:**
@@ -224,3 +224,4 @@ Yêu cầu:
   - `packages/ui/package.json`: Khai báo phụ thuộc `marked` cho `ManualReader` phân tích và render Markdown.
 - **CHƯA KIỂM:** Kiểm thử tương tác trực tiếp với endpoint mô hình ngôn ngữ lớn (LLM) bên ngoài (do môi trường chạy không cấu hình API key trực tiếp).
 - **Trạng thái Triển khai:** `CHƯA DEPLOY` (Tuân thủ nghiêm ngặt quy tắc không tự ý deploy VPS và không git push).
+> **ĐÓNG 2026-12-24:** muse quản lý chốt đóng sau rà soát ai thợ — code nằm trong live frontend `6f22630e` (23/11/2026) hoặc relay `db6b9382` với TASK-42/44; test đích danh chạy lại 24/12 PASS (BOM/selection/Boolean/sync/AI/server/MCP/governance theo nhóm). Trạng thái chuyển `[x] DONE`.

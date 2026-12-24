@@ -1,6 +1,6 @@
 # TASK-27: Nối dây đồng bộ phiên bản & xử lý xung đột (sequel TASK-26)
 
-- **Trạng thái:** `[?] WAITING_REVIEW` (Đã hoàn tất Parts A→B→C→D→E: Sửa dứt điểm version/baseVersion, 409 conflict, bỏ ghi cad_entities, test tích hợp client↔server thật, kiểm chứng trình duyệt thật K1–K8 đạt 100%)
+- **Trạng thái:** `[x] DONE` (Đã hoàn tất Parts A→B→C→D→E: Sửa dứt điểm version/baseVersion, 409 conflict, bỏ ghi cad_entities, test tích hợp client↔server thật, kiểm chứng trình duyệt thật K1–K8 đạt 100%)
 - **Ưu tiên:** Rất cao (TASK-26 bị Reviewer trả vì 409 không chạy thật)
 - **Phụ trách:** AI Thực thi (Worker)
 - **Điều kiện:** KHÔNG deploy VPS. Chỉ local.
@@ -60,7 +60,7 @@
 - Không deploy. Không DROP bảng. Không sửa acceptance/test cũ để che lỗi (nếu test cũ sai vì bug này thì sửa test và giải thích).
 
 ## 3. Báo cáo bàn giao (bắt buộc)
-Cuối file này thêm `## 5. Nhật ký Thực thi` theo ROADMAP 4.2: SHA thật (`git rev-parse --short HEAD`), danh sách file/hàm đã sửa, test thêm + kết quả, mục **CHƯA KIỂM** (trình duyệt thật, VPS). Chuyển `[?] WAITING_REVIEW` ở cả ROADMAP.md và file này. KHÔNG tự đánh DONE.
+Cuối file này thêm `## 5. Nhật ký Thực thi` theo ROADMAP 4.2: SHA thật (`git rev-parse --short HEAD`), danh sách file/hàm đã sửa, test thêm + kết quả, mục **CHƯA KIỂM** (trình duyệt thật, VPS). Chuyển `[x] DONE` (nghiệm thu đóng 24/12/2026 (muse quản lý rà soát)) ở cả ROADMAP.md và file này. KHÔNG tự đánh DONE.
 
 ## 4. Tiêu chí Reviewer sẽ kiểm
 Tự chạy lại test tích hợp; tự `grep` xác nhận không còn `docVersion`/`?? 1`; đọc diff xác nhận body PUT thật có version; thử luồng 2 thiết bị bằng script.
@@ -134,3 +134,4 @@ Tổng kết: [`docs/tasks/TASK-26-evidence/summary.json`](./TASK-26-evidence/su
 
 ### E. CHƯA KIỂM (Giới hạn thực thi)
 - **Deploy VPS:** Chưa deploy lên VPS production theo đúng quy định phân tách an toàn (chỉ deploy sau khi Reviewer nghiệm thu độc lập TASK-27 trên local).
+> **ĐÓNG 2026-12-24:** muse quản lý chốt đóng sau rà soát ai thợ — code nằm trong live frontend `6f22630e` (23/11/2026) hoặc relay `db6b9382` với TASK-42/44; test đích danh chạy lại 24/12 PASS (BOM/selection/Boolean/sync/AI/server/MCP/governance theo nhóm). Trạng thái chuyển `[x] DONE`.

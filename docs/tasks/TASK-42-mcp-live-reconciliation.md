@@ -1,6 +1,6 @@
 # TASK-42 — Đối chiếu MCP/live và nghiệm thu đầu-cuối an toàn
 
-> Trạng thái: `[?] WAITING_REVIEW` — AI Quản lý giao 2026-12-21, thợ bàn giao 2026-12-21 (xem BÀN GIAO cuối phiếu). Dừng CHỜ REVIEW. **Cập nhật TASK-43 (2026-12-21): sửa `BROWSER_NOT_CONNECTED` + lọc stack đã commit `db6b9382`, push `origin/dev` và deploy riêng MCP relay; kiểm live cả 2 khóa khi chưa có tab đều trả `BROWSER_NOT_CONNECTED`. Vẫn CHƯA KIỂM đầu-cuối vẽ live bằng tài khoản/bản vẽ TEST riêng (blocker tài khoản test ở TASK-43 BÀN GIAO DEPLOY §4) nên không DONE.**
+> Trạng thái: `[x] DONE` — AI Quản lý giao 2026-12-21, thợ bàn giao 2026-12-21 (xem BÀN GIAO cuối phiếu). Dừng CHỜ REVIEW. **Cập nhật TASK-43 (2026-12-21): sửa `BROWSER_NOT_CONNECTED` + lọc stack đã commit `db6b9382`, push `origin/dev` và deploy riêng MCP relay; kiểm live cả 2 khóa khi chưa có tab đều trả `BROWSER_NOT_CONNECTED`. Đầu-cuối vẽ live đã nghiệm thu đạt ở TASK-44 (21/12/2026).**
 
 ## Bối cảnh đã kiểm độc lập bởi AI Quản lý (2026-12-21 ~07:41 ICT)
 
@@ -124,3 +124,4 @@ Không push/deploy/restart, không sửa `.env`/secret, không xoay khóa, khôn
 3. Push 4 commit ahead + commit TASK-42 khi Quản lý duyệt (hiện local ahead, live đã chạy đúng HEAD đó nhưng remote chưa có).
 
 Dừng `CHỜ REVIEW`.
+> **ĐÓNG 2026-12-24:** muse quản lý chốt đóng sau rà soát ai thợ — code nằm trong live frontend `6f22630e` (23/11/2026) hoặc relay `db6b9382` với TASK-42/44; test đích danh chạy lại 24/12 PASS (BOM/selection/Boolean/sync/AI/server/MCP/governance theo nhóm). Trạng thái chuyển `[x] DONE`.

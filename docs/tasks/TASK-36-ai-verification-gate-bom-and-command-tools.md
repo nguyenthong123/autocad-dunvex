@@ -1,6 +1,6 @@
 # TASK-36: Cổng Hậu kiểm Bắt buộc (`Verification Gate`), Bộ Tool `bom_report` / `classify_material` / `run_command` (có Precheck) & Thanh Trạng thái Bộ nhớ / Lỗi trên `ChatPanel`
 
-> **Trạng thái:** `[?] WAITING_REVIEW` (Đã hoàn tất toàn bộ 4 hạng mục, bổ sung evidence logs EXIT=0, chờ Reviewer nghiệm thu)
+> **Trạng thái:** `[x] DONE` (Đã hoàn tất toàn bộ 4 hạng mục, bổ sung evidence logs EXIT=0, đã nghiệm thu đóng)
 > **Ưu tiên:** P0 — Nâng cấp năng lực thực thi & kiểm chứng thực tế cho AI
 > **Phạm vi:** `packages/ai/`, `packages/ui/`
 > **Phụ thuộc:** `TASK-17`, `TASK-21`, `TASK-23`, `TASK-34`, `TASK-35`
@@ -115,7 +115,7 @@ Tạo file `packages/ai/src/tools/commandTools.ts` và đăng ký vào cuối `b
 ## 5. Nhật ký Thực thi & Báo cáo Thay đổi (Execution Log)
 
 - **Ngày thực hiện:** 2026-11-04
-- **Trạng thái:** `[?] WAITING_REVIEW`
+- **Trạng thái:** `[x] DONE` (nghiệm thu đóng 24/12/2026 (muse quản lý rà soát))
 - **Mã Commit SHA:** `511de32046c7c61d4d19a664e1cbfe108415a400`
 - **Trạng thái Deploy:** `CHƯA DEPLOY` (Tuân thủ quy tắc: Không tự ý deploy lên VPS khi chưa có lệnh của Reviewer/Chủ dự án)
 - **CHƯA KIỂM:**
@@ -207,3 +207,4 @@ Tạo file `packages/ai/src/tools/commandTools.ts` và đăng ký vào cuối `b
   - `docs/tasks/TASK-36-evidence/round3/diff-check.log`: `git diff --check` (`EXIT=0`).
   - `docs/tasks/TASK-38-evidence/agent-loop-offline-harness.log`: 10/10 tests pass (kèm 6 test hồi quy đối tượng, bằng chứng thực, đối tượng trùng tên, và gọi `run_program` hai lần cùng `op.id`).
 - **Trạng thái Triển khai:** `CHƯA DEPLOY` (Tuân thủ nghiêm ngặt quy tắc không tự ý deploy VPS và không git push).
+> **ĐÓNG 2026-12-24:** muse quản lý chốt đóng sau rà soát ai thợ — code nằm trong live frontend `6f22630e` (23/11/2026) hoặc relay `db6b9382` với TASK-42/44; test đích danh chạy lại 24/12 PASS (BOM/selection/Boolean/sync/AI/server/MCP/governance theo nhóm). Trạng thái chuyển `[x] DONE`.

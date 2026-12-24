@@ -1,6 +1,6 @@
 # TASK-44 — Nghiệm thu MCP live đầu-cuối trên bản vẽ test
 
-> Trạng thái: `[?] WAITING_REVIEW` — thợ đã nghiệm thu MCP live đầu-cuối trên bản vẽ test 2026-12-21 (xem `BÀN GIAO` cuối phiếu), bản vẽ test đã xóa node và sạch, tab test chính giữ đăng nhập/bridge Connected. Dừng CHỜ REVIEW, chưa DONE.
+> Trạng thái: `[x] DONE` — thợ đã nghiệm thu MCP live đầu-cuối trên bản vẽ test 2026-12-21 (xem `BÀN GIAO` cuối phiếu), bản vẽ test đã xóa node và sạch, tab test chính giữ đăng nhập/bridge Connected. Đã đóng sau nghiệm thu TASK-44.
 
 ## Căn cứ
 
@@ -64,3 +64,4 @@
 - Commit/push docs: cây trước commit chỉ gồm docs của phiếu này (TASK-43/TASK-44/ROADMAP/README-MCP), không code/secret/evidence; SHA commit/push ghi trong báo cáo thợ gửi Quản lý (không tự ghi SHA của chính commit vào file). Rollback docs: revert commit docs đó; không có deploy nên không rollback relay.
 
 Dừng `CHỜ REVIEW`.
+> **ĐÓNG 2026-12-24:** muse quản lý chốt đóng sau rà soát ai thợ — code nằm trong live frontend `6f22630e` (23/11/2026) hoặc relay `db6b9382` với TASK-42/44; test đích danh chạy lại 24/12 PASS (BOM/selection/Boolean/sync/AI/server/MCP/governance theo nhóm). Trạng thái chuyển `[x] DONE`.

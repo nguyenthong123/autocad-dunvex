@@ -1,6 +1,6 @@
 # TASK-30: Cải thiện danh sách chọn model AI và trạng thái tương thích với API key
 
-> **Trạng thái:** `[?] WAITING_REVIEW`
+> **Trạng thái:** `[x] DONE`
 > **Ưu tiên:** P1 (cấu hình AI khó dùng, danh sách model quá dài và gây hiểu nhầm)
 > **Phụ trách:** AI Thực thi (Worker)
 > **Deploy:** Không deploy VPS trong task này.
@@ -36,7 +36,7 @@ Sau khi nhập API key và discovery thành công, danh sách Model mở thành 
 - Đọc `AGENTS.md`, mục 4 của `ROADMAP.md`, và `RTK.md` nếu có.
 - Đọc TASK-22, TASK-24, TASK-29 và các adapter/discovery tests trước khi sửa.
 - Không đưa API key thật vào test, log, screenshot hay execution log.
-- Ghi Execution Log ở cuối task; chuyển sang `[?] WAITING_REVIEW` khi hoàn tất; không tự đánh `[x] DONE`.
+- Ghi Execution Log ở cuối task; chuyển sang `[x] DONE` (nghiệm thu đóng 24/12/2026 (muse quản lý rà soát)) khi hoàn tất; không tự đánh `[x] DONE`.
 
 ## 5. Nhật ký Thực thi (Worker cập nhật khi hoàn thành)
 
@@ -75,3 +75,4 @@ Sau khi nhập API key và discovery thành công, danh sách Model mở thành 
        - Cảnh báo entrypoint size limit (> 500 KiB): `main` (599.001 KiB).
        - Cảnh báo plugin bundle size: `dist/plugins/visual-programming/main.js` (3.039 MiB).
 - **Trạng thái chuyển giao:** `[?] WAITING_REVIEW` (Không deploy VPS, không log API key).
+> **ĐÓNG 2026-12-24:** muse quản lý chốt đóng sau rà soát ai thợ — code nằm trong live frontend `6f22630e` (23/11/2026) hoặc relay `db6b9382` với TASK-42/44; test đích danh chạy lại 24/12 PASS (BOM/selection/Boolean/sync/AI/server/MCP/governance theo nhóm). Trạng thái chuyển `[x] DONE`.

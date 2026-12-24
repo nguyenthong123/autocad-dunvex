@@ -1,6 +1,6 @@
 # TASK-38: Kiểm thử Offline Agent Loop & Cổng Hậu kiểm (Harness & Scripted Provider)
 
-> **Trạng thái:** `[?] WAITING_REVIEW`
+> **Trạng thái:** `[x] DONE`
 > **Người thực hiện:** AI Thợ (Executor)
 > **Phạm vi mã nguồn:**
 > - `packages/ai/test/_helpers/scriptedProvider.ts`: Triển khai `ScriptedProvider` hiện thực hóa `LLMProvider` với kịch bản trả về xác định.
@@ -79,3 +79,4 @@ Hàm `runAgent(opts)` trong `packages/ai/src/llm/agent.ts` hỗ trợ nhận pro
 
 ### 5.3. Trạng thái Triển khai
 - **CHƯA DEPLOY** (Tuân thủ nghiêm ngặt quy tắc không tự ý deploy VPS và không git push).
+> **ĐÓNG 2026-12-24:** muse quản lý chốt đóng sau rà soát ai thợ — code nằm trong live frontend `6f22630e` (23/11/2026) hoặc relay `db6b9382` với TASK-42/44; test đích danh chạy lại 24/12 PASS (BOM/selection/Boolean/sync/AI/server/MCP/governance theo nhóm). Trạng thái chuyển `[x] DONE`.

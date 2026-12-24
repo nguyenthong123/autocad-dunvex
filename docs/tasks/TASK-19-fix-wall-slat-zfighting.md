@@ -1,7 +1,7 @@
 # TASK-19: Khắc phục Triệt để Hiện tượng Sọc Caro Đỏ-Xám (Z-Fighting) giữa Bức Tường (`Prism3`) và Các Thanh Lam / Tấm Ốp (`Prism10`, `Prism11`, `Prism12`)
 
-> **Trạng thái:** `[?] WAITING_REVIEW`  
-> **Mức độ ưu tiên:** P0 (Critical Visual & Graphic Quality Bug — Sọc caro Z-fighting giữa tường và thanh lam trang trí)  
+> **Trạng thái:** `[x] DONE`
+> **Mức độ ưu tiên:** P0 (Critical Visual & Graphic Quality Bug — Sọc caro Z-fighting giữa tường và thanh lam trang trí)
 > **Phụ thuộc:** `TASK-08`, `TASK-18`
 
 ---
@@ -73,7 +73,7 @@ Kiểm tra trực tiếp trên app đang chạy bản vẽ thực tế *"thành-
 - **Mã Commit Code Fix:** `7e7cfb53` (`🐛 fix(three): eliminate wall and slat coplanar z-fighting with geometric tier filtering`)
 - **Mã Commit Test & Bằng chứng:** `5db2344c` (`test(three): verify tier 0 assignment for thick solids with custom material`)
 - **Ghi chú Hash Commit:** Theo quy tắc bất biến của Git, một commit không thể tự nhúng hash của chính nó. Do đó, mã commit sửa code là `7e7cfb53`, mã commit bổ sung test là `5db2344c`, và commit tài liệu này được tạo riêng biệt sau đó.
-- **Trạng thái:** `[?] WAITING_REVIEW` (Chờ người dùng nghiệm thu)
+- **Trạng thái:** `[x] DONE` (nghiệm thu đóng 24/12/2026 (muse quản lý rà soát))
 
 ### 5.2. Bảng kê File Thay đổi & Chi tiết Kỹ thuật
 | File | Vị trí / Hàm | Mô tả thay đổi kỹ thuật |
@@ -119,3 +119,4 @@ Kiểm tra trực tiếp trên app đang chạy bản vẽ thực tế *"thành-
 - **Đề xuất giải pháp lâu dài:**
   - Không nên tự động đẩy mọi khối đặc có màu lên Tier 1, vì nếu tường được sơn màu (cũng có màu riêng) thì cả hai lại cùng Tier 1 và vẫn Z-fight.
   - Trong CAD, hai khối đặc dày tiếp giáp nhau nên được giải quyết thông qua lệnh Boolean Union hoặc gán thuộc tính hiển thị tường minh (ví dụ nút "Đưa lên trên / Bring to Front" trong Bảng thuộc tính).
+> **ĐÓNG 2026-12-24:** muse quản lý chốt đóng sau rà soát ai thợ — code nằm trong live frontend `6f22630e` (23/11/2026) hoặc relay `db6b9382` với TASK-42/44; test đích danh chạy lại 24/12 PASS (BOM/selection/Boolean/sync/AI/server/MCP/governance theo nhóm). Trạng thái chuyển `[x] DONE`.

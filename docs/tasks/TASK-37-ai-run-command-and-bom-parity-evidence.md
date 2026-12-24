@@ -1,6 +1,6 @@
 # TASK-37: Bằng chứng Thực tế trên App Thật cho AI run_command và Parity BOM
 
-> **Trạng thái:** `[?] WAITING_REVIEW`
+> **Trạng thái:** `[x] DONE`
 > **Người thực hiện:** AI Thợ (Executor)
 > **Môi trường kiểm thử:** Trình duyệt Headless Chrome (CDP WebSocket) kết nối ứng dụng Chili3D thật chạy tại `http://localhost:8080/` (dev server active, kernel WebAssembly OCCT v8.0.0 khởi tạo đầy đủ).
 > **Bằng chứng thực thi:** Lưu tại `docs/tasks/TASK-37-evidence/`.
@@ -125,3 +125,4 @@ Các ảnh màn hình được chụp trực tiếp từ trình duyệt headless
 
 ### 6.3. Trạng thái Triển khai
 - **CHƯA DEPLOY** (Tuân thủ nghiêm ngặt quy tắc không tự ý deploy VPS và không git push).
+> **ĐÓNG 2026-12-24:** muse quản lý chốt đóng sau rà soát ai thợ — code nằm trong live frontend `6f22630e` (23/11/2026) hoặc relay `db6b9382` với TASK-42/44; test đích danh chạy lại 24/12 PASS (BOM/selection/Boolean/sync/AI/server/MCP/governance theo nhóm). Trạng thái chuyển `[x] DONE`.
