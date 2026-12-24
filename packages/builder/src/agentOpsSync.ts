@@ -30,6 +30,10 @@ export function startAgentOpsSync(app: IApplication): void {
         "position:fixed;left:12px;bottom:36px;z-index:9999;box-sizing:border-box;padding:7px 11px;border-radius:999px;background:var(--panel-background-color,#fff);color:var(--foreground-color,#222);border:1px solid var(--border-color,#ccc);box-shadow:0 4px 16px rgba(0,0,0,.18);font:500 12px/1.4 system-ui;max-width:min(calc(100vw - 24px),420px);overflow-wrap:anywhere;pointer-events:none;display:none";
     document.body.append(badge);
     let running = false;
+    // TASK-53: one claim identity per tab, so two tabs/profiles opening the
+    // same document cannot apply the same pending op at the same time.
+    const clientId =
+        globalThis.crypto?.randomUUID?.() ?? `tab-${Date.now()}-${Math.random().toString(36).slice(2)}`;
     const show = (text: string) => {
         badge.textContent = text;
         badge.style.display = "block";
@@ -56,9 +60,18 @@ export function startAgentOpsSync(app: IApplication): void {
             syncState.documentId = doc.id;
             syncState.cursor = cursor;
             const storage = await import("@chili3d/storage");
-            const { ops } = await storage.pullAllAgentOps(doc.id, cursor, { token, limit: 100 });
+            // Server watermark wins over a fresh profile's local cursor=0:
+            // pull returns only ops after max(local, appliedSeq).
+            const pulled = await storage.pullAllAgentOps(doc.id, cursor, { token, limit: 100, clientId });
+            const ops = pulled.ops;
             syncState.lastSyncAt = new Date().toISOString();
+            if (!pulled.claimed && cursor > (pulled.appliedSeq ?? 0)) {
+                // This profile applied+saved up to `cursor` earlier but an
+                // ack was lost; heal the server watermark before applying.
+                await storage.ackAgentOp(doc.id, cursor, { token, clientId });
+            }
             if (!ops.length) {
+                syncState.cursor = Math.max(cursor, pulled.appliedSeq ?? 0);
                 show("Đồng bộ agent: đã cập nhật");
                 return;
             }
@@ -71,9 +84,17 @@ export function startAgentOpsSync(app: IApplication): void {
                     message = await ai.applyAgentOp(doc, op.op as never);
                     await doc.save();
                 },
-                (next) => {
-                    localStorage.setItem(key, String(next));
-                    syncState.cursor = next;
+                async (next) => {
+                    try {
+                        // Ack only after apply + doc.save() above succeeded.
+                        await storage.ackAgentOp(doc.id, next, { token, clientId });
+                    } finally {
+                        // Keep the local cursor even if the ack was lost, so
+                        // this profile never reapplies; the heal-ack on the
+                        // next pull repairs the server watermark.
+                        localStorage.setItem(key, String(next));
+                        syncState.cursor = next;
+                    }
                 },
             );
             show(`${message || "Đồng bộ agent: đã cập nhật"} · đã lưu`);

@@ -48,12 +48,52 @@ export function initAgentOps(authDb) {
         );
         CREATE INDEX IF NOT EXISTS idx_agent_ops_account_doc_seq
             ON agent_ops(account_id, doc_id, seq);
+        CREATE TABLE IF NOT EXISTS agent_op_cursors (
+            account_id TEXT NOT NULL,
+            doc_id TEXT NOT NULL,
+            applied_seq INTEGER NOT NULL DEFAULT 0,
+            claim_client TEXT,
+            claim_until TEXT,
+            updated_at TEXT NOT NULL,
+            PRIMARY KEY (account_id, doc_id)
+        );
     `);
+}
+
+// TASK-53: the applied watermark lives server-side (CAD auth DB), not in
+// browser localStorage, so a new machine/profile (cursor=0) cannot replay
+// ops that are already in the saved document.
+const CLAIM_LEASE_MS = 30000;
+
+function maxOpSeq(authDb, accountId, docId) {
+    const row = authDb
+        .prepare("SELECT COALESCE(MAX(seq), 0) AS max_seq FROM agent_ops WHERE account_id = ? AND doc_id = ?")
+        .get(accountId, docId);
+    return Number(row?.max_seq ?? 0);
+}
+
+/**
+ * Return the cursor row, creating it at `initAppliedSeq` when missing.
+ * Callers pass the current max seq for legacy documents: history already
+ * saved in the document must never replay. A fresh op POST passes the max
+ * seq from before its own insert, so that new op stays pending.
+ */
+function ensureCursorRow(authDb, accountId, docId, initAppliedSeq) {
+    authDb
+        .prepare(
+            "INSERT OR IGNORE INTO agent_op_cursors (account_id, doc_id, applied_seq, updated_at) VALUES (?, ?, ?, ?)",
+        )
+        .run(accountId, docId, initAppliedSeq, new Date().toISOString());
+    return authDb
+        .prepare(
+            "SELECT applied_seq, claim_client, claim_until FROM agent_op_cursors WHERE account_id = ? AND doc_id = ?",
+        )
+        .get(accountId, docId);
 }
 
 /** ctx: { authDb, goUrl, userId, sendJson, readBody } — returns true if handled. */
 export async function handleAgentOps(req, res, pathname, ctx) {
-    if (pathname !== "/api/agent-ops") return false;
+    if (pathname !== "/api/agent-ops" && pathname !== "/api/agent-ops/ack") return false;
     const { authDb, goUrl, sendJson } = ctx;
     const bearer = (req.headers.authorization ?? "").replace(/^Bearer\s+/i, "").trim();
     let accountId = ctx.userId ?? undefined;
@@ -70,6 +110,66 @@ export async function handleAgentOps(req, res, pathname, ctx) {
         return true;
     }
     const url = new URL(req.url ?? "/", "http://localhost");
+    if (pathname === "/api/agent-ops/ack") {
+        // Only the signed-in CAD app may ack; an MCP link token must not be
+        // able to mark ops applied that were never applied.
+        if (req.method !== "POST" || !ctx.userId) {
+            sendJson(res, ctx.userId ? 405 : 403, {
+                error: ctx.userId ? "method not allowed" : "SCOPE_FORBIDDEN",
+            });
+            return true;
+        }
+        let body;
+        try {
+            body = JSON.parse((await ctx.readBody(req)) || "{}");
+        } catch (err) {
+            sendJson(res, err?.statusCode === 413 ? 413 : 400, { error: "invalid body" });
+            return true;
+        }
+        const docId = String(body.docId ?? "").trim();
+        const seq = Number.parseInt(String(body.seq ?? ""), 10);
+        const clientId = String(body.clientId ?? "").slice(0, 128);
+        if (!docId || !Number.isInteger(seq) || seq <= 0) {
+            sendJson(res, 400, { error: "docId and a positive seq are required" });
+            return true;
+        }
+        const row = ensureCursorRow(authDb, accountId, docId, 0);
+        // Monotonic and capped at the newest real op: a stale or bogus ack
+        // can neither rewind the watermark nor skip future ops.
+        const appliedSeq = Math.max(
+            Number(row.applied_seq),
+            Math.min(seq, maxOpSeq(authDb, accountId, docId)),
+        );
+        const pending = maxOpSeq(authDb, accountId, docId) > appliedSeq;
+        const now = new Date();
+        if (pending && clientId && row.claim_client === clientId) {
+            authDb
+                .prepare(
+                    "UPDATE agent_op_cursors SET applied_seq = ?, claim_until = ?, updated_at = ? WHERE account_id = ? AND doc_id = ?",
+                )
+                .run(
+                    appliedSeq,
+                    new Date(now.getTime() + CLAIM_LEASE_MS).toISOString(),
+                    now.toISOString(),
+                    accountId,
+                    docId,
+                );
+        } else if (!pending) {
+            authDb
+                .prepare(
+                    "UPDATE agent_op_cursors SET applied_seq = ?, claim_client = NULL, claim_until = NULL, updated_at = ? WHERE account_id = ? AND doc_id = ?",
+                )
+                .run(appliedSeq, now.toISOString(), accountId, docId);
+        } else {
+            authDb
+                .prepare(
+                    "UPDATE agent_op_cursors SET applied_seq = ?, updated_at = ? WHERE account_id = ? AND doc_id = ?",
+                )
+                .run(appliedSeq, now.toISOString(), accountId, docId);
+        }
+        sendJson(res, 200, { ok: true, docId, appliedSeq });
+        return true;
+    }
     if (req.method === "POST") {
         if (scope !== "write") {
             sendJson(res, 403, { error: "SCOPE_FORBIDDEN" });
@@ -92,6 +192,10 @@ export async function handleAgentOps(req, res, pathname, ctx) {
             sendJson(res, 413, { error: `op exceeds ${MAX_ENTITIES_PER_OP} entities; split into batches` });
             return true;
         }
+        // Legacy document without a watermark: everything written before
+        // this op is treated as already in the saved document, this new
+        // op stays pending and will be applied exactly once.
+        ensureCursorRow(authDb, accountId, docId, maxOpSeq(authDb, accountId, docId));
         const id = String(body.id ?? "").trim() || randomUUID();
         const existing = authDb
             .prepare("SELECT seq FROM agent_ops WHERE account_id = ? AND id = ?")
@@ -119,19 +223,50 @@ export async function handleAgentOps(req, res, pathname, ctx) {
             sendJson(res, 400, { error: "docId is required" });
             return true;
         }
+        const clientId = String(url.searchParams.get("clientId") ?? "").slice(0, 128);
+        // Legacy document: initialise the watermark at the newest existing
+        // op so saved history never replays on a fresh profile.
+        const row = ensureCursorRow(authDb, accountId, docId, maxOpSeq(authDb, accountId, docId));
+        const appliedSeq = Number(row.applied_seq);
+        const effective = Math.max(cursor, appliedSeq);
+        const now = new Date();
+        const claimActive = row.claim_client && row.claim_until && row.claim_until > now.toISOString();
+        if (claimActive && row.claim_client !== clientId) {
+            // Another tab/profile is applying the pending ops right now.
+            sendJson(res, 200, { ops: [], cursor: effective, appliedSeq, claimed: true });
+            return true;
+        }
         const rows = authDb
             .prepare(
                 "SELECT seq, id, doc_id, op_json, created_at FROM agent_ops WHERE account_id = ? AND doc_id = ? AND seq > ? ORDER BY seq ASC LIMIT ?",
             )
-            .all(accountId, docId, cursor, limit);
-        const ops = rows.map((row) => ({
-            seq: row.seq,
-            id: row.id,
-            docId: row.doc_id,
-            op: JSON.parse(row.op_json),
-            createdAt: row.created_at,
+            .all(accountId, docId, effective, limit);
+        const ops = rows.map((opRow) => ({
+            seq: opRow.seq,
+            id: opRow.id,
+            docId: opRow.doc_id,
+            op: JSON.parse(opRow.op_json),
+            createdAt: opRow.created_at,
         }));
-        sendJson(res, 200, { ops, cursor: ops.length ? ops[ops.length - 1].seq : cursor });
+        if (ops.length && clientId) {
+            authDb
+                .prepare(
+                    "UPDATE agent_op_cursors SET claim_client = ?, claim_until = ?, updated_at = ? WHERE account_id = ? AND doc_id = ?",
+                )
+                .run(
+                    clientId,
+                    new Date(now.getTime() + CLAIM_LEASE_MS).toISOString(),
+                    now.toISOString(),
+                    accountId,
+                    docId,
+                );
+        }
+        sendJson(res, 200, {
+            ops,
+            cursor: ops.length ? ops[ops.length - 1].seq : effective,
+            appliedSeq,
+            claimed: false,
+        });
         return true;
     }
     sendJson(res, 405, { error: "method not allowed" });
