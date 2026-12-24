@@ -368,6 +368,18 @@ export class Document extends Observable implements IDocument {
         this._lastSavedRevision = snapshotRevision;
         this._lastSavedUndoCount = this.history.undoCount();
 
+        // TASK-69: on a closing pass (pagehide/visibility/close) the
+        // document + outbox rows above are the durable part; skip the
+        // thumbnail/recents courtesy below entirely. Capturing an image
+        // and awaiting a second storage write only burns the short
+        // pagehide window and delays this doc's next queued pass (and,
+        // before the parallel saveAllDirtyDocuments, every later doc).
+        // The recents entry keeps its previous image/date until the next
+        // regular save.
+        if (isClosing) {
+            return;
+        }
+
         // The document is saved at this point. The thumbnail and the recents entry are a
         // courtesy — a view that cannot be captured, or a store that refuses the write,
         // must not turn a written document into a failed save (and a missing success toast).

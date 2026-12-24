@@ -118,6 +118,18 @@ export class Application extends Observable implements IApplication {
     }
 
     public async saveAllDirtyDocuments(): Promise<void> {
+        // TASK-69: start every dirty document's save in parallel instead of
+        // awaiting them one by one. Live proof (2 large docs, burst inside
+        // the 1s throttle, tab closed immediately): the sequential loop
+        // lost the final edit of both docs in cycle 1 — the later doc's
+        // serialize + IndexedDB write had not even started before the tab
+        // died. Calling save() on all dirty docs up front queues each
+        // doc's closing pass immediately; serialize still runs on this
+        // thread one doc at a time, but no doc waits for another doc's
+        // IndexedDB/thumbnail/recents round-trip. One upload runner in
+        // the outbox is unchanged, and a failing doc stays dirty without
+        // blocking the others.
+        const dirty: any[] = [];
         for (const doc of this.documents) {
             const document = doc as any;
             if (typeof document?.save === "function") {
@@ -126,15 +138,20 @@ export class Application extends Observable implements IApplication {
                         ? document.isDirty()
                         : (document.history?.undoCount?.() ?? 0) !== (document._lastSavedUndoCount ?? 0);
                 if (!document.isDisposed && !document.history?.disabled && isDirty) {
-                    try {
-                        await document.save();
-                        Logger.info(`Auto-saved document on visibility change / pagehide: ${document.name}`);
-                    } catch (e) {
-                        Logger.warn(`Failed to auto-save document on visibility change: ${document.name}`, e);
-                    }
+                    dirty.push(document);
                 }
             }
         }
+        await Promise.all(
+            dirty.map(async (document) => {
+                try {
+                    await document.save(true);
+                    Logger.info(`Auto-saved document on visibility change / pagehide: ${document.name}`);
+                } catch (e) {
+                    Logger.warn(`Failed to auto-save document on visibility change: ${document.name}`, e);
+                }
+            }),
+        );
     }
 
     private readonly handleVisibilityChange = async () => {

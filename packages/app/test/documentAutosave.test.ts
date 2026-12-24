@@ -164,6 +164,37 @@ describe("Document Autosave & Revision Tracking", () => {
         expect(document.isDirty()).toBe(true);
     });
 
+    test("TASK-69: closing save writes the document but skips thumbnail/recents courtesy", async () => {
+        const tables: string[] = [];
+        mockApp.storage.put = async (_db, table, id, data) => {
+            tables.push(table);
+            if (table === Constants.DocumentTable) {
+                savedDocs.push(data);
+                storageDataMap.set(id, data);
+            }
+            return true;
+        };
+        const dummy = { val: 0 };
+        dummy.val = 1;
+        Transaction.add(document, new PropertyHistoryRecord(dummy, "val", 0, 1));
+        expect(document.isDirty()).toBe(true);
+
+        // Pagehide/closing pass: only the durable document write runs, so
+        // the short close window is not spent on thumbnail + recents.
+        await document.save(true);
+        expect(document.isDirty()).toBe(false);
+        expect(savedDocs.length).toBe(1);
+        expect((savedDocs[0] as any).isClosing).toBe(true);
+        expect(tables).toEqual([Constants.DocumentTable]);
+
+        // A regular save still writes the recents courtesy entry.
+        dummy.val = 2;
+        Transaction.add(document, new PropertyHistoryRecord(dummy, "val", 1, 2));
+        await document.save();
+        expect(document.isDirty()).toBe(false);
+        expect(tables).toEqual([Constants.DocumentTable, Constants.DocumentTable, Constants.RecentTable]);
+    });
+
     test("close waits for in-flight save A, writes latest state B, and preserves B on reopen", async () => {
         // Initial state A
         document.userData = { state: "A" };

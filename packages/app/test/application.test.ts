@@ -281,6 +281,60 @@ describe("Application", () => {
             expect(save).not.toHaveBeenCalled();
         });
 
+        test("TASK-69: saveAllDirtyDocuments starts every dirty doc in parallel, one failure does not block the rest", async () => {
+            // Live loss this guards: two large dirty docs, burst inside the
+            // 1s throttle, tab closed immediately — the old sequential
+            // loop had not even started the later doc's save before the
+            // tab died, so its final edit was lost with outbox 0.
+            let releaseA: ((err?: Error) => void) | undefined;
+            const started: string[] = [];
+            const finished: string[] = [];
+            const closingArgs: Record<string, unknown> = {};
+            const makeDoc = (name: string, dirty: boolean, save: (isClosing?: boolean) => Promise<void>) =>
+                ({
+                    name,
+                    isDisposed: false,
+                    history: { disabled: false },
+                    isDirty: () => dirty,
+                    save: (isClosing?: boolean) => {
+                        started.push(name);
+                        closingArgs[name] = isClosing;
+                        return save(isClosing).then(() => {
+                            finished.push(name);
+                        });
+                    },
+                }) as unknown as IDocument;
+            const docA = makeDoc(
+                "TASK69-A",
+                true,
+                () =>
+                    new Promise<void>((_resolve, reject) => {
+                        releaseA = (err?: Error) => (err ? reject(err) : _resolve());
+                    }),
+            );
+            const docB = makeDoc("TASK69-B", true, async () => {});
+            const docClean = makeDoc("TASK69-CLEAN", false, async () => {});
+            sharedApp.documents.add(docA);
+            sharedApp.documents.add(docB);
+            sharedApp.documents.add(docClean);
+
+            const allPromise = sharedApp.saveAllDirtyDocuments();
+            // Let microtasks run: B must start AND finish while A is still
+            // blocked. With the old sequential loop B would not start
+            // until A settled, so this fails on the pre-fix code.
+            await new Promise((r) => setTimeout(r, 20));
+            expect(started).toEqual(["TASK69-A", "TASK69-B"]);
+            expect(finished).toEqual(["TASK69-B"]);
+            expect(closingArgs).toEqual({ "TASK69-A": true, "TASK69-B": true });
+
+            // A's failure is isolated: saveAllDirtyDocuments still resolves
+            // (A stays dirty inside Document.save; here we only prove the
+            // error does not reject the batch or undo B's save).
+            releaseA?.(new Error("TASK69 IndexedDB boom"));
+            await expect(allPromise).resolves.toBeUndefined();
+            expect(finished).toEqual(["TASK69-B"]);
+        });
+
         test("new_document replaces the pristine startup document but preserves subsequent content", async () => {
             const original = await sharedApp.newDocument("Dự án 1");
             const tool = buildDocumentTools().find((item) => item.name === "new_document");
