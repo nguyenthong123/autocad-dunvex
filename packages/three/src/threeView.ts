@@ -65,6 +65,7 @@ import { CSS2DObject, CSS2DRenderer } from "three/examples/jsm/renderers/CSS2DRe
 import { AnnotationBatch } from "./annotationBatch";
 import { CameraController } from "./cameraController";
 import { Constants, EdgeVertexOffsetKey } from "./constants";
+import { cappedPixelRatio } from "./largeDrawing";
 import { ThreeAnnotation } from "./threeAnnotation";
 import { ThreeGeometry } from "./threeGeometry";
 import { ThreeHelper } from "./threeHelper";
@@ -311,7 +312,7 @@ export class ThreeView extends Observable implements IView {
             antialias: true,
             alpha: true,
         });
-        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.setPixelRatio(cappedPixelRatio(window.devicePixelRatio));
 
         return renderer;
     }
