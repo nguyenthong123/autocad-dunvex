@@ -1,7 +1,9 @@
 // Part of the Chili3d Project, under the AGPL-3.0 License.
 // See LICENSE file in the project root for full license information.
 // Personal page (TASK-45): account info, change password, MCP agent links.
-// The full MCP token is shown exactly once at creation and never stored.
+// TASK-49: a new link can be copied again after reload. The token is kept
+// encrypted server-side, never appears in the list, and copy writes it
+// straight to the clipboard without rendering it.
 import { getAuthToken, getAuthUser } from "./authDialog";
 import style from "./profileDialog.module.css";
 
@@ -22,6 +24,7 @@ interface McpLink {
     expiresAt: string;
     lastUsedAt?: string;
     revoked: boolean;
+    copyable?: boolean;
     token?: string;
 }
 
@@ -173,7 +176,7 @@ export function showProfileDialog(): void {
         el(
             "div",
             style.muted,
-            "Agent dùng link này điều khiển đúng tab CAD đang đăng nhập tài khoản của bạn (mở app kèm ?bridge=remote). Link đầy đủ chỉ hiện một lần khi tạo — sao chép và cất ngay.",
+            "Agent dùng link này điều khiển đúng tab CAD đang đăng nhập tài khoản của bạn. Chỉ cần mở bản vẽ, tab tự nối agent. Link tạo mới bấm Sao chép lại được sau khi tải lại trang; token không hiện trong danh sách.",
         ),
     );
     const nameInput = el("input", style.input);
@@ -224,7 +227,41 @@ export function showProfileDialog(): void {
                 ),
                 el("div", style.muted, `Dùng gần nhất: ${formatDate(link.lastUsedAt)}`),
             );
+            if (!link.revoked && !link.copyable) {
+                meta.append(
+                    el(
+                        "div",
+                        style.muted,
+                        "Link cũ chưa lưu bản copy — tạo link mới để copy lại sau reload.",
+                    ),
+                );
+            }
             item.append(meta);
+            if (!link.revoked && link.copyable) {
+                const copyAgain = el("button", style.secondary, "Sao chép lại");
+                copyAgain.onclick = async () => {
+                    copyAgain.disabled = true;
+                    try {
+                        const data = await api<{ token: string }>(
+                            `/api/mcp-links/${encodeURIComponent(link.id)}/copy`,
+                            { method: "POST", body: "{}" },
+                        );
+                        await navigator.clipboard.writeText(
+                            mcpConfigText(window.location.origin, data.token),
+                        );
+                        copyAgain.textContent = "Đã sao chép";
+                        mcpMessage.className = `${style.message} ${style.success}`;
+                        mcpMessage.textContent = `Đã sao chép link “${link.name}”.`;
+                    } catch (error) {
+                        mcpMessage.className = `${style.message} ${style.error}`;
+                        mcpMessage.textContent =
+                            error instanceof Error ? error.message : "Sao chép link thất bại";
+                    } finally {
+                        copyAgain.disabled = false;
+                    }
+                };
+                item.append(copyAgain);
+            }
             if (!link.revoked) {
                 const revoke = el("button", style.danger, "Thu hồi");
                 revoke.onclick = async () => {
@@ -275,7 +312,14 @@ export function showProfileDialog(): void {
             nameInput.value = "";
             if (data.link.token) {
                 const box = el("div", style.once);
-                box.append(el("div", style.sectionTitle, "Sao chép ngay — chỉ hiện một lần"));
+                box.append(el("div", style.sectionTitle, "Sao chép link MCP"));
+                box.append(
+                    el(
+                        "div",
+                        style.muted,
+                        "Sau khi tải lại trang, bấm Sao chép lại ở danh sách link bên dưới.",
+                    ),
+                );
                 const area = el("textarea", "");
                 area.readOnly = true;
                 area.value = mcpConfigText(window.location.origin, data.link.token);

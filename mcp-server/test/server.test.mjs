@@ -152,11 +152,13 @@ describe("MCP server", () => {
                 arguments: {},
             });
             assert.equal(result.isError, true);
-            assert.deepEqual(JSON.parse(result.content[0].text), {
-                code: "BROWSER_NOT_CONNECTED",
-                message: "Open the app with ?bridge=remote and sign in first.",
-                details: { tool: "get_document_state" },
-            });
+            const payload = JSON.parse(result.content[0].text);
+            assert.equal(payload.code, "BROWSER_NOT_CONNECTED");
+            assert.match(payload.message, /connects to the agent automatically/);
+            assert.equal(payload.details.tool, "get_document_state");
+            assert.equal(payload.details.connection.connected, false);
+            const check = await client.callTool({ name: "check_connection", arguments: {} });
+            assert.equal(JSON.parse(check.content[0].text).result.connected, false);
         }
     });
 
@@ -183,6 +185,58 @@ describe("MCP server", () => {
             body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: {} }),
         });
         assert.equal(revoked.status, 401);
+    });
+
+    it("check_connection declares document/sync and prefers the drawing tab over a newer home tab", async () => {
+        await closeBrowserSockets();
+        const drawing = await connectBrowser("valid-browser-session-jwt", "drawing", true, {
+            document: { id: "doc-1", name: "Mặt bằng" },
+            openDocumentCount: 1,
+            sync: {
+                agentOpsStatus: "đã cập nhật",
+                agentOpsCursor: 7,
+                storageStatus: "saved",
+                pendingCount: 0,
+            },
+            tab: { visible: true, focused: true },
+            updatedAt: "2026-12-24T10:00:00.000Z",
+        });
+        await connectBrowser("valid-browser-session-jwt", "home", true, {
+            document: null,
+            openDocumentCount: 0,
+            sync: {},
+            tab: { visible: true, focused: true },
+            updatedAt: "2026-12-24T10:01:00.000Z",
+        });
+        const client = await connectMcp("dvx_mcp_owner_link");
+        assert.ok((await client.listTools()).tools.some((tool) => tool.name === "check_connection"));
+        const check = await client.callTool({ name: "check_connection", arguments: {} });
+        const result = JSON.parse(check.content[0].text).result;
+        assert.equal(result.connected, true);
+        assert.equal(result.accountId, "owner-42");
+        assert.equal(result.scope, "write");
+        assert.deepEqual(result.document, { id: "doc-1", name: "Mặt bằng" });
+        assert.equal(result.sync.agentOpsCursor, 7);
+        const routed = await client.callTool({ name: "get_active_tab", arguments: {} });
+        assert.deepEqual(JSON.parse(routed.content[0].text).result, { tab: "drawing" });
+        drawing.send(
+            JSON.stringify({
+                type: "presence",
+                presence: {
+                    document: { id: "doc-2", name: "Phối cảnh" },
+                    openDocumentCount: 2,
+                    sync: { agentOpsStatus: "đã cập nhật", agentOpsCursor: 9 },
+                    tab: { visible: true, focused: true },
+                    updatedAt: "2026-12-24T10:02:00.000Z",
+                },
+            }),
+        );
+        await new Promise((resolve) => setTimeout(resolve, 30));
+        const changed = await client.callTool({ name: "check_connection", arguments: {} });
+        assert.deepEqual(JSON.parse(changed.content[0].text).result.document, {
+            id: "doc-2",
+            name: "Phối cảnh",
+        });
     });
 
     it("routes calls to the newest connected tab and falls back to the newest remaining tab", async () => {
@@ -329,6 +383,7 @@ describe("MCP server", () => {
         token = "valid-browser-session-jwt",
         tab = "default",
         keepExisting = false,
+        presence = undefined,
     ) {
         if (!keepExisting) await closeBrowserSockets();
         const socket = await openBrowserSocket();
@@ -338,6 +393,7 @@ describe("MCP server", () => {
                 type: "hello",
                 protocol: 1,
                 authToken: token,
+                presence,
                 tools: [
                     {
                         name: "get_active_tab",

@@ -3,6 +3,20 @@ import { type IApplication, PubSub } from "@chili3d/core";
 
 let started = false;
 
+export interface AgentOpsSyncState {
+    status: string;
+    documentId?: string;
+    cursor?: number;
+    lastSyncAt?: string;
+}
+
+const syncState: AgentOpsSyncState = { status: "chưa kiểm tra" };
+
+/** TASK-49 presence: what the MCP relay may tell the agent about sync. */
+export function getAgentOpsSyncState(): AgentOpsSyncState {
+    return { ...syncState };
+}
+
 export function startAgentOpsSync(app: IApplication): void {
     if (started || typeof document === "undefined") return;
     started = true;
@@ -16,6 +30,7 @@ export function startAgentOpsSync(app: IApplication): void {
     const show = (text: string) => {
         badge.textContent = text;
         badge.style.display = "block";
+        syncState.status = text.replace(/^Đồng bộ agent: /, "");
     };
 
     const sync = async () => {
@@ -35,8 +50,11 @@ export function startAgentOpsSync(app: IApplication): void {
             const user = JSON.parse(localStorage.getItem("dunvex_auth_user") ?? "{}");
             const key = `dunvex_agent_ops_cursor:${user.id ?? "user"}:${doc.id}`;
             const cursor = Number(localStorage.getItem(key) ?? "0") || 0;
+            syncState.documentId = doc.id;
+            syncState.cursor = cursor;
             const storage = await import("@chili3d/storage");
             const { ops } = await storage.pullAllAgentOps(doc.id, cursor, { token, limit: 100 });
+            syncState.lastSyncAt = new Date().toISOString();
             if (!ops.length) {
                 show("Đồng bộ agent: đã cập nhật");
                 return;
@@ -50,7 +68,10 @@ export function startAgentOpsSync(app: IApplication): void {
                     message = await ai.applyAgentOp(doc, op.op as never);
                     await doc.save();
                 },
-                (next) => localStorage.setItem(key, String(next)),
+                (next) => {
+                    localStorage.setItem(key, String(next));
+                    syncState.cursor = next;
+                },
             );
             show(`${message || "Đồng bộ agent: đã cập nhật"} · đã lưu`);
         } catch (error) {

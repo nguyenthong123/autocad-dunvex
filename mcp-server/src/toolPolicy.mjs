@@ -1,4 +1,5 @@
 export const READ_ONLY_TOOLS = new Set([
+    "check_connection",
     "get_document_state",
     "get_selection",
     "get_node_properties",

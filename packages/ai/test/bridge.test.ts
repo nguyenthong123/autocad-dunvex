@@ -1,12 +1,14 @@
 // Part of the Chili3d Project, under the AGPL-3.0 License.
 // See LICENSE file in the project root for full license information.
 
-import { bridgePortFromUrl, DEFAULT_BRIDGE_PORT } from "../src/bridge";
+import { bridgePortFromUrl, bridgeTargetFromUrl, DEFAULT_BRIDGE_PORT } from "../src/bridge";
 
 describe("bridgePortFromUrl", () => {
-    test("is undefined when the page was not asked to connect", () => {
-        expect(bridgePortFromUrl("")).toBeUndefined();
-        expect(bridgePortFromUrl("?plugin=x")).toBeUndefined();
+    test("auto-connects to the remote relay without any parameter (TASK-49)", () => {
+        expect(bridgePortFromUrl("")).toBe("remote");
+        expect(bridgePortFromUrl("?plugin=x")).toBe("remote");
+        expect(bridgeTargetFromUrl("?bridge=off")).toBe("off");
+        expect(bridgePortFromUrl("?bridge=off")).toBeUndefined();
     });
 
     test("bare ?bridge means the default port", () => {

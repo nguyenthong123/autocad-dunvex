@@ -112,7 +112,12 @@ describe("bridge client", () => {
 
     test("remote bridge sends the current login token only in its authenticated hello", () => {
         localStorage.setItem("dunvex_auth_token", "signed-in-browser-token");
-        const stop = connectBridge("remote");
+        let document = { id: "doc-1", name: "Mặt bằng" };
+        const stop = connectBridge("remote", () => ({
+            document,
+            openDocumentCount: 1,
+            sync: { agentOpsStatus: "đã cập nhật", agentOpsCursor: 7 },
+        }));
         try {
             const socket = FakeSocket.instances[0];
             expect(socket.url).toMatch(/^wss?:\/\/.+\/mcp\/ws$/);
@@ -120,6 +125,13 @@ describe("bridge client", () => {
             const hello = JSON.parse(socket.sent[0]);
             expect(hello.authToken).toBe("signed-in-browser-token");
             expect(hello.tools.some((tool: { name: string }) => tool.name === "run_program")).toBe(true);
+            expect(hello.presence.document).toEqual({ id: "doc-1", name: "Mặt bằng" });
+            expect(hello.presence.sync.agentOpsCursor).toBe(7);
+            document = { id: "doc-2", name: "Phối cảnh" };
+            PubSub.default.pub("activeViewChanged", undefined);
+            const presence = JSON.parse(socket.sent.at(-1) ?? "{}");
+            expect(presence.type).toBe("presence");
+            expect(presence.presence.document).toEqual({ id: "doc-2", name: "Phối cảnh" });
         } finally {
             stop();
         }

@@ -1,8 +1,11 @@
-// Profile + per-account MCP links (TASK-45).
+// Profile + per-account MCP links (TASK-45, copy-after-reload TASK-49).
 // Go mode: proxy to Go CAD endpoints with the Go session kept encrypted
 // server-side; the browser only ever holds the CAD JWT. Local mode
 // (no CAD_GO_AUTH_URL) implements the same contract against auth.sqlite
-// so dev/test accounts work without Go. Secrets are never logged.
+// so dev/test accounts work without Go. A newly created MCP token is also
+// kept AES-256-GCM encrypted (never plaintext, never in list responses) so
+// its owner can copy it again after reload; revoke deletes that copy.
+// Secrets are never logged.
 import {
     createCipheriv,
     createDecipheriv,
@@ -15,8 +18,25 @@ import {
 
 const MAX_BODY = 64 * 1024;
 
-function keyFrom(secret) {
-    return scryptSync(String(secret), "dunvex-cad-profile-session", 32);
+function keyFrom(secret, salt = "dunvex-cad-profile-session") {
+    return scryptSync(String(secret), salt, 32);
+}
+
+function encryptSecret(secret, value, salt) {
+    const iv = randomBytes(12);
+    const cipher = createCipheriv("aes-256-gcm", keyFrom(secret, salt), iv);
+    const ciphertext = cipher.update(value, "utf8", "hex") + cipher.final("hex");
+    return { ciphertext, iv: iv.toString("hex"), tag: cipher.getAuthTag().toString("hex") };
+}
+
+function decryptSecret(secret, row, salt) {
+    try {
+        const decipher = createDecipheriv("aes-256-gcm", keyFrom(secret, salt), Buffer.from(row.iv, "hex"));
+        decipher.setAuthTag(Buffer.from(row.tag, "hex"));
+        return decipher.update(row.ciphertext, "hex", "utf8") + decipher.final("utf8");
+    } catch {
+        return null;
+    }
 }
 
 export function initProfileMcp(authDb) {
@@ -38,6 +58,15 @@ export function initProfileMcp(authDb) {
             expires_at TEXT NOT NULL,
             last_used_at TEXT,
             revoked_at TEXT
+        );
+        CREATE TABLE IF NOT EXISTS mcp_link_secrets (
+            account_id TEXT NOT NULL,
+            link_id TEXT NOT NULL,
+            ciphertext TEXT NOT NULL,
+            iv TEXT NOT NULL,
+            tag TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            PRIMARY KEY (account_id, link_id)
         );
     `);
 }
@@ -72,6 +101,51 @@ function loadGoSession(authDb, userId, secret) {
     } catch {
         return null;
     }
+}
+
+const MCP_SECRET_SALT = "dunvex-cad-mcp-link-copy";
+
+function saveMcpSecret(authDb, accountId, linkId, token, secret) {
+    if (!accountId || !linkId || typeof token !== "string" || !token.startsWith("dvx_mcp_")) return false;
+    const encrypted = encryptSecret(secret, token, MCP_SECRET_SALT);
+    authDb
+        .prepare(
+            `INSERT INTO mcp_link_secrets (account_id, link_id, ciphertext, iv, tag, created_at)
+             VALUES (?, ?, ?, ?, ?, ?)
+             ON CONFLICT(account_id, link_id) DO UPDATE SET ciphertext=excluded.ciphertext,
+             iv=excluded.iv, tag=excluded.tag, created_at=excluded.created_at`,
+        )
+        .run(
+            accountId,
+            String(linkId),
+            encrypted.ciphertext,
+            encrypted.iv,
+            encrypted.tag,
+            new Date().toISOString(),
+        );
+    return true;
+}
+
+function loadMcpSecret(authDb, accountId, linkId, secret) {
+    const row = authDb
+        .prepare("SELECT ciphertext, iv, tag FROM mcp_link_secrets WHERE account_id = ? AND link_id = ?")
+        .get(accountId, String(linkId));
+    return row ? decryptSecret(secret, row, MCP_SECRET_SALT) : null;
+}
+
+function deleteMcpSecret(authDb, accountId, linkId) {
+    authDb
+        .prepare("DELETE FROM mcp_link_secrets WHERE account_id = ? AND link_id = ?")
+        .run(accountId, String(linkId));
+}
+
+function copyableLinkIds(authDb, accountId) {
+    return new Set(
+        authDb
+            .prepare("SELECT link_id FROM mcp_link_secrets WHERE account_id = ?")
+            .all(accountId)
+            .map((row) => String(row.link_id)),
+    );
 }
 
 async function readJson(req) {
@@ -117,12 +191,14 @@ function linkView(row) {
  */
 export async function handleProfileMcp(req, res, pathname, ctx) {
     const revokeMatch = pathname.match(/^\/api\/mcp-links\/([^/]+)\/revoke$/);
+    const copyMatch = pathname.match(/^\/api\/mcp-links\/([^/]+)\/copy$/);
     const isRoute =
         pathname === "/api/profile" ||
         pathname === "/api/auth/change-password" ||
         pathname === "/api/mcp-links" ||
         pathname === "/api/mcp-links/verify" ||
-        Boolean(revokeMatch);
+        Boolean(revokeMatch) ||
+        Boolean(copyMatch);
     if (!isRoute) return false;
 
     const { authDb, goUrl, secret, sendJson } = ctx;
@@ -191,6 +267,45 @@ export async function handleProfileMcp(req, res, pathname, ctx) {
             });
             return true;
         }
+        if (copyMatch) {
+            if (req.method !== "POST") {
+                sendJson(res, 405, { error: "method not allowed" });
+                return true;
+            }
+            const linkId = decodeURIComponent(copyMatch[1]);
+            try {
+                const r = await fetchImpl(`${goUrl}/api/v1/cad/mcp-links`, {
+                    method: "GET",
+                    headers: { Authorization: `Bearer ${goToken}` },
+                    signal: AbortSignal.timeout(10000),
+                });
+                const data = await r.json().catch(() => ({}));
+                if (!r.ok) {
+                    sendJson(res, r.status, { error: data.error || "Không kiểm được link MCP" });
+                    return true;
+                }
+                const link = (Array.isArray(data.links) ? data.links : []).find(
+                    (item) => String(item.id) === linkId,
+                );
+                if (!link || link.revoked) {
+                    deleteMcpSecret(authDb, userId, linkId);
+                    sendJson(res, 404, { error: "Link MCP không còn hoạt động" });
+                    return true;
+                }
+                const token = loadMcpSecret(authDb, userId, linkId, secret);
+                if (!token) {
+                    sendJson(res, 409, {
+                        error: "Link này tạo trước khi có copy lại nên không khôi phục được. Hãy tạo link mới.",
+                        code: "COPY_NOT_AVAILABLE",
+                    });
+                    return true;
+                }
+                sendJson(res, 200, { token });
+            } catch {
+                sendJson(res, 502, { error: "Máy chủ tài khoản không phản hồi" });
+            }
+            return true;
+        }
         const target =
             pathname === "/api/profile"
                 ? { method: "GET", path: "/api/v1/cad/profile" }
@@ -216,6 +331,18 @@ export async function handleProfileMcp(req, res, pathname, ctx) {
                 sendJson(res, 200, { ok: true, user: data.user });
                 return true;
             }
+            if (r.ok && pathname === "/api/mcp-links" && req.method === "POST" && data.link?.token) {
+                saveMcpSecret(authDb, userId, data.link.id, data.link.token, secret);
+                data.link = { ...data.link, copyable: true };
+            }
+            if (r.ok && pathname === "/api/mcp-links" && req.method === "GET" && Array.isArray(data.links)) {
+                const copyable = copyableLinkIds(authDb, userId);
+                data.links = data.links.map((link) => {
+                    const { token: _token, ...safe } = link;
+                    return { ...safe, copyable: !link.revoked && copyable.has(String(link.id)) };
+                });
+            }
+            if (r.ok && revokeMatch) deleteMcpSecret(authDb, userId, decodeURIComponent(revokeMatch[1]));
             sendJson(res, r.status, data);
         } catch {
             sendJson(res, 502, { error: "Máy chủ tài khoản không phản hồi" });
@@ -270,7 +397,13 @@ export async function handleProfileMcp(req, res, pathname, ctx) {
         const rows = authDb
             .prepare("SELECT * FROM mcp_links WHERE account_id = ? ORDER BY created_at DESC")
             .all(userId);
-        sendJson(res, 200, { links: rows.map(linkView) });
+        const copyable = copyableLinkIds(authDb, userId);
+        sendJson(res, 200, {
+            links: rows.map((row) => ({
+                ...linkView(row),
+                copyable: !row.revoked_at && copyable.has(String(row.id)),
+            })),
+        });
         return true;
     }
     if (pathname === "/api/mcp-links" && req.method === "POST") {
@@ -298,7 +431,31 @@ export async function handleProfileMcp(req, res, pathname, ctx) {
                  VALUES (?, ?, ?, ?, ?, ?, ?)`,
             )
             .run(row.id, row.account_id, row.name, row.scope, row.token_hash, row.created_at, row.expires_at);
-        sendJson(res, 201, { link: { ...linkView(row), token } });
+        saveMcpSecret(authDb, userId, row.id, token, secret);
+        sendJson(res, 201, { link: { ...linkView(row), copyable: true, token } });
+        return true;
+    }
+    if (copyMatch && req.method === "POST") {
+        const linkId = decodeURIComponent(copyMatch[1]);
+        const row = authDb
+            .prepare(
+                "SELECT id FROM mcp_links WHERE id = ? AND account_id = ? AND revoked_at IS NULL AND expires_at > ?",
+            )
+            .get(linkId, userId, new Date().toISOString());
+        if (!row) {
+            deleteMcpSecret(authDb, userId, linkId);
+            sendJson(res, 404, { error: "Link MCP không còn hoạt động" });
+            return true;
+        }
+        const token = loadMcpSecret(authDb, userId, linkId, secret);
+        if (!token) {
+            sendJson(res, 409, {
+                error: "Link này tạo trước khi có copy lại nên không khôi phục được. Hãy tạo link mới.",
+                code: "COPY_NOT_AVAILABLE",
+            });
+            return true;
+        }
+        sendJson(res, 200, { token });
         return true;
     }
     if (revokeMatch && req.method === "POST") {
@@ -311,6 +468,7 @@ export async function handleProfileMcp(req, res, pathname, ctx) {
             sendJson(res, 404, { error: "not found" });
             return true;
         }
+        deleteMcpSecret(authDb, userId, decodeURIComponent(revokeMatch[1]));
         sendJson(res, 200, { ok: true, revoked: true });
         return true;
     }

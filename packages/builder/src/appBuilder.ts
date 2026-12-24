@@ -151,9 +151,10 @@ export class AppBuilder {
         const app = this.createApp();
         await this._window?.init(app);
         await this.loadDefaultPlugins(app);
-        await this.connectBridge();
         const { startAgentOpsSync } = await import("./agentOpsSync");
         startAgentOpsSync(app);
+        // TASK-49: auto-connect in the background; never block page load on the relay.
+        void this.connectBridge(app);
 
         Logger.info("Application build completed");
 
@@ -161,20 +162,33 @@ export class AppBuilder {
     }
 
     /**
-     * `?bridge=<port>` connects to a local bridge; `?bridge=remote` connects to the authenticated
-     * MCP relay served from this app's origin. The parameter is checked before import so an
-     * ordinary page does not load the bridge client.
+     * TASK-49: a signed-in tab auto-connects to the authenticated MCP relay;
+     * no `?bridge=remote` needed. `?bridge=<port>` is a local bridge,
+     * `?bridge=off` opts out, an invalid value warns and falls back to remote.
+     * Presence declares the open document + agent-ops sync state.
      */
-    protected async connectBridge(): Promise<void> {
-        if (!new URLSearchParams(window.location.search).has("bridge")) return;
-        const { bridgePortFromUrl, connectBridge } = await import("@chili3d/ai");
-        const port = bridgePortFromUrl(window.location.search);
-        if (port === undefined) {
-            // A typo in the parameter would otherwise look like "the bridge is not running".
-            Logger.warn("ignoring an invalid ?bridge value; use a port number or 'remote'");
-            return;
+    protected async connectBridge(app: IApplication): Promise<void> {
+        const { bridgeTargetFromUrl, connectBridge } = await import("@chili3d/ai");
+        let target = bridgeTargetFromUrl(window.location.search);
+        if (target === "off") return;
+        if (target === undefined) {
+            Logger.warn("ignoring an invalid ?bridge value; auto-connecting to the MCP relay");
+            target = "remote";
         }
-        connectBridge(port);
+        const { getAgentOpsSyncState } = await import("./agentOpsSync");
+        connectBridge(target, () => {
+            const doc = app.activeView?.document;
+            const sync = getAgentOpsSyncState();
+            return {
+                document: doc ? { id: doc.id, name: doc.name } : null,
+                openDocumentCount: app.documents?.size,
+                sync: {
+                    agentOpsStatus: sync.documentId === doc?.id ? sync.status : undefined,
+                    agentOpsCursor: sync.documentId === doc?.id ? sync.cursor : undefined,
+                    lastAgentSyncAt: sync.documentId === doc?.id ? sync.lastSyncAt : undefined,
+                },
+            };
+        });
     }
 
     protected async loadDefaultPlugins(app: IApplication) {
