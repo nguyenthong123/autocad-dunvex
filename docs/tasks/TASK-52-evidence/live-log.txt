@@ -1,0 +1,11 @@
+TASK-52 live badge check 24/12/2026, release 20261224_123918_8ddc4a10, version 8ddc4a10, health HTTP 200 {status:ok}
+Drawing: TASK51-agent-op-test (test account), reload live after deploy
+
+desktop-light 1280 theme=light badge="Đồng bộ agent: đã cập nhật" bg=rgb(255,255,255) color=rgb(51,51,51) badgeRect top831 bottom864 left12 right196 commandRect top876 bottom900 gap=12 overlap=false overflowX=false screenshot task52-desktop-light.png
+desktop-dark 1280 theme=dark badge="Đồng bộ agent: đang áp 3 thao tác…" bg=rgb(31,31,31) color=rgb(255,255,255) badgeRect top831 bottom864 left12 right247 commandRect top876 bottom900 gap=12 overlap=false overflowX=false screenshot task52-desktop-dark.png
+phone-light 390 theme=light badge="Đồng bộ agent: đã cập nhật" bg=rgb(255,255,255) color=rgb(51,51,51) badgeRect top775 bottom808 left12 right196 commandRect top820 bottom844 gap=12 overlap=false overflowX=false screenshot task52-phone-light.png
+phone-dark 390 theme=dark badge="Đồng bộ agent: đã cập nhật" bg=rgb(31,31,31) color=rgb(255,255,255) badgeRect top775 bottom808 left12 right196 commandRect top820 bottom844 gap=12 overlap=false overflowX=false screenshot task52-phone-dark.png
+
+Note: first desktop-light attempt in the combined run hit load timing (select null, badge hidden); rerun alone passed with the numbers above.
+Note: fresh Chrome profile cursor=0 re-applied the 3 old agent ops on the TEST drawing TASK51-agent-op-test (tree shows extra TASK51-text and a duplicate TASK51-rect). No real drawing/link touched, nothing deleted; cleanup left for manager decision.
+Tests: rstest agentOpsSync+storage agentOps+themeSelector 8/8 PASS; npx tsc --noEmit exit 0; Biome 2 files exit 0; git diff --check exit 0.

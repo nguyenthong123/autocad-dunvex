@@ -95,6 +95,11 @@ Nguyên tắc bắt buộc từ nay:
 - TASK-46 vẫn WAITING_REVIEW: còn OTP đúng mã hộp thư thật + điện thoại/Safari thật. Việc kế chờ quản lý giao phiếu hẹp (nhóm WAITING_REVIEW cũ 17, 18, 24, 28, 29, 31, 32, 33, 34, 40 và nợ TASK-45 large/TASK-47); không tự mở giai đoạn 1.
 - Đóng TASK-51 DONE 24/12/2026 sau audit độc lập (diff docs/evidence, evidence khớp số, test chạy lại 9/9 + 6/6 + tsc 0). Badge đồng bộ chồng Command/khó đọc theme tối xác nhận trên evidence, giao TASK-52 sửa hẹp ngay; sau TASK-52 mới tới nhóm WAITING_REVIEW cũ/nợ TASK-45 large/TASK-47.
 
+## Cập nhật TASK-52 (24/12/2026) — WAITING_REVIEW
+- Badge đồng bộ agent (`packages/builder/src/agentOpsSync.ts`) sửa hẹp: bottom 36px trên statusbar/Command (gap đo live 12px), nền `--panel-background-color` đặc + chữ `--foreground-color` (biến cũ `--text-color` không tồn tại nên chữ tối trên nền tối), max-width theo viewport, pointer-events none; giữ nguyên nội dung/logic agent-op/cursor/poll.
+- Commit code `8ddc4a10` push dev, deploy release `20261224_123918_8ddc4a10` (rollback `20261224_110701_f901a55d`), health 200, version khớp; live bản vẽ test desktop1280/390 sáng/tối overlap=false, overflowX=false, evidence `docs/tasks/TASK-52-evidence/`. Test rstest liên quan 8/8, tsc 0.
+- TASK-46 vẫn WAITING_REVIEW (OTP hộp thư thật + điện thoại/Safari thật). Việc kế chờ muse quản lý review TASK-52 rồi giao phiếu hẹp tiếp (nhóm WAITING_REVIEW cũ/nợ TASK-45 large/TASK-47); không tự mở giai đoạn 1.
+
 ## Vận hành vòng việc — khắc phục mất kết nối ai thợ (chốt anh Thong 19:34 ICT 24/12/2026)
 - Nguyên văn chốt: "Ứng dụng muse lâu lâu lại bị mất kết nối, để khắc phục, khi bạn nhận được, bạn check màn hình máy tính, nhắn vào app muse để kích hoạt lại nha, như vậy mới không làm dán đoạn công việc". Mục này thay cách xử lý mất kết nối ở "Cách chạy vòng việc" mục 6.
 - Khi ai thợ báo node_offline/mất kết nối Muse–Mac, hoặc đã nhắc qua kết nối Muse Network mà vẫn không xác nhận nhận việc/không có bằng chứng hoạt động mới: muse quản lý tự SSH Tailscale vào Mac, check màn hình thật bằng accessibility (AX readback; screencapture qua SSH không dùng được), xác minh đúng app Muse khung chat "ai thợ" (window 1, AXTextArea "Nhắn tin", AXEnhancedUserInterface=true), project/phiếu đang chạy, input trống hay có text dở, hàng đợi.
