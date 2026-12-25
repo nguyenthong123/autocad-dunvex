@@ -1,6 +1,6 @@
 # TASK-73 — Refactor lát 4: tách annotation.ts 1.031 dòng thành module <1000 dòng
 
-Trạng thái: ĐÃ GIAO — chờ ai thợ main xác nhận nhận thi công. Một đầu mối thi công duy nhất: ai thợ main; muse quản lý/watch chỉ quan sát/audit sau bàn giao, không chạy live script song song. Không tự đóng TASK-73.
+Trạng thái: DONE — muse quản lý kiểm chéo độc lập đạt 25/12/2026 ~08:00 ICT. Một đầu mối thi công duy nhất: ai thợ main; muse quản lý/watch chỉ quan sát/audit sau bàn giao, không chạy live script song song. Không tự đóng TASK-73.
 
 ## Lý do / bằng chứng đã check
 - Thong chốt 05:25 ICT 25/12/2026: file nguồn viết tay quá 1000 dòng phải tách module theo lát hẹp giữ nguyên hành vi. TASK-70 commandGuide, TASK-71 patternCommand, TASK-72 patternSession đã audit độc lập đạt, đóng DONE.
@@ -38,3 +38,10 @@ Trạng thái: ĐÃ GIAO — chờ ai thợ main xác nhận nhận thi công. M
 - Evidence docs/tasks/TASK-73-evidence/: live-log.txt + desktop1280/phone390 sáng/tối. Home live sẵn sàng sau 20s, tự xem desktop1280-dark + phone390-light: Home Dunvex CAD rõ, sáng/tối khác thật (bg rgb(24,24,24)/rgb(238,238,238)), overflowX=false cả 4, badge AI bridge không chồng nút Cây phone (overlapBtnBadge=false), phần tử Command không hiện trên Home nên overlap badge/Command không đo được (null). Profile headless chưa đăng nhập, chỉ Home, không mở bản vẽ/link thật, chưa mở bản test/kiểm annotation UI live; serializable/association chứng minh bằng test thật. Không tạo link test nên không thu hồi.
 - CHƯA KIỂM: điện thoại/Safari/tap thật, bản vẽ/link thật, annotation UI trong bản test live, đăng nhập thật.
 - Dừng CHỜ REVIEW, không tự đóng TASK-73.
+
+## KIỂM CHÉO MUSE QUẢN LÝ — DONE
+- Tự kiểm HEAD=origin/dev=`bd39c809` cây sạch, diff code/docs đúng phạm vi, wc Types68/Base492/Dimension329/Text96/Reference83/facade17.
+- Facade đủ 13 export, import/index cũ giữ nguyên; thân code 746↔746 multiset hash `14f14913c320388e`, 0 diff.
+- Tự chạy test liên quan 194/194 PASS, tsc/Biome/diff-check exit 0; live health/version/bundle `80182e38` khớp.
+- Tự xem desktop1280-dark + phone390-light Home live chưa đăng nhập rõ không tràn/chồng; không tính là annotation UI live.
+- CHƯA KIỂM annotation UI bản test live, điện thoại/Safari/tap thật, bản vẽ/link thật, đăng nhập thật.

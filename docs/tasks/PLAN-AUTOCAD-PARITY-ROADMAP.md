@@ -312,3 +312,11 @@ Nguyên tắc bắt buộc từ nay:
 - Kết luận: **TASK-72 DONE**. CHƯA KIỂM pattern UI bản test live, điện thoại/Safari/tap thật, bản vẽ/link thật.
 - TASK-73 refactor lát 4 tách `annotation.ts` 1031 dòng thành types/base/dimension/text/reference+facade <1000, giữ API/serializable/association: duyệt `[TASK73-APPROVE-20261225-0745]`, giao ai thợ main, push commit đóng/giao trước.
 - TASK-73 refactor annotation.ts 1031 dòng thành types68+base492+dimension329+text96+reference83+facade17, giữ 13 export/API/serializable/association: BÀN GIAO CHỜ REVIEW, commit/deploy 80182e38, test liên quan 194/194, tsc/Biome exit 0, evidence desktop/phone sáng/tối overflowX=false.
+
+## KIỂM CHÉO MUSE QUẢN LÝ — TASK-73 DONE (25/12/2026 ~08:00 ICT)
+- Tự kiểm Mac HEAD=origin/dev=`bd39c809` cây sạch; diff code `80182e38` đúng 8 file, docs `bd39c809` chỉ ROADMAP/PLAN/phiếu/evidence. `wc -l` tự đo Types68/Base492/Dimension329/Text96/Reference83/facade17 đều <1000.
+- Facade đủ 13 export cũ (6 runtime + 7 type), `model/index.ts` và import cũ giữ nguyên; dimensionLayout chỉ đổi import type DimensionType. Thân code cũ/mới bỏ import/license/dòng trống/export: 746↔746, multiset hash trùng `14f14913c320388e`, 0 dòng chỉ cũ/chỉ mới — API/serializable/association bảo toàn.
+- Tự chạy lại annotationFacade+annotation+annotationAssociation+annotationBatch+threeAnnotation+threeComponentAnnotation+annotationAssociation.kernel+pdfLayout+modelManager **194/194 PASS**, `tsc --noEmit` exit 0, Biome 8 file exit 0 (2 warning/5 info như bàn giao), diff-check exit 0.
+- Live tự fetch HTTPS `/health` 200 ok, `/version.json` 200 codeShort `80182e38`; bundle live `main.70e9b75e.js` 638878B chứa Dimension/Text/RefInfiniteLine/RefSegment/AnnotationTypes. Tự xem evidence desktop1280-dark + phone390-light Home live rõ không tràn/chồng; profile chưa đăng nhập, không phải annotation UI trong bản test.
+- Kết luận: **TASK-73 DONE**. CHƯA KIỂM annotation UI bản test live, điện thoại/Safari/tap thật, bản vẽ/link thật, đăng nhập thật. Còn 23 source viết tay >1000 dòng (generated miễn).
+- TASK-74 refactor lát 5 gom `sketchModel.ts` 1076 + `autoConstraints.ts` 1152 dòng (cùng package parametric/sketch, liên quan chặt, test khóa rõ), 2 commit code riêng, duyệt `[TASK74-APPROVE-20261225-0800]`, giao ai thợ main, push commit đóng/giao trước.
