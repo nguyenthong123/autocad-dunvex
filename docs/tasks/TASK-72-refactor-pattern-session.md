@@ -36,3 +36,11 @@ Trạng thái: ĐÃ GIAO — chờ ai thợ main xác nhận nhận thi công. M
 - Evidence docs/tasks/TASK-72-evidence/: live-log.txt + desktop1280/phone390 sáng/tối. Tự xem desktop dark + phone light: Home Dunvex CAD rõ, sáng/tối khác thật (bg rgb(24,24,24)/rgb(238,238,238)), overflowX=false cả 4, badge AI bridge không chồng nút Cây phone (overlapBtnBadge=false), phần tử Command không hiện trên Home nên overlap badge/Command không đo được (null). Profile headless chưa đăng nhập, chưa mở bản test/kiểm pattern UI live; đăng ký lệnh chứng minh bằng test thật. Không tạo link test nên không thu hồi.
 - CHƯA KIỂM: điện thoại/Safari/tap thật, bản vẽ/link thật, pattern UI trong bản test live.
 - Dừng CHỜ REVIEW, không tự đóng TASK-72.
+
+## KIỂM CHÉO MUSE QUẢN LÝ — TASK-72 DONE (25/12/2026 ~07:42 ICT)
+- Tự kiểm Mac HEAD=origin/dev=`7182dde3` cây sạch; diff code `46ce67bf` đúng 6 file, docs `7182dde3` chỉ ROADMAP/PLAN/phiếu/evidence. `wc -l` tự đo shared99/preview552/drag439/curvePath182/facade13 đều <1000.
+- Facade re-export đủ 12 export cũ; import cũ patternLinear/Circular/Curve/patternCommandShared/test vẫn qua `./patternSession`. So thân code cũ/mới bỏ import/license/dòng trống: 1064↔1064 dòng, multiset hash trùng `80b47330b1274a25`, 0 dòng chỉ cũ/chỉ mới — hành vi/API bảo toàn.
+- Tự chạy lại patternSession+patternCommand+registration+pattern+patternPath+patternSources **118/118 PASS**, `tsc --noEmit` exit 0, Biome 6 file exit 0 (1 info noNonNullAssertion có sẵn), diff-check exit 0.
+- Live tự fetch HTTPS `/health` 200 ok, `/version.json` 200 codeShort `46ce67bf`; bundle live `main.ee956063.js` 637644B chứa đủ `feature.patternLinear/Circular/Curve`. Tự xem evidence desktop1280-dark + phone390-light Home rõ không tràn/chồng; ảnh là Home live profile chưa đăng nhập, không phải pattern UI trong bản test.
+- Kết luận: **TASK-72 DONE**. CHƯA KIỂM pattern UI bản test live, điện thoại/Safari/tap thật, bản vẽ/link thật.
+- TASK-73 refactor lát 4 tách `annotation.ts` 1031 dòng thành types/base/dimension/text/reference+facade <1000, giữ API/serializable/association: duyệt `[TASK73-APPROVE-20261225-0745]`, giao ai thợ main, push commit đóng/giao trước.
