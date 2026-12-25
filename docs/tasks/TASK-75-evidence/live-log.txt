@@ -1,6 +1,6 @@
 TASK-75 live log 25/12/2026 ICT - live sau deploy, desktop1280/phone390 sang/toi, profile headless chua dang nhap, chi Home, khong mo ban ve/link that, khong tinh la shape-factory UI live. Khong ghi token/mat khau.
-GET /version.json 200 { "tipSha": "44840e14cb771f5d7f6deb3b4f69e3327f449063", "tipShort": "44840e14cb77", "codeSha": "44840e14cb771f5d7f6deb3b4f69e3327f449063", "codeShort": "44840e14", "branch": "dev", "batch": "release", "builtAt": "2026-12-25T01:43:23.395Z", "deployedAt": "2026-12-25T01:43:23Z", "documentVersion": "0.7.1", "appVersion": "0.8.0" } 
-GET /deploy-version.json 200 { "tipSha": "44840e14cb771f5d7f6deb3b4f69e3327f449063", "tipShort": "44840e14cb77", "codeSha": "44840e14cb771f5d7f6deb3b4f69e3327f449063", "codeShort": "44840e14", "branch": "dev", "batch": "release", "builtAt": "2026-12-25T01:43:23.395Z", "deployedAt": "2026-12-25T01:43:23Z", "documentVersion": "0.7.1", "appVersion": "0.8.0" } 
+GET /version.json 200 { "tipSha": "44840e14cb771f5d7f6deb3b4f69e3327f449063", "tipShort": "44840e14cb77", "codeSha": "44840e14cb771f5d7f6deb3b4f69e3327f449063", "codeShort": "44840e14", "branch": "dev", "batch": "release", "builtAt": "2026-12-25T01:43:23.395Z", "deployedAt": "2026-12-25T01:43:23Z", "documentVersion": "0.7.1", "appVersion": "0.8.0" }
+GET /deploy-version.json 200 { "tipSha": "44840e14cb771f5d7f6deb3b4f69e3327f449063", "tipShort": "44840e14cb77", "codeSha": "44840e14cb771f5d7f6deb3b4f69e3327f449063", "codeShort": "44840e14", "branch": "dev", "batch": "release", "builtAt": "2026-12-25T01:43:23.395Z", "deployedAt": "2026-12-25T01:43:23Z", "documentVersion": "0.7.1", "appVersion": "0.8.0" }
 GET /health 200 {"status":"ok","version":"1.0.0"}
 CDP_CONNECTED
 HOME_READY after 12s
