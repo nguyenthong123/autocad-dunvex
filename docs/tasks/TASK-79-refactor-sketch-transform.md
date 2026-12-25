@@ -1,6 +1,6 @@
 # TASK-79 — Refactor lát 10: tách sketchTransform.ts 1739 dòng
 
-Trạng thái: ĐÃ GIAO, chờ ai thợ xác nhận nhận thi công. Một đầu mối ai thợ main.
+Trạng thái: DONE sau kiểm chéo độc lập muse quản lý. Một đầu mối ai thợ main.
 
 ## Lý do / bằng chứng đã check
 - Thong chốt 05:25 ICT 25/12/2026 file nguồn viết tay >1000 dòng phải tách; TASK-70–78 đã audit đạt. Còn 14 source viết tay >1000 sau TASK-78 (generated miễn): solver3604/chatPanel3026/sketchAnnotations2673/capabilityEngine2012/parametricBodyNode1935/sketchEventHandler1882/extrude1879/curveEval1840/sketchTransform1739/sketchEditor1602/threeView1485/sketchNode1384/chatPanelCSS1342/storageServer1132.
@@ -36,3 +36,7 @@ Trạng thái: ĐÃ GIAO, chờ ai thợ xác nhận nhận thi công. Một đ�
 - Evidence `docs/tasks/TASK-79-evidence/`: live-log.txt + desktop1280/phone390 sáng/tối, tự xem 4 ảnh Home rõ, overflowX=false 4 ca, badge/Command/Cây phone không chồng theo rect đo. Profile headless chưa đăng nhập, chỉ Home, không mở bản vẽ/link thật, không tính là sketch transform UI live. Không tạo link test nên không có thu hồi/401.
 - CHƯA KIỂM: sketch transform UI live sau đăng nhập, điện thoại/Safari/tap thật, bản vẽ/link thật, đăng nhập thật.
 - ROADMAP/PLAN đã cập nhật. Dừng **CHỜ REVIEW**, không tự đóng TASK-79.
+
+## KIỂM CHÉO ĐÓNG DONE — muse quản lý
+
+- Muse quản lý kiểm chéo độc lập ĐẠT, đóng TASK-79 DONE: Mac HEAD=origin/dev=5ed8818f cây sạch; code 5359ad72 đúng 5 file, docs 5ed8818f chỉ ROADMAP/PLAN/phiếu/evidence; wc shared321/glyphs390/session917/facade190 đều <1000, đủ 5 export cũ, decorator sketch.transform đúng 1 lần trong facade, commands/index.ts import cũ không đổi, không import vòng qua facade; thân code cũ/mới bỏ license/import/export/dòng trống 1565↔1583, lệch duy nhất 4 chữ ký dài được Biome tách dòng format, không đổi logic/API; tự chạy lại sketchTransformCommand35+facade2+transformOps30+sketchEditor.session18=85/85 PASS, tsc/Biome/diff-check exit 0; live HTTPS health/version/deploy-version 200 codeShort 5359ad72, main.06522254.js 638877B chứa sketch.transform; tự xem desktop1280-dark/phone390-light Home chưa đăng nhập rõ không tràn/chồng, live-log overflowX=false 4 ca. CHƯA KIỂM transform UI live sau đăng nhập, điện thoại/Safari/tap thật, bản vẽ/link thật. Còn 13 source viết tay >1000 dòng.
