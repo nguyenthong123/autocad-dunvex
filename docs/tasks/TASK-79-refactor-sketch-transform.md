@@ -22,3 +22,17 @@ Trạng thái: ĐÃ GIAO, chờ ai thợ xác nhận nhận thi công. Một đ�
 
 ## Duyệt commit/push/deploy
 [TASK79-APPROVE-20261225-1035] Muse quản lý duyệt ai thợ main push commit đóng/giao, refactor tách `sketchTransform.ts` 1739 dòng thành module/facade <1000 giữ nguyên hành vi/API/5 export/đăng ký `sketch.transform` đúng 1 lần/import cũ, test hồi quy, push dev, deploy frontend CAD một lần, kiểm health/version/rollback + evidence live desktop/phone sáng/tối. Không đụng bản vẽ/link thật, Dự án 2/3, server Go; không lộ token.
+
+
+## BÀN GIAO CHỜ REVIEW — TASK-79 (25/12/2026 ICT)
+
+- Một đầu mối ai thợ main; duyệt `[TASK79-APPROVE-20261225-1035]` còn đứng trước commit và trước deploy. Push đầu: HEAD lúc nhận `6270fbd5` gồm `eb2221de` TASK-78 DONE/giao TASK-79 + `6270fbd5` đổi curveEval thành TASK-80 xếp sau; đã push origin/dev, VS Code chuyển Synchronize Changes. Không làm TASK-80, không đụng bản vẽ/link thật/Dự án 2/3/Go server.
+- Tách `packages/parametric/src/sketch/commands/sketchTransform.ts` 1739 dòng: `sketchTransformShared.ts` 321, `sketchTransformGlyphs.ts` 390, `sketchTransformSession.ts` 917, facade/command `sketchTransform.ts` 190; test facade 36 dòng. Tất cả <1000 (session 917 trên mục tiêu <900, dưới giới hạn cứng).
+- Giữ đủ 5 export cũ: TransformField, TransformFields, TransformSessionData, SketchTransformSession, SketchTransformCommand. Facade giữ `SketchTransformCommand` + decorator `sketch.transform` đúng 1 lần; `commands/index.ts` side-effect import cũ không đổi; helper nội bộ không re-export thừa qua facade.
+- Đối chiếu thân code bỏ license/import/dòng trống/export: trước Biome format cũ/mới cùng 1564 dòng, hash `b2e2d53c9a7bebc8ad7b30735ea2182c75b7eee550a287d6e174627c7db9cf0a`, bằng nhau. Sau Biome format thân mới 1582 dòng do tách 4 chữ ký dài layoutHandles/placeMesh/originDiscMeshes/samePoint + dấu phẩy cuối, chỉ format, không đổi logic/API/đăng ký.
+- Test thật: sketchTransformCommand 35 + sketchTransformFacade mới 2 + transformOps 30 + sketchEditor.session 18 = **85/85 PASS**, TEST_EXIT:0 (chạy lại sau Biome vẫn 85/85). `npx tsc --noEmit` TSC_EXIT:0; Biome file chạm BIOME_EXIT:0 sau sửa type-only import/bỏ import thừa/format; `git diff --check` DIFF_EXIT:0.
+- Code commit `5359ad723d7dfbb25c309e488a0d94db7c5c217e` đúng 5 file, push `6270fbd5..5359ad72 dev -> dev`, PUSH_EXIT:0, HEAD=origin/dev, cây sạch trước deploy.
+- Deploy một lần `FORCE_BUILD=1 bash scripts/deploy-vps.sh`: DEPLOY_EXIT:0, release `20261225_033701_5359ad72`, rollback `20261225_031135_946e833d`, main `main.06522254.js` 638877 bytes, recents 12 nguyên vẹn. `deploy-mcp.sh` MCP_EXIT:1 do health race 443 lúc Caddy vừa start; kiểm lại HTTPS sau đó health/version/deploy-version 200 khớp full SHA `5359ad723d7dfbb25c309e488a0d94db7c5c217e`. Bundle live main chứa `sketch.transform` 2, chunk `533.36dc79cf.js` 9, `914.17365cf9.js` 3.
+- Evidence `docs/tasks/TASK-79-evidence/`: live-log.txt + desktop1280/phone390 sáng/tối, tự xem 4 ảnh Home rõ, overflowX=false 4 ca, badge/Command/Cây phone không chồng theo rect đo. Profile headless chưa đăng nhập, chỉ Home, không mở bản vẽ/link thật, không tính là sketch transform UI live. Không tạo link test nên không có thu hồi/401.
+- CHƯA KIỂM: sketch transform UI live sau đăng nhập, điện thoại/Safari/tap thật, bản vẽ/link thật, đăng nhập thật.
+- ROADMAP/PLAN đã cập nhật. Dừng **CHỜ REVIEW**, không tự đóng TASK-79.

@@ -1,0 +1,46 @@
+TASK-79 live log 25/12/2026 ICT - live sau deploy, desktop1280/phone390 sang/toi, profile headless chua dang nhap, chi Home, khong mo ban ve/link that, khong tinh la sketch transform UI live. Khong ghi token/mat khau.
+GET /version.json 200 {
+  "tipSha": "5359ad723d7dfbb25c309e488a0d94db7c5c217e",
+  "tipShort": "5359ad723d7d",
+  "codeSha": "5359ad723d7dfbb25c309e488a0d94db7c5c217e",
+  "codeShort": "5359ad72",
+  "branch": "dev",
+  "batch": "release",
+  "builtAt": "2026-12-25T03:37:01.317Z",
+  "deployedAt": "2026-12-25T03:37:01Z",
+  "documentVersion": "0.7.1",
+  "appVersion": "0.8.0"
+}
+
+GET /deploy-version.json 200 {
+  "tipSha": "5359ad723d7dfbb25c309e488a0d94db7c5c217e",
+  "tipShort": "5359ad723d7d",
+  "codeSha": "5359ad723d7dfbb25c309e488a0d94db7c5c217e",
+  "codeShort": "5359ad72",
+  "branch": "dev",
+  "batch": "release",
+  "builtAt": "2026-12-25T03:37:01.317Z",
+  "deployedAt": "2026-12-25T03:37:01Z",
+  "documentVersion": "0.7.1",
+  "appVersion": "0.8.0"
+}
+
+GET /health 200 {"status":"ok","version":"1.0.0"}
+BUNDLE main.06522254.js 200 bytes=638539 sketch.transform=2
+BUNDLE 533.36dc79cf.js 200 bytes=156735 sketch.transform=9
+BUNDLE 914.17365cf9.js 200 bytes=913049 sketch.transform=3
+CDP_CONNECTED
+WAIT_HOME 0 "Loading..."
+WAIT_HOME 1 "Loading..."
+WAIT_HOME 2 "Loading..."
+WAIT_HOME 3 "DV\nDV\nDUNVEX CAD\nv0.8.0\n👤 Đăng nhập / Đăng ký\nTạo bản vẽ mới\nMở bản vẽ\nNgôn ngữ"
+HOME_READY=true
+LAYOUT desktop1280-dark {"inner":"1280x813","bg":"rgb(24, 24, 24)","overflowX":false,"scrollW":1280,"clientW":1280,"bodyHead":"DV\nDV\nDUNVEX CAD\nv0.8.0\n👤 Đăng nhập / Đăng ký\nTạo bản vẽ mới\nMở bản vẽ\nNgôn ngữ\nEnglish\nPortuguês - Brasil\nРусский\nTiếng Việt\n简体中文\nGiao diện\nSáng\nTối\nTheo hệ thống\nKiểu điều hướng","treeBtn":{"x":0,"y":0,"w":0,"h":0,"left":0,"top":0,"right":0,"bottom":0,"text":"Cây"},"badge":{"x":1167.859375,"y":793,"w":104.140625,"h":14,"left":1167.859375,"top":793,"right":1272,"bottom":807,"text":"○ AI bridge (closed)"},"command":{"x":8,"y":794.5,"w":67.5625,"h":13,"left":8,"top":794.5,"right":75.5625,"bottom":807.5,"text":"COMMAND:"},"overlapBtnBadge":null,"overlapBtnCommand":null,"overlapBadgeCommand":false}
+SHOT task79-desktop1280-dark.png
+LAYOUT desktop1280-light {"inner":"1280x813","bg":"rgb(238, 238, 238)","overflowX":false,"scrollW":1280,"clientW":1280,"bodyHead":"DV\nDV\nDUNVEX CAD\nv0.8.0\n👤 Đăng nhập / Đăng ký\nTạo bản vẽ mới\nMở bản vẽ\nNgôn ngữ\nEnglish\nPortuguês - Brasil\nРусский\nTiếng Việt\n简体中文\nGiao diện\nSáng\nTối\nTheo hệ thống\nKiểu điều hướng","treeBtn":{"x":0,"y":0,"w":0,"h":0,"left":0,"top":0,"right":0,"bottom":0,"text":"Cây"},"badge":{"x":1167.859375,"y":793,"w":104.140625,"h":14,"left":1167.859375,"top":793,"right":1272,"bottom":807,"text":"○ AI bridge (closed)"},"command":{"x":8,"y":794.5,"w":67.5625,"h":13,"left":8,"top":794.5,"right":75.5625,"bottom":807.5,"text":"COMMAND:"},"overlapBtnBadge":null,"overlapBtnCommand":null,"overlapBadgeCommand":false}
+SHOT task79-desktop1280-light.png
+LAYOUT phone390-dark {"inner":"390x844","bg":"rgb(24, 24, 24)","overflowX":false,"scrollW":390,"clientW":390,"bodyHead":"DV\nDV\nDUNVEX CAD\nv0.8.0\n👤 Đăng nhập / Đăng ký\nTạo bản vẽ mới\nMở bản vẽ\nNgôn ngữ\nEnglish\nPortuguês - Brasil\nРусский\nTiếng Việt\n简体中文\nGiao diện\nSáng\nTối\nTheo hệ thống\nKiểu điều hướng","treeBtn":{"x":326.3125,"y":279,"w":55.6875,"h":36,"left":326.3125,"top":279,"right":382,"bottom":315,"text":"Cây"},"badge":{"x":277.859375,"y":824,"w":104.140625,"h":14,"left":277.859375,"top":824,"right":382,"bottom":838,"text":"○ AI bridge (closed)"},"command":{"x":8,"y":825.5,"w":67.5625,"h":13,"left":8,"top":825.5,"right":75.5625,"bottom":838.5,"text":"COMMAND:"},"overlapBtnBadge":false,"overlapBtnCommand":false,"overlapBadgeCommand":false}
+SHOT task79-phone390-dark.png
+LAYOUT phone390-light {"inner":"390x844","bg":"rgb(238, 238, 238)","overflowX":false,"scrollW":390,"clientW":390,"bodyHead":"DV\nDV\nDUNVEX CAD\nv0.8.0\n👤 Đăng nhập / Đăng ký\nTạo bản vẽ mới\nMở bản vẽ\nNgôn ngữ\nEnglish\nPortuguês - Brasil\nРусский\nTiếng Việt\n简体中文\nGiao diện\nSáng\nTối\nTheo hệ thống\nKiểu điều hướng","treeBtn":{"x":326.3125,"y":279,"w":55.6875,"h":36,"left":326.3125,"top":279,"right":382,"bottom":315,"text":"Cây"},"badge":{"x":277.859375,"y":824,"w":104.140625,"h":14,"left":277.859375,"top":824,"right":382,"bottom":838,"text":"○ AI bridge (closed)"},"command":{"x":8,"y":825.5,"w":67.5625,"h":13,"left":8,"top":825.5,"right":75.5625,"bottom":838.5,"text":"COMMAND:"},"overlapBtnBadge":false,"overlapBtnCommand":false,"overlapBadgeCommand":false}
+SHOT task79-phone390-light.png
+TASK79_LIVE_DONE
