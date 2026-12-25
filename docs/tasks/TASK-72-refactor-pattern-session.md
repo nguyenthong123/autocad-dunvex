@@ -27,3 +27,12 @@ Trạng thái: ĐÃ GIAO — chờ ai thợ main xác nhận nhận thi công. M
 
 ## Duyệt commit/push/deploy
 [TASK72-APPROVE-20261225-0715] Muse quản lý duyệt ai thợ main push commit đóng/giao, refactor tách `patternSession.ts` 1226 dòng thành shared/preview/drag/curve-path+facade <1000 dòng giữ nguyên hành vi/API import cũ, thêm/khóa test hồi quy, commit/push dev, deploy frontend CAD, kiểm health/version/rollback + evidence live desktop/phone sáng/tối. Không đụng bản vẽ/link thật, Dự án 2/3, server Go; không lộ token.
+
+## BÀN GIAO — CHỜ REVIEW (25/12/2026)
+- Push đầu: 4add0303 lên origin/dev EXIT 0 (84c03a6e..4add0303), cây sạch trước khi tách, không trùng worker.
+- Tách patternSession.ts 1226 dòng: patternSessionShared.ts 99, patternPreviewHandler.ts 552, patternDragHandler.ts 439, patternCurvePathPreview.ts 182, facade patternSession.ts 13 dòng re-export đủ 12 export cũ. Thân class/helper giữ nguyên văn từng đoạn, chỉ chỉnh import theo symbol dùng thật; không sửa logic/key/i18n/file khác.
+- Test thật: patternSession (mới, 5) + patternCommand (62) + patternCommandRegistration (1) + pattern (34) + patternPath (12) + patternSources (4) = 118/118 PASS EXIT 0. Test mới khóa facade export/cursor/CallbackStep/pathFramesFromPicks rỗng + 3 key feature.patternLinear/Circular/Curve còn đăng ký đúng class. tsc --noEmit EXIT 0, Biome 6 file EXIT 0 (1 info noNonNullAssertion có sẵn trong shared), git diff --check EXIT 0.
+- Commit/push code 46ce67bf EXIT 0. Deploy frontend: lần 1 EXIT 1 do dist cũ 6016450c khác HEAD (script chặn đúng), FORCE_BUILD=1 EXIT 0 release 20261225_002532_46ce67bf, rollback 20261224_235643_6016450c, main.ee956063.js. deploy-mcp EXIT 1 health race 443 (như TASK-71); kiểm lại sau đó HTTPS version.json 200 codeShort 46ce67bf khớp, /health 200 {"status":"ok"}.
+- Evidence docs/tasks/TASK-72-evidence/: live-log.txt + desktop1280/phone390 sáng/tối. Tự xem desktop dark + phone light: Home Dunvex CAD rõ, sáng/tối khác thật (bg rgb(24,24,24)/rgb(238,238,238)), overflowX=false cả 4, badge AI bridge không chồng nút Cây phone (overlapBtnBadge=false), phần tử Command không hiện trên Home nên overlap badge/Command không đo được (null). Profile headless chưa đăng nhập, chưa mở bản test/kiểm pattern UI live; đăng ký lệnh chứng minh bằng test thật. Không tạo link test nên không thu hồi.
+- CHƯA KIỂM: điện thoại/Safari/tap thật, bản vẽ/link thật, pattern UI trong bản test live.
+- Dừng CHỜ REVIEW, không tự đóng TASK-72.

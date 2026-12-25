@@ -282,3 +282,4 @@ packages/web ──> packages/builder ──> packages/app ───────
 - Live tự fetch version.json codeShort `6016450c` khớp deploy; bundle live `main.94189e90.js` chứa đủ 3 key pattern. Tự xem evidence desktop1280-dark + phone390-light Home rõ không tràn/chồng; ảnh là Home live profile chưa đăng nhập, không phải UI pattern trong bản test.
 - Kết luận: **TASK-71 DONE**. CHƯA KIỂM 3 lệnh pattern trong UI bản test live, điện thoại/Safari/tap thật, bản vẽ/link thật.
 - TASK-72 refactor lát 3 tách `patternSession.ts` 1226 dòng thành shared/preview/drag/curve-path+facade <1000, giữ API import cũ: duyệt `[TASK72-APPROVE-20261225-0715]`, giao ai thợ main, push commit đóng/giao trước.
+- TASK-72 refactor patternSession.ts 1226 dòng thành shared99+preview552+drag439+curve-path182+facade13, giữ API import cũ: BÀN GIAO CHỜ REVIEW, commit/deploy 46ce67bf, test 118/118, tsc/Biome exit 0, evidence desktop/phone sáng/tối overflowX=false.
