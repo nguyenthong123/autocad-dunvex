@@ -33,3 +33,6 @@ Trạng thái: ĐÃ GIAO, chờ ai thợ xác nhận nhận thi công. Một đ�
 - Không đụng bản vẽ/link MCP thật, Dự án 2/3, server Go, key AI/chat; không tạo link test nên không có POST thu hồi 401.
 - CHƯA KIỂM: offset/array UI live sau đăng nhập/bản test, điện thoại/Safari/tap thật, bản vẽ/link thật, đăng nhập thật.
 - Trạng thái: BÀN GIAO CHỜ REVIEW, không tự đóng TASK-76.
+
+## KIỂM CHÉO MUSE QUẢN LÝ — TASK-76 DONE (25/12/2026 ~09:35 ICT)
+- TASK-76 kiểm chéo muse quản lý ĐẠT, đóng DONE: offset shared110/geometry302/plan681/entities193/facade6 đủ 6 export cũ + array shared104/session710/command503/facade6 đủ 3 export, mọi file <1000, đăng ký sketch.array đúng 1 decorator trong sketchArrayCommand qua facade import từ commands/index, import cũ không đổi; thân code cũ/mới offset 1135↔1135 + array 1122↔1122, multiset hash trùng, 0 dòng chỉ cũ/chỉ mới; tự chạy lại 9 file test 152/152 PASS + tsc/Biome 11 file/diff-check exit 0; live tự fetch HTTPS health/version 200 codeShort 3461ccd5, bundle main.46923c6e.js + chunk 914/976 chứa sketch.array/sketch.offset; tự xem evidence desktop1280-dark/phone390-light Home chưa đăng nhập rõ không tràn/chồng, offset/array UI live/phone/Safari/tap/bản-link thật CHƯA KIỂM. Còn 17 source viết tay >1000 dòng.
