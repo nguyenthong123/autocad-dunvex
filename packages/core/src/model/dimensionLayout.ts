@@ -9,8 +9,8 @@
  */
 
 import { MathUtils, XYZ } from "../math";
-import type { DimensionType } from "./annotation";
 import type { AngleTextPlacement, LinearTextPlacement, ResolvedLine } from "./annotationAssociation";
+import type { DimensionType } from "./annotationTypes";
 import {
     angleDimension,
     DIMENSION_ANGLE_LABEL_MARGIN_PX,
