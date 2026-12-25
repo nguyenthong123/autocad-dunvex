@@ -1,6 +1,6 @@
 # TASK-78 — Refactor lát 9: tách reselectSession.ts 1394 + agent.ts 1047 dòng
 
-Trạng thái: ĐÃ GIAO, chờ ai thợ xác nhận nhận thi công. Một đầu mối ai thợ main.
+Trạng thái: DONE — kiểm chéo muse quản lý ĐẠT 25/12/2026 (tự chạy 114/114, tsc/diff-check 0, tự xem evidence desktop-dark/phone-light, live-log overflowX=false version 946e833d). CHƯA KIỂM reselect/agent UI live sau đăng nhập, chat key thật, Safari/tap/bản-link thật.
 
 ## Lý do / bằng chứng đã check
 - Thong chốt 05:25 ICT 25/12/2026 file nguồn viết tay >1000 dòng phải tách; TASK-70–77 đã audit đạt. Còn 16 source viết tay >1000 sau TASK-77 (generated miễn): solver3604/chatPanel3026/sketchAnnotations2673/capabilityEngine2012/parametricBodyNode1935/sketchEventHandler1882/extrude1879/curveEval1840/sketchTransform1739/sketchEditor1602/threeView1485/reselect1394/sketchNode1384/chatPanelCSS1342/storageServer1132/agent1047.
@@ -32,3 +32,11 @@ Trạng thái: ĐÃ GIAO, chờ ai thợ xác nhận nhận thi công. Một đ�
 - Không đụng bản vẽ/link MCP thật, Dự án 2/3, server Go, key AI/chat thật; không tạo link test nên không có POST thu hồi 401.
 - CHƯA KIỂM: reselect/agent UI live sau đăng nhập/bản test, chat key thật, điện thoại/Safari/tap thật, bản vẽ/link thật, đăng nhập thật.
 - Trạng thái: BÀN GIAO CHỜ REVIEW, không tự đóng TASK-78.
+
+## KIỂM CHÉO MUSE QUẢN LÝ — ĐẠT, ĐÓNG DONE 25/12/2026 ICT
+- Mac trước đóng HEAD=origin/dev=100f4f05 cây sạch; commit A d542082c đúng 8 file reselect, B 946e833d đúng 6 file agent, docs 100f4f05 chỉ ROADMAP/PLAN/phiếu/evidence 4 PNG+live-log.
+- wc tự đo reselect Shared157/EdgeFace453/ProfilePath198/PlaneAxis175/PatternEnd179/HoleChain321/facade24; agent Nudges139/Verify230/Ending142/Errors57/facade562 — đều <1000. Facade đủ 18 export reselect + 22 export agent (gồm runAgent và re-export createProvider/redactDataUrls/dropSupersededThinking), import cũ không đổi, không import vòng qua facade, không import bypass vào module con.
+- Thân code cũ/mới tự so: reselect chỉ lệch license lặp ở 6 module con; agent chỉ license lặp ở 4 module con + 1 câu `runOpts.messages.push(...)` tách dòng format — không lệch logic/API/hằng số/error message.
+- Tự chạy lại 8 file test 114/114 PASS; tsc exit 0; Biome 14 file exit 0 (4 warning có sẵn ở agentVerify); git diff --check phần code exit 0 (2 dòng trailing whitespace trong live-log đã dọn ở commit đóng).
+- Live tự fetch HTTPS health/version/deploy-version 200 codeShort 946e833d; main.b8f04558.js 638878B chứa reselect, chunk 341.4bb767e9.js chứa extractVerifiedEvidence. Tự xem desktop1280-dark/phone390-light: Home chưa đăng nhập rõ, không tràn/chồng; live-log overflowX=false 4 ca. Home chưa login không tính reselect/agent UI live.
+- CHƯA KIỂM: reselect/agent UI live sau đăng nhập/bản test, chat key thật, điện thoại/Safari/tap thật, bản vẽ/link thật, đăng nhập thật. Còn 14 source viết tay >1000 dòng; TASK-79 tách sketchTransform.ts.

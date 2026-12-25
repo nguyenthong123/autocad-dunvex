@@ -1,6 +1,6 @@
 TASK-78 live log 25/12/2026 ICT - live sau deploy, desktop1280/phone390 sang/toi, profile headless chua dang nhap, chi Home, khong mo ban ve/link that, khong tinh la reselect-agent UI live. Khong ghi token/mat khau.
-GET /version.json 200 { "tipSha": "946e833dbdd5ffbe5b1e7ce97083577cddf2b6d0", "tipShort": "946e833dbdd5", "codeSha": "946e833dbdd5ffbe5b1e7ce97083577cddf2b6d0", "codeShort": "946e833d", "branch": "dev", "batch": "release", "builtAt": "2026-12-25T03:11:35.570Z", "deployedAt": "2026-12-25T03:11:35Z", "documentVersion": "0.7.1", "appVersion": "0.8.0" } 
-GET /deploy-version.json 200 { "tipSha": "946e833dbdd5ffbe5b1e7ce97083577cddf2b6d0", "tipShort": "946e833dbdd5", "codeSha": "946e833dbdd5ffbe5b1e7ce97083577cddf2b6d0", "codeShort": "946e833d", "branch": "dev", "batch": "release", "builtAt": "2026-12-25T03:11:35.570Z", "deployedAt": "2026-12-25T03:11:35Z", "documentVersion": "0.7.1", "appVersion": "0.8.0" } 
+GET /version.json 200 { "tipSha": "946e833dbdd5ffbe5b1e7ce97083577cddf2b6d0", "tipShort": "946e833dbdd5", "codeSha": "946e833dbdd5ffbe5b1e7ce97083577cddf2b6d0", "codeShort": "946e833d", "branch": "dev", "batch": "release", "builtAt": "2026-12-25T03:11:35.570Z", "deployedAt": "2026-12-25T03:11:35Z", "documentVersion": "0.7.1", "appVersion": "0.8.0" }
+GET /deploy-version.json 200 { "tipSha": "946e833dbdd5ffbe5b1e7ce97083577cddf2b6d0", "tipShort": "946e833dbdd5", "codeSha": "946e833dbdd5ffbe5b1e7ce97083577cddf2b6d0", "codeShort": "946e833d", "branch": "dev", "batch": "release", "builtAt": "2026-12-25T03:11:35.570Z", "deployedAt": "2026-12-25T03:11:35Z", "documentVersion": "0.7.1", "appVersion": "0.8.0" }
 GET /health 200 {"status":"ok","version":"1.0.0"}
 CDP_CONNECTED
 HOME_READY after 12s
