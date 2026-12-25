@@ -32,3 +32,8 @@ Trạng thái: ĐÃ GIAO, chờ ai thợ xác nhận nhận thi công. Một đ�
 - Không đụng bản vẽ/link MCP thật, Dự án 2/3, server Go, key AI/chat; không tạo link test nên không có POST thu hồi 401.
 - CHƯA KIỂM: feature UI live sau đăng nhập/bản test, điện thoại/Safari/tap thật, bản vẽ/link thật, đăng nhập thật.
 - Trạng thái: BÀN GIAO CHỜ REVIEW, không tự đóng TASK-77.
+
+## KIỂM CHÉO MUSE QUẢN LÝ — ĐẠT, ĐÓNG DONE 25/12/2026 ICT
+- Tự kiểm Mac HEAD=origin/dev=95f18915 cây sạch; diff code 3516b47d đúng 6 file feature, docs chỉ ROADMAP/PLAN/phiếu/evidence 4 PNG+live-log; wc tự đo data595/pattern359/context252/registry99/facade59 đều <1000.
+- Tự chạy lại 9 file test 198/198 PASS, tsc exit 0, diff-check 0; tự xem desktop1280-dark/phone390-light Home chưa đăng nhập rõ không tràn/chồng, live-log overflowX=false 4 ca, version 3516b47d.
+- Kết luận: TASK-77 DONE. CHƯA KIỂM feature UI live sau đăng nhập, điện thoại/Safari/tap thật, bản vẽ/link thật. Còn 16 source viết tay >1000 dòng; giao TASK-78 lát 9 reselectSession+agent.
