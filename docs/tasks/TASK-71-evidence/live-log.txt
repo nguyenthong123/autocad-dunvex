@@ -1,0 +1,36 @@
+TASK-71 live log 25/12/2026 ICT - mo ban TEST TASK69-B tren live sau deploy, desktop1280/phone390 sang/toi. Khong ghi token/mat khau.
+GET /version.json 200 { "tipSha": "6016450cc4c520cb461d3da807d4ec5c67b9d8c2", "tipShort": "6016450cc4c5", "codeSha": "6016450cc4c520cb461d3da807d4ec5c67b9d8c2", "codeShort": "6016450c", "branch": "dev", "batch": "release", "builtAt": "2026-12-24T23:56:43.491Z", "deployedAt": "2026-12-24T23:56:43Z", "documentVersion": "0.
+GET /deploy-version.json 200 { "tipSha": "6016450cc4c520cb461d3da807d4ec5c67b9d8c2", "tipShort": "6016450cc4c5", "codeSha": "6016450cc4c520cb461d3da807d4ec5c67b9d8c2", "codeShort": "6016450c", "branch": "dev", "batch": "release", "builtAt": "2026-12-24T23:56:43.491Z", "deployedAt": "2026-12-24T23:56:43Z", "documentVersion": "0.
+GET /health 200 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Hệ thống thiết kế kỹ thuật CAD 2D/3D trự
+CDP_CONNECTED
+CDP_ENABLED
+NAV desktop1280-dark {"frameId":"14964CEB88A06F0361E2B25D29618E04","loaderId":"5F72646BF84B34BFEA35B5ABA912A5BB","isDownload":false}
+URL desktop1280-dark https://136.66.95.155.sslip.io/
+THEME desktop1280-dark {}
+CARD desktop1280-dark null
+CARD_NOT_FOUND desktop1280-dark chup man hinh hien tai
+LAYOUT desktop1280-dark {"inner":"1280x813","bg":"rgb(24, 24, 24)","overflowX":false,"scrollW":1280,"clientW":1280,"bodyHead":"DV\nDV\nDUNVEX CAD\nv0.8.0\n👤 Đăng nhập / Đăng ký\nTạo bản vẽ mới\nMở bản vẽ\nNgôn ngữ\nEnglish\nPortuguês - Brasil\nРусский\nTiếng Việt\n简体中文\nGiao diện\nSáng\nTối\nTheo hệ thống\nKiểu điều hướng 3D\nChili3d\nAutoCAD\nRevit\nBlender\nCreo\nSolidworks\nChế độ xoa","treeBtn":{"x":0,"y":0,"w":0,"h":0,"left":0,"top":0,"right":0,"bottom":0},"gizmo":null,"badge":{"x":1168,"y":793,"w":104,"h":14,"left":1168,"top":793,"right":1272,"bottom":807,"text":"○ AI bridge (closed)"},"command":{"x":8,"y":795,"w":68,"h":13,"left":8,"top":795,"right":76,"bottom":808},"overlapBtnGizmo":null,"overlapBadgeCommand":false,"overlapBtnCommand":null}
+SHOT task71-desktop1280-dark.png
+NAV desktop1280-light {"frameId":"14964CEB88A06F0361E2B25D29618E04","loaderId":"A7168EE50D4ABB5A48F0601A977FAE21","isDownload":false}
+URL desktop1280-light https://136.66.95.155.sslip.io/
+THEME desktop1280-light {"before":"dark"}
+CARD desktop1280-light null
+CARD_NOT_FOUND desktop1280-light chup man hinh hien tai
+LAYOUT desktop1280-light {"inner":"1280x813","bg":"rgb(238, 238, 238)","overflowX":false,"scrollW":1280,"clientW":1280,"bodyHead":"DV\nDV\nDUNVEX CAD\nv0.8.0\n👤 Đăng nhập / Đăng ký\nTạo bản vẽ mới\nMở bản vẽ\nNgôn ngữ\nEnglish\nPortuguês - Brasil\nРусский\nTiếng Việt\n简体中文\nGiao diện\nSáng\nTối\nTheo hệ thống\nKiểu điều hướng 3D\nChili3d\nAutoCAD\nRevit\nBlender\nCreo\nSolidworks\nChế độ xoa","treeBtn":{"x":0,"y":0,"w":0,"h":0,"left":0,"top":0,"right":0,"bottom":0},"gizmo":null,"badge":{"x":1168,"y":793,"w":104,"h":14,"left":1168,"top":793,"right":1272,"bottom":807,"text":"○ AI bridge (closed)"},"command":{"x":8,"y":795,"w":68,"h":13,"left":8,"top":795,"right":76,"bottom":808},"overlapBtnGizmo":null,"overlapBadgeCommand":false,"overlapBtnCommand":null}
+SHOT task71-desktop1280-light.png
+NAV phone390-dark {"frameId":"14964CEB88A06F0361E2B25D29618E04","loaderId":"D83BD84A69DC9FFEFFD931A5E3196B08","isDownload":false}
+URL phone390-dark https://136.66.95.155.sslip.io/
+THEME phone390-dark {"before":"light"}
+CARD phone390-dark null
+CARD_NOT_FOUND phone390-dark chup man hinh hien tai
+LAYOUT phone390-dark {"inner":"390x844","bg":"rgb(24, 24, 24)","overflowX":false,"scrollW":390,"clientW":390,"bodyHead":"DV\nDV\nDUNVEX CAD\nv0.8.0\n👤 Đăng nhập / Đăng ký\nTạo bản vẽ mới\nMở bản vẽ\nNgôn ngữ\nEnglish\nPortuguês - Brasil\nРусский\nTiếng Việt\n简体中文\nGiao diện\nSáng\nTối\nTheo hệ thống\nKiểu điều hướng 3D\nChili3d\nAutoCAD\nRevit\nBlender\nCreo\nSolidworks\nChế độ xoa","treeBtn":{"x":326,"y":279,"w":56,"h":36,"left":326,"top":279,"right":382,"bottom":315},"gizmo":null,"badge":{"x":278,"y":824,"w":104,"h":14,"left":278,"top":824,"right":382,"bottom":838,"text":"○ AI bridge (closed)"},"command":{"x":8,"y":826,"w":68,"h":13,"left":8,"top":826,"right":76,"bottom":839},"overlapBtnGizmo":null,"overlapBadgeCommand":false,"overlapBtnCommand":false}
+SHOT task71-phone390-dark.png
+NAV phone390-light {"frameId":"14964CEB88A06F0361E2B25D29618E04","loaderId":"DB276E6575CB2BBC474553758D3A3344","isDownload":false}
+URL phone390-light https://136.66.95.155.sslip.io/
+THEME phone390-light {"before":"dark"}
+CARD phone390-light null
+CARD_NOT_FOUND phone390-light chup man hinh hien tai
+LAYOUT phone390-light {"inner":"390x844","bg":"rgb(238, 238, 238)","overflowX":false,"scrollW":390,"clientW":390,"bodyHead":"DV\nDV\nDUNVEX CAD\nv0.8.0\n👤 Đăng nhập / Đăng ký\nTạo bản vẽ mới\nMở bản vẽ\nNgôn ngữ\nEnglish\nPortuguês - Brasil\nРусский\nTiếng Việt\n简体中文\nGiao diện\nSáng\nTối\nTheo hệ thống\nKiểu điều hướng 3D\nChili3d\nAutoCAD\nRevit\nBlender\nCreo\nSolidworks\nChế độ xoa","treeBtn":{"x":326,"y":279,"w":56,"h":36,"left":326,"top":279,"right":382,"bottom":315},"gizmo":null,"badge":{"x":278,"y":824,"w":104,"h":14,"left":278,"top":824,"right":382,"bottom":838,"text":"○ AI bridge (closed)"},"command":{"x":8,"y":826,"w":68,"h":13,"left":8,"top":826,"right":76,"bottom":839},"overlapBtnGizmo":null,"overlapBadgeCommand":false,"overlapBtnCommand":false}
+SHOT task71-phone390-light.png
+CONSOLES ["CommandService registed","HotkeyService registed","CommandService started","HotkeyService started","Application: The property \"activeView\" is not initialized, and no default value is provided","Application: The property \"activeView\" is not initialized, and no default value is provided","Application build completed","Application: The property \"activeView\" is not initialized, and no default value is provided"]
+TASK70_LIVE_DONE

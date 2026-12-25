@@ -27,3 +27,12 @@ Trạng thái: ĐÃ GIAO — chờ ai thợ main xác nhận nhận thi công. M
 
 ## Duyệt commit/push/deploy
 [TASK71-APPROVE-20261225-0655] Muse quản lý duyệt ai thợ main push commit đóng/giao, refactor tách `patternCommand.ts` 1110 dòng thành shared+linear/circular/curve+facade <1000 dòng giữ nguyên hành vi/API/đăng ký 3 lệnh pattern, thêm/khóa test hồi quy, commit/push dev, deploy frontend CAD, kiểm health/version/rollback + evidence live desktop/phone sáng/tối trên bản test. Không đụng bản vẽ/link thật, Dự án 2/3, server Go; không lộ token.
+
+## BÀN GIAO — CHỜ REVIEW (25/12/2026)
+- Push đầu: e63fbe15 lên origin/dev EXIT 0 (c3b64fee..e63fbe15), ls-remote khớp, cây sạch.
+- Tách patternCommand.ts 1110 dòng: patternCommandShared.ts 339, patternLinearCommand.ts 409, patternCircularCommand.ts 113, patternCurveCommand.ts 308, facade patternCommand.ts 8 dòng import đủ 3 module con + re-export 3 class. Giữ nguyên logic/key/icon/i18n/thứ tự đăng ký; không sửa patternSession/file khác.
+- Test thật: patternCommand+patternCommandRegistration+pattern+patternPath 109/109 PASS, patternSources 4/4 PASS (tổng 113/113). Test mới khóa CommandStore.getCommand 3 key feature.patternLinear/Circular/Curve đúng class sau import facade. tsc --noEmit EXIT 0, Biome 6 file EXIT 0 (1 info noNonNullAssertion cũ trong curve), git diff --check 0.
+- Commit/push code 6016450c EXIT 0. Deploy frontend EXIT 0 release 20261224_235643_6016450c, rollback 20261224_232501_3fc02602. deploy-mcp EXIT 1 health race 443; kiểm lại health 200 {"status":"ok"}, version.json codeShort 6016450c khớp.
+- Evidence docs/tasks/TASK-71-evidence/: live-log.txt + desktop1280/phone390 sáng/tối. Tự xem desktop dark + phone light: Home Dunvex CAD rõ, sáng/tối khác thật, overflowX=false cả 4, overlap badge/Command=false, phone nút Cây/Command=false. Profile headless chưa đăng nhập nên card TASK69-B không hiện, chưa mở bản test/kiểm 3 lệnh pattern trong UI live; đăng ký lệnh chứng minh bằng test thật. Không tạo link test nên không thu hồi.
+- CHƯA KIỂM: điện thoại/Safari/tap thật, bản vẽ/link thật, 3 lệnh pattern trong UI bản test live.
+- Dừng CHỜ REVIEW, không tự đóng TASK-71.
