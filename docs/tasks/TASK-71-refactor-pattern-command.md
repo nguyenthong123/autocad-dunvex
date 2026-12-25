@@ -36,3 +36,10 @@ Trạng thái: ĐÃ GIAO — chờ ai thợ main xác nhận nhận thi công. M
 - Evidence docs/tasks/TASK-71-evidence/: live-log.txt + desktop1280/phone390 sáng/tối. Tự xem desktop dark + phone light: Home Dunvex CAD rõ, sáng/tối khác thật, overflowX=false cả 4, overlap badge/Command=false, phone nút Cây/Command=false. Profile headless chưa đăng nhập nên card TASK69-B không hiện, chưa mở bản test/kiểm 3 lệnh pattern trong UI live; đăng ký lệnh chứng minh bằng test thật. Không tạo link test nên không thu hồi.
 - CHƯA KIỂM: điện thoại/Safari/tap thật, bản vẽ/link thật, 3 lệnh pattern trong UI bản test live.
 - Dừng CHỜ REVIEW, không tự đóng TASK-71.
+
+## KIỂM CHÉO MUSE QUẢN LÝ — TASK-71 DONE (25/12/2026 ~07:10 ICT)
+- Tự kiểm Mac HEAD=origin/dev=`84c03a6e` cây sạch; diff code `6016450c` đúng 6 file patternCommand/shared/linear/circular/curve + test đăng ký, docs chỉ ROADMAP/PLAN/phiếu/evidence. `wc -l` tự đo shared339/linear409/circular113/curve308/facade8 đều <1000.
+- Facade import đủ 3 module con + re-export 3 class; decorator giữ `feature.patternLinear/Circular/Curve`. Tự chạy lại patternCommand+registration+pattern+patternPath 109/109 + patternSources 4/4 = 113/113 PASS, `tsc --noEmit` exit 0, Biome 6 file exit 0 (1 info noNonNullAssertion có sẵn).
+- Live tự fetch version.json codeShort `6016450c` khớp deploy; bundle live `main.94189e90.js` chứa đủ 3 key pattern. Tự xem evidence desktop1280-dark + phone390-light Home rõ không tràn/chồng; ảnh là Home live profile chưa đăng nhập, không phải UI pattern trong bản test.
+- Kết luận: **TASK-71 DONE**. CHƯA KIỂM 3 lệnh pattern trong UI bản test live, điện thoại/Safari/tap thật, bản vẽ/link thật.
+- TASK-72 refactor lát 3 tách `patternSession.ts` 1226 dòng thành shared/preview/drag/curve-path+facade <1000, giữ API import cũ: duyệt `[TASK72-APPROVE-20261225-0715]`, giao ai thợ main, push commit đóng/giao trước.
