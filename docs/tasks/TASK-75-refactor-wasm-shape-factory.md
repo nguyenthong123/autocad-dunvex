@@ -1,0 +1,24 @@
+# TASK-75 — Refactor lát 6: tách shape.ts 1.090 + factory.ts 1.237 dòng
+
+Trạng thái: ĐÃ GIAO — chờ ai thợ main xác nhận nhận thi công. Một đầu mối thi công duy nhất: ai thợ main; muse quản lý/watch chỉ quan sát/audit sau bàn giao, không chạy live script song song. Không tự đóng TASK-75.
+
+## Lý do / bằng chứng đã check
+- Thong chốt 05:25 ICT 25/12/2026 file nguồn viết tay >1000 dòng phải tách; 07:00 ICT muốn tăng tốc hôm nay. TASK-70–74 đã audit đạt. Còn 21 source viết tay >1000 sau TASK-74 (generated miễn).
+- Lát 6 gom 2 file cùng `packages/wasm/src/`, liên quan chặt: `shape.ts` 1.090 dòng (OccShape base + OccVertex/Edge/Wire/Face/Shell/Solid/CompSolid/Compound/Sub* + Mesher, 23 export, @serializable trên OccShape, OccShape.mesh dùng Mesher) và `factory.ts` 1.237 dòng (helper 46–275 + class ShapeFactory 276–1237, import OccEdge/OccShape từ ./shape). Đã có `shape.test.ts` + `factory.test.ts` lớn để khóa.
+- Tăng tốc nhưng giữ cô lập lỗi: **2 commit code riêng**, một file mỗi commit, test sau từng commit; deploy một lần sau cả hai. Không gom solver/chatPanel/file core rủi ro khác.
+
+## Việc làm
+1. Push commit đóng/giao TASK-74/TASK-75 của muse quản lý lên origin/dev trước, báo exit code.
+2. Commit A — tách `shape.ts`, giữ nguyên hành vi/API/serializable/import cũ qua facade `./shape` (index.ts và import hiện có không đổi). Module đích gợi ý cùng thư mục: shapeBase (OccShape + serialize/deserialize/transformGeneral + Mesher để tránh vòng OccShape.mesh↔Mesher), shapePrimitives (OccVertex/Edge/Wire/Face), shapeCompounds (OccShell/Solid/CompSolid/Compound/SubVertex/SubEdge/SubFace) + facade export *. Đủ 23 export cũ đúng tên (OccShapeOptions/OccShape, OccVertexOptions/OccVertex, OccEdgeOptions/OccEdge, OccWireOptions/OccWire, OccFaceOptions/OccFace, OccShellOptions/OccShell, OccSolidOptions/OccSolid, OccCompSolidOptions/OccCompSolid, OccCompoundOptions/OccCompound, OccSubVertexShapeOptions/OccSubVertexShape, OccSubEdgeShapeOptions/OccSubEdgeShape, OccSubFaceShapeOptions/OccSubFaceShape, Mesher); @serializable deserialize/serialize giữ nguyên đăng ký đúng một lần; không sửa logic hình học/mesh/transform, không đổi key dữ liệu.
+3. Commit B — tách `factory.ts`, giữ nguyên hành vi/API/import cũ qua facade `./factory`, export duy nhất cũ `ShapeFactory` còn đúng tên. Tách helper 46–275 (ensureOccShape/convert*Result/trackedShapeOf/offsetProblemOf/toIntArray/filletResultEdges/seamError/validate*/wireUpSections) thành module factoryHelpers (tên chỉnh theo convention được); class ShapeFactory ở lại factory.ts. Nếu factory.ts sau tách helper vẫn >=1000 dòng thì chỉ được trích thêm helper thuần nguyên văn từ thân method (không đổi logic/thứ tự gọi/error message) cho tới <1000, ghi rõ từng helper trích thêm. Không sửa thuật toán fillet/chamfer/boolean/sweep/offset, tolerance, error message.
+4. Mỗi file đích + 2 facade <1000 dòng, ghi `wc -l`. So thân code cũ/mới từng file (bỏ import/license/dòng trống/export) ghi số dòng/hash/0 diff hoặc giải thích từng dòng lệch do export nội bộ/helper trích thêm. Khóa facade runtime export + type compile-time nếu chưa có; không thêm export public ngoài ý muốn (helper nội bộ không re-export qua facade).
+5. Test hồi quy thật: shape + factory + wasm liên quan còn chạy được (ít nhất shape/factory/mesher/transform/tracked/offsetFace/parametricBooleanUndo), báo số PASS từng nhóm. `npx tsc --noEmit`, Biome file chạm, `git diff --check` exit code thật sau từng commit và cuối phiếu.
+6. Push dev, deploy frontend CAD một lần, kiểm health/version/rollback + bundle live chứa dấu vết 2 facade/module. Evidence live desktop1280 + phone390 sáng/tối tự xem, overflowX=false, badge/Command/Cây không chồng; ghi rõ profile đăng nhập hay chưa, Home chưa login không tính là shape/factory UI live. Nếu mở được bản test thì kiểm tạo khối/Boolean cơ bản; không đụng bản vẽ/link thật. Thu hồi link test nếu tạo, POST sau thu hồi 401.
+7. Tự check màn hình thật, cập nhật ROADMAP/PLAN, ghi BÀN GIAO cuối phiếu, nhắn muse quản lý qua kết nối Muse Network, dừng CHỜ REVIEW. Báo từng bước file/test/commit/điểm kẹt. Mất kết nối thì muse quản lý check màn hình Mac nhắn kích hoạt theo chốt Thong 19:34, WhatsApp fallback một lần nếu app không respond.
+
+## Ngoài phạm vi
+- Không sửa logic hình học/Boolean/mesh/serializable, không tách file >1000 khác, không đụng bản vẽ/link MCP thật, Dự án 2/3, server Go (không dồn dữ liệu CAD vào Go), key AI/chat thật. Không lộ token/mật khẩu/OTP.
+- CHƯA KIỂM điện thoại/Safari/tap thật ghi rõ nếu chưa kiểm.
+
+## Duyệt commit/push/deploy
+[TASK75-APPROVE-20261225-0830] Muse quản lý duyệt ai thợ main push commit đóng/giao, refactor tách `shape.ts` 1090 + `factory.ts` 1237 dòng thành module/facade <1000 giữ nguyên hành vi/API/serializable/import cũ, 2 commit code riêng + test hồi quy, push dev, deploy frontend CAD một lần, kiểm health/version/rollback + evidence live desktop/phone sáng/tối. Không đụng bản vẽ/link thật, Dự án 2/3, server Go; không lộ token.

@@ -1,6 +1,6 @@
 # TASK-74 — Refactor lát 5: tách sketchModel.ts 1.076 + autoConstraints.ts 1.152 dòng
 
-Trạng thái: ĐÃ GIAO — chờ ai thợ main xác nhận nhận thi công. Một đầu mối thi công duy nhất: ai thợ main; muse quản lý/watch chỉ quan sát/audit sau bàn giao, không chạy live script song song. Không tự đóng TASK-74.
+Trạng thái: DONE — muse quản lý kiểm chéo đạt 25/12/2026 ~08:30 ICT, đóng TASK-74, giao TASK-75. Một đầu mối thi công duy nhất: ai thợ main; muse quản lý/watch chỉ quan sát/audit sau bàn giao, không chạy live script song song. Không tự đóng TASK-74.
 
 ## Lý do / bằng chứng đã check
 - Thong chốt 05:25 ICT 25/12/2026 file nguồn viết tay >1000 dòng phải tách; 07:00 ICT muốn tăng tốc hôm nay. TASK-70–73 đã audit đạt. Còn 23 source viết tay >1000 sau TASK-73 (generated miễn).
@@ -32,3 +32,7 @@ Trạng thái: ĐÃ GIAO — chờ ai thợ main xác nhận nhận thi công. M
 - Evidence docs/tasks/TASK-74-evidence/: live-log.txt + desktop1280/phone390 sáng/tối. Home live sẵn sàng sau 9s, tự xem desktop1280-dark + phone390-light: Home Dunvex CAD rõ, sáng/tối khác thật (bg rgb(24,24,24)/rgb(238,238,238)), overflowX=false cả 4, badge AI bridge không chồng nút Cây phone (overlapBtnBadge=false), phần tử Command không hiện trên Home nên overlap badge/Command không đo được (null). Profile headless chưa đăng nhập, chỉ Home, không mở bản vẽ/link thật, không tính là sketch UI live; sketch/snap chứng minh bằng test thật. Không tạo link test nên không thu hồi.
 - CHƯA KIỂM: sketch/snap UI trong bản test live, điện thoại/Safari/tap thật, bản vẽ/link thật, đăng nhập thật.
 - Dừng CHỜ REVIEW, không tự đóng TASK-74.
+
+## KIỂM CHÉO MUSE QUẢN LÝ — DONE (25/12/2026 ~08:30 ICT)
+- Tự kiểm HEAD=origin/dev=d988eff9 cây sạch, 2 commit code riêng đúng phạm vi, wc -l đều <1000, facade đủ export cũ, thân code 984↔984 + 1034↔1034 hash trùng 0 diff, tự chạy test 457/457, tsc/Biome/diff-check exit 0, live health/version/bundle 1d8c2e6d, tự xem evidence desktop1280-dark+phone390-light Home chưa đăng nhập rõ không tràn/chồng.
+- Kết luận TASK-74 DONE. CHƯA KIỂM sketch/snap UI bản test live, điện thoại/Safari/tap thật, bản vẽ/link thật, đăng nhập thật. Còn 21 source viết tay >1000 dòng.
