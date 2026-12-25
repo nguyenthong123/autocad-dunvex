@@ -32,3 +32,13 @@ Trạng thái: BÀN GIAO CHỜ REVIEW — ai thợ main đã thi công một đ�
 - Evidence docs/tasks/TASK-75-evidence/: live-log.txt + desktop1280/phone390 sáng/tối. Home live sẵn sàng sau 12s, tự xem desktop1280-dark + phone390-light: Home Dunvex CAD rõ, sáng/tối khác thật (bg rgb(24,24,24)/rgb(238,238,238)), overflowX=false cả 4, badge AI bridge không chồng nút Cây phone (overlapBtnBadge=false), phần tử Command không hiện trên Home nên overlap badge/Command không đo được (null). Profile headless chưa đăng nhập, chỉ Home, không mở bản vẽ/link thật, không tính là shape/factory UI live; tạo khối/Boolean chứng minh bằng test thật (box volume/factory/shape/mesher). Không tạo link test nên không thu hồi.
 - CHƯA KIỂM: shape/factory UI trong bản test live, điện thoại/Safari/tap thật, bản vẽ/link MCP thật, đăng nhập thật.
 - Dừng CHỜ REVIEW, không tự đóng TASK-75.
+
+## KIỂM CHÉO MUSE QUẢN LÝ — ĐẠT, TASK-75 DONE (25/12/2026 ~09:05 ICT)
+- Mac HEAD=origin/dev=39d7f6d0 cây sạch; 2 commit code riêng A 1c37f0e5 (6 file shape) + B 44840e14 (3 file factory), docs chỉ ROADMAP/PLAN/phiếu/evidence.
+- wc tự đo: shapeBase434/shapePrimitives327/shapeCompounds208/shapeMesher196/facade48 + factoryHelpers367/factory936 — đều <1000 (factory936 sát ngưỡng, ghi nhận).
+- Facade shape explicit đủ 25 export cũ (13 runtime + 12 type), factory export duy nhất ShapeFactory; grep không import nào đi vòng qua facade vào module con; @serializable giữ trên từng class (base1/primitives4/compounds4).
+- Thân code cũ/mới: shape chênh 9 dòng cũ (new trực tiếp trong wrap/mesh) ↔ registry constructor nội bộ + đăng ký một lần ở facade phá vòng load-order; factory chênh chỉ 5 helper thuần trích nguyên văn (orientWires/facesFromEdgesResult/validateDraft/offsetFacesTrackedResult/validateGordon) + wrap validateVariableRadii — logic/thứ tự gọi/error message giữ nguyên.
+- Tự chạy lại 11 file test shape/factory/mesher/transform/tracked/offsetFace/parametricBooleanUndo/ownedHandles/converter + 2 facade: 345/345 PASS; tsc/Biome 9 file/diff-check exit 0 (warning any/non-null là code cũ).
+- Live tự fetch HTTPS /health 200, /version.json codeShort 44840e14; main.4d439c57.js 638874B, chunk 357.a95d79d4.js 135360B chứa dấu vết registry + "The faces are empty." mỗi chuỗi 1 lần.
+- Tự xem evidence desktop1280-dark + phone390-light: Home rõ, không tràn/chồng. Đây là Home profile chưa đăng nhập, không phải shape/factory UI trong bản test.
+- Kết luận: **TASK-75 DONE**. CHƯA KIỂM shape/factory UI bản test live, điện thoại/Safari/tap thật, bản vẽ/link thật, đăng nhập thật. Còn 19 source viết tay >1000 dòng (generated miễn).
